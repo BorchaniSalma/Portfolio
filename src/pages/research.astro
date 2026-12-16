@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { publications } from '../content/research';
+import { projectBySlug } from '../content/projects';
+
+const researchProject = projectBySlug('astronomical-image-quality');
+
+const practices = [
+  {
+    t: 'Reading the literature',
+    d: 'Working from published methods — self-supervised representations, semi-supervised classification — and understanding their assumptions before applying them.',
+  },
+  {
+    t: 'Designing experiments',
+    d: 'Setting up evaluations that can actually answer the question, including building synthetic test environments when real data is not enough.',
+  },
+  {
+    t: 'Translating into engineering',
+    d: 'Turning findings into pipelines and services that can be tested, deployed and maintained.',
+  },
+];
+---
+<Base title="Research" description="Research and publications by Salma Borchani, including a co-authored paper on identifying bad exposures in large astronomical imaging surveys with semi-supervised learning.">
+  <section class="section page-head">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">●</span> Research</p>
+      <h1>Research & publications</h1>
+      <p class="lede intro">
+        Curiosity drives my research. Engineering turns it into impact. My research experience comes from deep learning work
+        on astronomical imaging surveys in the Department of Physics and Astronomy at the University of Wyoming.
+      </p>
+    </div>
+  </section>
+
+  <section class="section pubs" aria-labelledby="pubs-title">
+    <div class="wrap">
+      <h2 id="pubs-title" class="sub">Publications</h2>
+      <div class="list">
+        {publications.map((p) => <ResearchCard pub={p} showMethod />)}
+      </div>
+      <p class="fine muted">
+        The figure above is a result of the research team as reported in the paper; it is not an individual result.
+        Full author list and publication details are available on arXiv.
+      </p>
+      {researchProject && (
+        <p><a class="arrow-link" href={`/work/${researchProject.slug}/`}>Read the research case study <span class="arr" aria-hidden="true">→</span></a></p>
+      )}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="practice-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num">—</span> In practice</p>
+          <h2 id="practice-title">A research habit in an engineering role.</h2>
+        </div>
+        <p>The same discipline carries into industry work: question the assumptions, test properly, then build.</p>
+      </div>
+      <ol class="practices">
+        {practices.map((p, i) => (
+          <li data-reveal>
+            <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <ContactCTA />
+</Base>
+
+<style>
+  .page-head { padding-bottom: 2rem; }
+  .intro { max-width: 62ch; margin-top: 1.25rem; color: var(--slate); }
+  .pubs { padding-top: 2rem; }
+  .sub { font-size: var(--step-2); margin-bottom: 1.5rem; }
+  .list { display: grid; gap: 1.5rem; }
+  .fine { font-size: 0.88rem; margin: 1.25rem 0 2rem; max-width: 70ch; }
+  .practices { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
+  @media (min-width: 860px) { .practices { grid-template-columns: repeat(3, 1fr); } }
+  .practices li { margin: 0; padding: 1.75rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .practices .n { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); }
+  .practices h3 { margin: 0.75rem 0 0.6rem; }
+  .practices p { color: var(--slate); }
+</style>

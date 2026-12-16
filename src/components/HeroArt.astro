@@ -1,0 +1,151 @@
+---
+/**
+ * "From scattered signal to structure" — the site's signature illustration.
+ * Left: an irregular field of points, like a survey of the sky.
+ * Right: the same points settle onto a lattice and connect into a system,
+ * with one highlighted route through it.
+ * Purely decorative and deterministic (seeded); it does not depict data.
+ */
+import { rng, round, smoothstep } from '../lib/random';
+
+const W = 640;
+const H = 540;
+const S = 44; // lattice spacing
+const rand = rng(20251001);
+
+type P = { x: number; y: number; r: number; o: number; b: number };
+
+// 1. The lattice: columns on the right, denser as they go right.
+const x0 = Math.round((W * 0.6) / S) * S;
+const cols: number[] = [];
+for (let x = x0; x <= W - S / 2; x += S) cols.push(x);
+const rowsY: number[] = [];
+for (let y = S; y <= H - S / 2; y += S) rowsY.push(y);
+const lattice = new Map<string, { gx: number; gy: number }>();
+const key = (x: number, y: number) => `${x},${y}`;
+cols.forEach((gx, ci) => {
+  const pr = 0.3 + 0.6 * (ci / Math.max(1, cols.length - 1));
+  rowsY.forEach((gy) => { if (rand() < pr) lattice.set(key(gx, gy), { gx, gy }); });
+});
+
+// 2. A route across the lattice (a staircase), always present.
+const route: { x: number; y: number }[] = [];
+let ri = Math.floor(rowsY.length / 2);
+cols.forEach((gx, ci) => {
+  if (ci > 0 && ci % 2 === 0) {
+    const ny = Math.min(rowsY.length - 2, Math.max(1, ri + (rand() < 0.5 ? -1 : 1)));
+    if (ny !== ri) { route.push({ x: gx, y: rowsY[ri] }); ri = ny; }
+  }
+  route.push({ x: gx, y: rowsY[ri] });
+});
+route.forEach((p) => lattice.set(key(p.x, p.y), { gx: p.x, gy: p.y }));
+
+const nodes = [...lattice.values()];
+const has = (x: number, y: number) => lattice.has(key(x, y));
+const edges: [number, number, number, number][] = [];
+for (const n of nodes) {
+  if (has(n.gx + S, n.gy) && rand() < 0.85) edges.push([n.gx, n.gy, n.gx + S, n.gy]);
+  if (has(n.gx, n.gy + S) && rand() < 0.75) edges.push([n.gx, n.gy, n.gx, n.gy + S]);
+}
+
+// 3. The field: irregular points on the left, progressively settling toward the grid.
+const loose: P[] = [];
+for (let i = 0; i < 210; i++) {
+  const u = Math.pow(rand(), 1.15) * 0.68;
+  const xr = 20 + u * W + (rand() - 0.5) * 24;
+  const yr = 24 + rand() * (H - 48);
+  const b = smoothstep(0.38, 0.68, u);
+  const gx = Math.round(xr / S) * S;
+  const gy = Math.round(yr / S) * S;
+  loose.push({
+    x: round(xr + (gx - xr) * b * 0.85),
+    y: round(yr + (gy - yr) * b * 0.85),
+    r: round(0.9 + rand() * 2.2 * (1 - b * 0.45), 2),
+    o: round(0.25 + rand() * 0.6, 2),
+    b,
+  });
+}
+
+const origin = [...loose].sort((a, b) => Math.hypot(a.x - 150, a.y - 250) - Math.hypot(b.x - 150, b.y - 250))[0];
+const leadPath = origin && route[0] ? `M${origin.x} ${origin.y} C ${round((origin.x + route[0].x) / 2)} ${origin.y}, ${round((origin.x + route[0].x) / 2)} ${route[0].y}, ${route[0].x} ${route[0].y}` : '';
+const routePath = route.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ');
+const end = route[route.length - 1];
+
+// A few brighter "stars" on the left with soft glints.
+const stars = loose.filter((p) => p.b < 0.05 && p.r > 2.2).slice(0, 7);
+const twinkle = loose.filter((p) => p.b < 0.2).slice(0, 14);
+---
+<svg class="hero-art" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="hero-glow">
+      <stop offset="0" stop-color="#d8e9e6" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#d8e9e6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle cx="150" cy="250" r="300" fill="url(#hero-glow)" />
+
+  <!-- survey footprint -->
+  <g class="rings">
+    <circle cx="150" cy="250" r="96" />
+    <circle cx="150" cy="250" r="168" />
+    <circle cx="150" cy="250" r="240" />
+  </g>
+
+  <!-- lattice -->
+  <g class="edges">
+    {edges.map(([x1, y1, x2, y2]) => <line x1={x1} y1={y1} x2={x2} y2={y2} />)}
+  </g>
+  <g class="nodes">
+    {nodes.map((n) => <rect x={n.gx - 2.6} y={n.gy - 2.6} width="5.2" height="5.2" rx="1" />)}
+  </g>
+
+  <!-- field -->
+  <g class="field">
+    {loose.map((p) => <circle cx={p.x} cy={p.y} r={p.r} opacity={p.o} />)}
+  </g>
+  <g class="twinkle">
+    {twinkle.map((p, i) => <circle cx={p.x} cy={p.y} r={p.r} style={`animation-delay:${(i * 0.73) % 5}s`} />)}
+  </g>
+  <g class="stars">
+    {stars.map((p) => (
+      <g transform={`translate(${p.x} ${p.y})`}>
+        <circle r={p.r + 0.6} />
+        <path d="M-7 0H7M0 -7V7" />
+      </g>
+    ))}
+  </g>
+
+  <!-- the route -->
+  {leadPath && <path class="lead" d={leadPath} />}
+  {origin && <circle class="origin" cx={origin.x} cy={origin.y} r="5" />}
+  <path class="route-base" d={routePath} />
+  <path class="route" d={routePath} pathLength="1" />
+  {route.map((p) => <circle class="route-node" cx={p.x} cy={p.y} r="4" />)}
+  {end && <circle class="route-end" cx={end.x} cy={end.y} r="9" />}
+</svg>
+
+<style>
+  .hero-art { width: 100%; height: auto; overflow: visible; }
+  .rings circle { fill: none; stroke: var(--line-strong); stroke-width: 0.8; stroke-dasharray: 2 5; opacity: 0.7; }
+  .edges line { stroke: var(--navy); stroke-width: 0.9; opacity: 0.28; }
+  .nodes rect { fill: var(--navy); opacity: 0.7; }
+  .field circle { fill: var(--navy); }
+  .twinkle circle { fill: var(--accent); opacity: 0; }
+  .stars circle { fill: var(--navy); }
+  .stars path { stroke: var(--navy); stroke-width: 0.7; opacity: 0.45; }
+  .route-base { fill: none; stroke: var(--accent); stroke-width: 2.2; opacity: 0.25; stroke-linejoin: round; }
+  .route { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+  .route-node { fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
+  .route-end { fill: var(--accent); }
+  .lead { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-dasharray: 3 5; opacity: 0.75; }
+  .origin { fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .route { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s 0.4s var(--ease) forwards; }
+    .twinkle circle { animation: twinkle 5s ease-in-out infinite; }
+    .route-end { transform-box: fill-box; transform-origin: center; animation: pulse 3.2s 3s ease-in-out infinite; }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes twinkle { 0%, 100% { opacity: 0; } 50% { opacity: 0.75; } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); opacity: 0.8; } }
+</style>
