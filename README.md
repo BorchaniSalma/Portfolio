@@ -124,8 +124,9 @@ Every page exists in English (`/about/`) and French (`/fr/about/`), with an EN /
 
 - Each page has its own title and description, Open Graph and Twitter tags, and a 1200×630 `og.png`.
 - `Person` JSON-LD with approved facts and `sameAs` links (LinkedIn, GitHub).
-- Canonical URLs, `hreflang` links, absolute Open Graph URLs and the sitemap need the public address. **On Netlify this
-  is automatic** (Netlify provides it to the build). On a custom domain, or another host, set it explicitly:
+- Canonical URLs, `hreflang` links, absolute Open Graph URLs and the sitemap need the public address. It is set in
+  `netlify.toml` (`SITE_URL = "https://salma-borchani.netlify.app"`). **If you rename the Netlify site or add a custom
+  domain, update that line.** For a local build with the real address:
   ```bash
   SITE_URL=https://your-domain.com npm run build
   ```
