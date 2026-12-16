@@ -56,7 +56,7 @@ const en = {
     researchIntro:
       'My research internship in the Department of Physics and Astronomy at the University of Wyoming led to a co-authored paper on finding poor-quality exposures with semi-supervised learning.',
     journeyEyebrow: 'Journey',
-    journeyTitle: 'Four countries, one thread.',
+    journeyTitle: 'From Tunis to Paris, by way of Wyoming.',
     journeyIntro:
       'From scientific imaging research in the United States to data engineering for a UK-based company and applied AI in cybersecurity in France.',
     experience: 'Experience',
@@ -208,7 +208,7 @@ const fr: UI = {
     researchIntro:
       'Mon stage de recherche au département de physique et d’astronomie de l’Université du Wyoming a donné lieu à un article co-écrit sur la détection d’expositions de mauvaise qualité par apprentissage semi-supervisé.',
     journeyEyebrow: 'Parcours',
-    journeyTitle: 'Quatre pays, un même fil conducteur.',
+    journeyTitle: 'De Tunis à Paris, en passant par le Wyoming.',
     journeyIntro:
       'De la recherche en imagerie scientifique aux États-Unis au data engineering pour une entreprise britannique, puis à l’IA appliquée à la cybersécurité en France.',
     experience: 'Expérience',
