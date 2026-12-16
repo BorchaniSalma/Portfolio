@@ -4,7 +4,14 @@ Decisions were collected in conversation on 14 Dec 2026. This file records them,
 
 ## Still open
 
-- [ ] **Résumé PDF:** upload the final one-page English résumé, without a phone number. The download button appears automatically once it is at `public/resume/Salma_Borchani_Resume_EN.pdf`.
+- [ ] **Review the public résumé** (`public/resume/Salma_Borchani_Resume_EN.pdf`). It is a cleaned copy of the résumé you uploaded on 16 Dec:
+  - removed: the phone number, the uncleared "7,600 GitHub sources" / "no stale vectors" figures, and the infrastructure names (DGX Spark, Ollama, systemd)
+  - fixed dates: INSAT Sep 2019 – Jun 2025, Wyoming exchange Aug 2023 – May 2024
+  - RAG platform described as "designed and implemented"; "client data" changed to "internal data"
+  - "Astrophysics" removed under the exchange, replaced by "GPA 4.0 / 4.0 · President's Honor Roll"
+  - added a title line under your name; LinkedIn and GitHub are clickable links
+  - typeset in the site's fonts
+  To change it, edit `resume-source/resume-en.html` and run `npm run resume`.
 - [ ] **Click the external links yourself.** The build sandbox could not reach them:
   - LinkedIn: https://www.linkedin.com/in/salma-borcheni/ (note the "borcheni" spelling)
   - GitHub: https://github.com/BorchaniSalma

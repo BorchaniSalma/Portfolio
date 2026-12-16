@@ -47,10 +47,17 @@ Components never hard-code facts. To change wording, edit `src/content/*.ts`.
 In `src/content/profile.ts`, set `publishEmail: true`. It then appears in the contact section, the footer
 and the structured data, as a simple `mailto:` link.
 
-### Add the résumé download
-1. Put the approved PDF at `public/resume/Salma_Borchani_Resume_EN.pdf`. Remove your phone number from it first.
-2. That's it. `resume.enabled` is already `true`, and the button only appears once the file exists, so there is never a broken link.
-   To hide it again, set `resume.enabled: false`.
+### Update the résumé download
+The public résumé is generated from `resume-source/resume-en.html`, a public version with no phone number and no
+uncleared employer figures.
+
+1. Edit `resume-source/resume-en.html`.
+2. Run `npm run resume`. It needs Playwright: run `npm i -D playwright && npx playwright install chromium` once.
+3. The script writes `public/resume/Salma_Borchani_Resume_EN.pdf`. Commit it.
+
+The download button appears in the hero and contact sections whenever that file exists and `resume.enabled` is `true`.
+To hide it, set `resume.enabled: false`. Never put the private CV (with your phone number) in `public/`: everything
+in that folder is published.
 
 ### Show an "open to opportunities" note
 `profile.availability.enabled = true`. It is off by default.
