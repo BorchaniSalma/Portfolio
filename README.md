@@ -1,0 +1,142 @@
+# Salma Borchani — Portfolio
+
+Personal portfolio site: a static site built with [Astro](https://astro.build) and TypeScript.
+There is no backend, no database, no contact form and no tracking. The build output (`dist/`) is
+plain HTML and CSS plus about 1 KB of JavaScript, for the mobile menu and a gentle fade-in on scroll.
+
+> **Status: not deployed.** Review `APPROVAL-CHECKLIST.md` before publishing.
+
+## Quick start
+
+Requires Node.js ≥ 22.
+
+```bash
+npm install
+npm run dev        # http://localhost:4321, live reload
+npm run build      # production build into dist/
+npm run preview    # serve dist/ locally
+npm run check      # TypeScript / Astro type checks
+```
+
+## Where things are
+
+```
+src/
+  content/          ← ALL text and facts live here (edit these files)
+    profile.ts      identity, hero, about, values, links, email/résumé/availability switches
+    projects.ts     case studies
+    experience.ts   roles, education, the four-country journey
+    research.ts     publications
+    skills.ts       skill groups, each with its evidence
+    types.ts        the shape of each record
+  components/       UI building blocks (Header, ProjectCard, ExperienceTimeline, ResearchCard…)
+  layouts/Base.astro  <head>, SEO, Open Graph, Person structured data, header and footer
+  pages/            routes: /, /work/, /work/[slug]/, /research/, /about/, 404, robots.txt, sitemap.xml
+  styles/global.css design tokens (colours, type scale, spacing) and shared styles
+  lib/              helpers (seeded random numbers for the illustrations, site settings)
+public/             served as is: favicon, og.png (social preview), résumé PDF, images
+```
+
+Components never hard-code facts. To change wording, edit `src/content/*.ts`.
+
+## Common edits
+
+### Publish the email address
+In `src/content/profile.ts`, set `publishEmail: true`. It then appears in the contact section, the footer
+and the structured data, as a simple `mailto:` link.
+
+### Add the résumé download
+1. Put the approved PDF at `public/resume/Salma_Borchani_Resume_EN.pdf`. Remove your phone number from it first.
+2. That's it. `resume.enabled` is already `true`, and the button only appears once the file exists, so there is never a broken link.
+   To hide it again, set `resume.enabled: false`.
+
+### Show an "open to opportunities" note
+`profile.availability.enabled = true`. It is off by default.
+
+### Add a portrait
+Put a real, approved photo in `public/images/` (about 960×1200, a compressed JPG or WebP), then set:
+```ts
+portrait: { src: '/images/salma.jpg', alt: 'Salma Borchani' },
+```
+
+### Add or edit a project
+Add a record to `projects` in `src/content/projects.ts`. Each project gets a page at `/work/<slug>/`.
+
+- `visibility: 'public' | 'pending' | 'private'`: only `public` projects are built.
+- `featured: true` and `featuredOrder` place a project on the homepage. Three are featured today.
+- `motif` picks the abstract illustration: `retrieval`, `survey`, `simulation`, `graph`, `stream`, `signal` or `thermal`.
+- `metrics`: each metric has its own `visibility` and an `attribution` line (who achieved it, and the source).
+  Only add a metric once it is approved. Example:
+  ```ts
+  metrics: [{ value: '<number>', label: '<what was measured, precisely>',
+              attribution: '<who achieved it · source>', visibility: 'public' }],
+  ```
+- `links`: add a real public repository or demo only once it exists.
+
+### Add a project image
+The cards use generated abstract illustrations. To use an approved figure or diagram instead, put it in
+`public/images/` and extend `ProjectCard.astro` and `work/[slug].astro` to render an `<img>` with
+`alt` text. Credit the source and check the licence for figures taken from papers.
+
+### Add a skill group
+In `src/content/skills.ts`, add a group with `evidence` text and the `projects` slugs that demonstrate it.
+
+### French version (optional, later)
+The content is already separate from the UI. The simplest path: add `src/content/fr/` with the same files,
+then add `src/pages/fr/` routes that import them. Set `<html lang="fr">` and add `hreflang` links in `Base.astro`.
+
+## Design notes
+
+- **Concept: "scattered signal → reliable structure."** The hero illustration starts as an irregular field
+  of points, like a sky survey, and settles into a connected lattice with one highlighted route.
+  It mirrors the positioning: turning complex problems into reliable AI systems, and a path that runs from
+  astronomy research to AI engineering. All illustrations are original, deterministic SVG generated at build time.
+  They are decorative (`aria-hidden`) and do not depict data.
+- **Palette:** warm paper `#f8f6f1`, navy `#24465c` (the CV accent), slate secondary text, a restrained teal accent `#1f6f73`.
+  All text meets WCAG AA contrast.
+- **Type:** Instrument Sans (variable) for text, IBM Plex Mono for small technical labels. Both are self-hosted.
+- **Motion:** a line-draw in the hero, a gentle fade-in on scroll, and subtle hover states. All of it is turned off under
+  `prefers-reduced-motion`. Content stays fully visible without JavaScript.
+
+## SEO
+
+- Each page has its own title and description, Open Graph and Twitter tags, and a 1200×630 `og.png`.
+- `Person` JSON-LD with approved facts and `sameAs` links (LinkedIn, GitHub).
+- **Set the domain at build time** to enable canonical URLs, absolute Open Graph URLs and a populated sitemap:
+  ```bash
+  SITE_URL=https://your-domain.com npm run build
+  ```
+  On Netlify or Vercel, add `SITE_URL` as an environment variable.
+
+To regenerate `public/og.png` after changing the hero (optional), take a screenshot of a 1200×630 layout.
+The current image shows the name, title, tagline and hero illustration.
+
+## Deployment (only after approval)
+
+This is a static site, so any static host works:
+
+- **Netlify:** build command `npm run build`, publish directory `dist`, environment variable `SITE_URL`.
+- **Vercel:** framework preset "Astro". The defaults work. Add `SITE_URL`.
+- **GitHub Pages / Cloudflare Pages:** build command `npm run build`, output `dist`.
+
+Then point the domain at the host and confirm `https://your-domain/sitemap.xml` lists the pages.
+
+## Quality checks performed
+
+- `npm run build` and `npm run check`: no errors.
+- axe-core (WCAG 2.1 AA + best practices) on all 11 pages: no violations.
+- Crawled every internal link and anchor: none broken. Custom 404 page in place.
+- Keyboard: the skip link comes first, focus is visible, and the mobile menu opens and closes with the keyboard (Esc closes it and returns focus).
+- Without JavaScript, all content and navigation are visible. No horizontal scrolling at 390px.
+- Scanned the built output for confidential terms, internal metrics and the email address (unpublished): none found.
+- External links (LinkedIn, GitHub, arXiv) **could not be reached from the build sandbox**. Check them by hand.
+
+`npm audit` reports a moderate advisory in `svgo`, a build-time dependency of Astro. It does not ship in the
+static output. Update Astro when a fixed release is available.
+
+## Privacy rules for this repository
+
+- Never commit the private brief, full CVs with phone numbers, `.tex` sources or employer documents. `.gitignore` blocks
+  `private/` and `*.tex` as a safety net.
+- Internal project names, internal counts and infrastructure details are deliberately **not** stored here.
+  Add them only after written approval.

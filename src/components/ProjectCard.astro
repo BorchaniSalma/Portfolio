@@ -1,0 +1,84 @@
+---
+import type { Project } from '../content/types';
+import Motif from './Motif.astro';
+
+interface Props {
+  project: Project;
+  index?: number;
+  size?: 'large' | 'default';
+  headingLevel?: 'h2' | 'h3';
+}
+const { project: p, index, size = 'default', headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const href = `/work/${p.slug}/`;
+---
+<article class={`card card--${size}`} data-reveal>
+  <div class="visual">
+    <Motif motif={p.motif} seed={(index ?? 0) + 3} />
+  </div>
+  <div class="body">
+    <p class="meta">
+      {index !== undefined && <span class="idx">{String(index + 1).padStart(2, '0')}</span>}
+      <span>{p.category}</span>
+      {p.kind !== p.category && <span class="sep" aria-hidden="true">·</span>}
+      {p.kind !== p.category && <span>{p.kind}</span>}
+    </p>
+    <H class="title"><a href={href}>{p.title}</a></H>
+    <p class="org">{p.organization} · {p.dates}</p>
+    <p class="summary">{p.summary}</p>
+    <ul class="tags" aria-label="Technologies">
+      {p.stack.slice(0, size === 'large' ? 6 : 4).map((s) => <li class="tag">{s}</li>)}
+    </ul>
+    <span class="more" aria-hidden="true">Read case study <span class="arr">→</span></span>
+  </div>
+</article>
+
+<style>
+  .card {
+    min-width: 0;
+    position: relative;
+    display: grid;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .card:hover { border-color: var(--line-strong); box-shadow: 0 18px 40px -28px rgba(24, 48, 63, 0.45); }
+  .card:focus-within { border-color: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .card:hover { transform: translateY(-2px); }
+  }
+  .visual {
+    aspect-ratio: 16 / 10;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--line);
+    padding: 0.5rem;
+  }
+  .body { padding: 1.5rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .meta {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0;
+    font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate);
+  }
+  .idx { color: var(--accent); }
+  .title { font-size: var(--step-1); }
+  .title a { color: var(--navy); text-decoration: none; }
+  /* The whole card is clickable via the title link. */
+  .title a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .title a:focus-visible { outline: none; }
+  .card:has(.title a:focus-visible) { outline: 2.5px solid var(--focus); outline-offset: 3px; }
+  .org { font-size: 0.9rem; color: var(--slate); margin: 0; }
+  .summary { margin: 0.2rem 0 0.4rem; }
+  .tags { margin-top: auto; padding-top: 0.4rem; }
+  .more { font-weight: 600; font-size: 0.92rem; color: var(--navy); margin-top: 0.6rem; }
+  .more .arr { display: inline-block; transition: transform 0.2s var(--ease); }
+  .card:hover .more .arr { transform: translateX(3px); }
+
+  @media (min-width: 900px) {
+    .card--large { grid-template-columns: 1.1fr 1fr; }
+    .card--large .visual { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
+    .card--large .body { padding: 2.25rem; justify-content: center; }
+    .card--large .title { font-size: var(--step-2); }
+    .card--large .summary { font-size: var(--step-1); line-height: 1.5; }
+  }
+</style>

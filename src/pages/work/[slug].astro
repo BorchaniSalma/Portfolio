@@ -1,0 +1,158 @@
+---
+import Base from '../../layouts/Base.astro';
+import Motif from '../../components/Motif.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import Icon from '../../components/Icon.astro';
+import { publicProjects } from '../../content/projects';
+import type { Project } from '../../content/types';
+
+export function getStaticPaths() {
+  return publicProjects.map((p, i) => ({ params: { slug: p.slug }, props: { project: p, index: i } }));
+}
+
+const { project: p, index } = Astro.props as { project: Project; index: number };
+const next = publicProjects[(index + 1) % publicProjects.length];
+const prev = publicProjects[(index - 1 + publicProjects.length) % publicProjects.length];
+---
+<Base title={p.title} description={p.summary} type="article">
+  <article>
+    <header class="cs-head">
+      <div class="wrap">
+        <p class="crumbs"><a href="/work/">Work</a> <span aria-hidden="true">/</span> <span>{p.category}</span></p>
+        <h1>{p.title}</h1>
+        <p class="lede summary">{p.summary}</p>
+        <dl class="facts">
+          <div><dt>Context</dt><dd>{p.kind}</dd></div>
+          <div><dt>Organisation</dt><dd>{p.organization}</dd></div>
+          <div><dt>When</dt><dd>{p.dates}</dd></div>
+          <div><dt>Status</dt><dd><span class="status">{p.status}</span></dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="banner"><Motif motif={p.motif} seed={index + 3} /></div>
+    </div>
+
+    <div class="wrap cs-body">
+      <aside class="side" aria-label="Project summary">
+        <h2 class="side-h">Stack & concepts</h2>
+        <ul class="tags">{p.stack.map((s) => <li class="tag">{s}</li>)}</ul>
+        {p.topics.length > 0 && (
+          <Fragment>
+            <h2 class="side-h">Topics</h2>
+            <p class="topics">{p.topics.join(' · ')}</p>
+          </Fragment>
+        )}
+        {p.links.length > 0 && (
+          <Fragment>
+            <h2 class="side-h">Links</h2>
+            <ul class="links">
+              {p.links.map((l) => (
+                <li><a href={l.href} target="_blank" rel="noopener">{l.label} <Icon name="arrow-up-right" /><span class="visually-hidden">(opens in a new tab)</span></a></li>
+              ))}
+            </ul>
+          </Fragment>
+        )}
+        {p.confidentiality && <p class="conf"><span aria-hidden="true">◇</span> {p.confidentiality}</p>}
+      </aside>
+
+      <div class="main-col">
+        <section aria-labelledby="problem">
+          <h2 id="problem"><span class="n" aria-hidden="true">01</span> The problem</h2>
+          <p class="lede">{p.problem}</p>
+          <p class="muted">{p.context}</p>
+        </section>
+
+        <section aria-labelledby="contribution">
+          <h2 id="contribution"><span class="n" aria-hidden="true">02</span> My contribution</h2>
+          <ul class="list">{p.contribution.map((c) => <li>{c}</li>)}</ul>
+        </section>
+
+        {p.approach && p.approach.length > 0 && (
+          <section aria-labelledby="approach">
+            <h2 id="approach"><span class="n" aria-hidden="true">03</span> Approach</h2>
+            <ol class="flow">
+              {p.approach.map((a, i) => <li><span class="i" aria-hidden="true">{i + 1}</span><span>{a}</span></li>)}
+            </ol>
+          </section>
+        )}
+
+        <section aria-labelledby="outcome">
+          <h2 id="outcome"><span class="n" aria-hidden="true">{p.approach?.length ? '04' : '03'}</span> Outcome</h2>
+          <p>{p.outcome}</p>
+          {p.metrics.map((m) => (
+            <figure class="metric">
+              <p class="num">{m.value}</p>
+              <figcaption><span>{m.label}.</span><span class="attr">{m.attribution}.</span></figcaption>
+            </figure>
+          ))}
+        </section>
+
+        {p.insight && (
+          <section aria-labelledby="insight" class="insight">
+            <h2 id="insight"><span class="n" aria-hidden="true">{p.approach?.length ? '05' : '04'}</span> Why it matters</h2>
+            <p>{p.insight}</p>
+          </section>
+        )}
+      </div>
+    </div>
+
+    <nav class="wrap pager" aria-label="More case studies">
+      <a href={`/work/${prev.slug}/`} class="pg prev"><span class="dir">← Previous</span><span class="t">{prev.title}</span></a>
+      <a href={`/work/${next.slug}/`} class="pg next"><span class="dir">Next →</span><span class="t">{next.title}</span></a>
+    </nav>
+  </article>
+  <ContactCTA />
+</Base>
+
+<style>
+  .cs-head { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; }
+  .crumbs { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate); display: flex; gap: 0.6rem; }
+  .crumbs a { color: var(--accent); }
+  h1 { font-size: var(--step-4); max-width: 18ch; margin-top: 0.75rem; }
+  .summary { max-width: 58ch; margin-top: 1.25rem; color: var(--slate); }
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem 2rem; margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  @media (min-width: 800px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+  .facts dt { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate); }
+  .facts dd { margin: 0.25rem 0 0; font-weight: 500; color: var(--navy); }
+  .status { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .status::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+
+  .banner { aspect-ratio: 16 / 6; background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; padding: 1rem; }
+  @media (max-width: 700px) { .banner { aspect-ratio: 16 / 9; } }
+
+  .cs-body { display: grid; gap: 3rem; padding-block: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 960px) { .cs-body { grid-template-columns: 17rem 1fr; gap: 5rem; } .side { position: sticky; top: 6rem; align-self: start; } }
+  .side { display: flex; flex-direction: column; gap: 0.75rem; }
+  .side-h { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate); margin-top: 0.75rem; }
+  .side-h:first-child { margin-top: 0; }
+  .topics { font-size: 0.93rem; margin: 0; }
+  .links { list-style: none; padding: 0; margin: 0; }
+  .links a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; font-weight: 500; }
+  .links :global(svg) { width: 1rem; height: 1rem; }
+  .conf { font-size: 0.85rem; color: var(--slate); border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 0.75rem; }
+
+  .main-col { display: flex; flex-direction: column; gap: 3.25rem; max-width: 70ch; }
+  .main-col h2 { font-size: var(--step-2); display: flex; align-items: baseline; gap: 0.9rem; margin-bottom: 1.1rem; }
+  .n { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; color: var(--accent); letter-spacing: 0.04em; }
+  .list li::marker { color: var(--accent); }
+  .flow { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .flow li { display: grid; grid-template-columns: 2.25rem 1fr; gap: 1rem; align-items: start; margin: 0; padding-bottom: 1.1rem; position: relative; }
+  .flow li:not(:last-child)::before { content: ''; position: absolute; left: calc(1.125rem - 0.5px); top: 2.25rem; bottom: 0.1rem; border-left: 1px solid var(--line-strong); }
+  .flow .i { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--navy); font-family: var(--font-mono); font-size: 0.78rem; color: var(--navy); background: var(--paper); }
+  .flow li > span:last-child { padding-top: 0.35rem; }
+  .metric { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; margin: 1.25rem 0 0; padding: 1.1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 10px 10px 0; }
+  .metric .num { font-size: var(--step-3); font-weight: 600; color: var(--navy); margin: 0; line-height: 1; letter-spacing: -0.03em; }
+  .metric figcaption { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.95rem; }
+  .metric .attr { font-family: var(--font-mono); font-size: 0.74rem; color: var(--slate); }
+  .insight { padding: 1.75rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+
+  .pager { display: grid; gap: 1rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 700px) { .pager { grid-template-columns: 1fr 1fr; } }
+  .pg { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; background: var(--card); }
+  .pg:hover { border-color: var(--navy); }
+  .next { text-align: right; }
+  .dir { font-family: var(--font-mono); font-size: 0.75rem; color: var(--slate); text-transform: uppercase; letter-spacing: 0.06em; }
+  .t { font-weight: 600; color: var(--navy); }
+</style>

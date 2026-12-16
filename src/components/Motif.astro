@@ -1,0 +1,192 @@
+---
+/**
+ * Small abstract illustrations, one per project theme. Deterministic,
+ * decorative, and deliberately not chart-like: they suggest an idea
+ * (retrieval, repeatable experiments, a flagged tile…), not results.
+ */
+import type { Motif } from '../content/types';
+import { rng, round } from '../lib/random';
+
+interface Props { motif: Motif; seed?: number; }
+const { motif, seed = 7 } = Astro.props;
+const W = 320;
+const H = 200;
+const r = rng(seed * 9973 + motif.length * 131);
+
+// ---------- retrieval: a query, its neighbourhood, nearest neighbours ----------
+const q = { x: 196, y: 98 };
+const cloud = Array.from({ length: 80 }, () => ({ x: round(16 + r() * (W - 32)), y: round(14 + r() * (H - 28)) }));
+const byDist = [...cloud].sort((a, b) => Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y));
+const knn = byDist.slice(0, 6);
+
+// ---------- survey: a grid of exposures, a few flagged ----------
+const cols = 11, rows = 6, ts = 22, gap = 5;
+const ox = (W - (cols * ts + (cols - 1) * gap)) / 2;
+const oy = (H - (rows * ts + (rows - 1) * gap)) / 2;
+const tiles = Array.from({ length: cols * rows }, (_, i) => ({
+  x: round(ox + (i % cols) * (ts + gap)),
+  y: round(oy + Math.floor(i / cols) * (ts + gap)),
+  o: round(0.1 + r() * 0.32, 2),
+  flag: false,
+}));
+[7, 25, 40, 58].forEach((i) => tiles[i] && (tiles[i].flag = true));
+
+// ---------- simulation: the same topology, three controlled runs ----------
+const topo = [
+  { x: 0, y: 0 }, { x: 34, y: -26 }, { x: 34, y: 26 }, { x: 66, y: 0 }, { x: 18, y: 44 }, { x: 60, y: -44 },
+];
+const topoEdges: [number, number][] = [[0, 1], [0, 2], [1, 3], [2, 3], [2, 4], [1, 5], [0, 4]];
+const runs = [44, 140, 236];
+const hot = [[0, 1], [2, 3], [1, 5]];
+
+// ---------- graph: weighted relationships ----------
+const gnodes = Array.from({ length: 24 }, (_, i) => ({
+  x: round(30 + r() * (W - 60)),
+  y: round(22 + r() * (H - 44)),
+  s: round(2 + Math.pow(r(), 3) * 7, 1),
+  i,
+}));
+const gedges: [number, number][] = [];
+gnodes.forEach((a) => {
+  const near = gnodes
+    .filter((b) => b.i !== a.i)
+    .sort((m, n) => Math.hypot(m.x - a.x, m.y - a.y) - Math.hypot(n.x - a.x, n.y - a.y))
+    .slice(0, 2);
+  near.forEach((b) => gedges.push([a.i, b.i]));
+});
+const hub = gnodes.reduce((m, n) => (n.s > m.s ? n : m), gnodes[0]);
+
+// ---------- stream: lanes passing a gate ----------
+const lanes = Array.from({ length: 7 }, (_, li) => {
+  const y = 34 + li * 22;
+  const segs: { x: number; w: number; flag: boolean }[] = [];
+  let x = 8 + r() * 20;
+  while (x < W - 20) {
+    const w = 8 + r() * 26;
+    segs.push({ x: round(x), w: round(Math.min(w, W - 10 - x)), flag: x > 176 && li === 4 && segs.every((s) => !s.flag) });
+    x += w + 8 + r() * 22;
+  }
+  return { y, segs };
+});
+
+// ---------- signal: a regular rhythm with one irregularity ----------
+const pts: string[] = [];
+let anomaly = { x: 0, y: 0 };
+for (let x = 10; x <= W - 10; x += 4) {
+  const k = (x - 10) / 4;
+  let y = 100 + Math.sin(k * 0.55) * 14 + Math.sin(k * 0.13) * 6;
+  if (k === 50) { y = 34; anomaly = { x, y }; }
+  if (k === 49 || k === 51) y = 78;
+  pts.push(`${x},${round(y)}`);
+}
+---
+<svg class={`motif motif-${motif}`} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+  {motif === 'retrieval' && (
+    <Fragment>
+      {[26, 48, 72].map((rad) => <circle class="ring" cx={q.x} cy={q.y} r={rad} />)}
+      {knn.map((p) => <line class="hl" x1={q.x} y1={q.y} x2={p.x} y2={p.y} />)}
+      {cloud.map((p) => <circle class="dot" cx={p.x} cy={p.y} r="2.2" />)}
+      {knn.map((p) => <circle class="dot-a" cx={p.x} cy={p.y} r="3.4" />)}
+      <circle class="q" cx={q.x} cy={q.y} r="6" />
+    </Fragment>
+  )}
+
+  {motif === 'survey' && (
+    <Fragment>
+      {tiles.map((t) => (
+        <rect class={t.flag ? 'tile flag' : 'tile'} x={t.x} y={t.y} width={ts} height={ts} rx="3" style={t.flag ? undefined : `opacity:${t.o}`} />
+      ))}
+      {tiles.filter((t) => t.flag).map((t) => <path class="cross" d={`M${t.x + 6} ${t.y + 6}L${t.x + ts - 6} ${t.y + ts - 6}`} />)}
+    </Fragment>
+  )}
+
+  {motif === 'simulation' && (
+    <Fragment>
+      {runs.map((rx, ri) => (
+        <g transform={`translate(${rx - 33} 96)`}>
+          {topoEdges.map(([a, b]) => {
+            const isHot = hot[ri][0] === a && hot[ri][1] === b;
+            return <line class={isHot ? 'hl strong' : 'edge'} x1={topo[a].x} y1={topo[a].y} x2={topo[b].x} y2={topo[b].y} />;
+          })}
+          {topo.map((p) => <circle class="node" cx={p.x} cy={p.y} r="4.5" />)}
+        </g>
+      ))}
+      {runs.map((rx, ri) => (
+        <text class="lbl" x={rx} y="178" text-anchor="middle">{`run ${ri + 1}`}</text>
+      ))}
+      <path class="bracket" d="M20 160v6h280v-6" />
+    </Fragment>
+  )}
+
+  {motif === 'graph' && (
+    <Fragment>
+      {gedges.map(([a, b]) => <line class="edge" x1={gnodes[a].x} y1={gnodes[a].y} x2={gnodes[b].x} y2={gnodes[b].y} />)}
+      {gedges.filter(([a, b]) => a === hub.i || b === hub.i).map(([a, b]) => (
+        <line class="hl strong" x1={gnodes[a].x} y1={gnodes[a].y} x2={gnodes[b].x} y2={gnodes[b].y} />
+      ))}
+      {gnodes.map((n) => <circle class={n.i === hub.i ? 'q' : 'node'} cx={n.x} cy={n.y} r={n.s} />)}
+    </Fragment>
+  )}
+
+  {motif === 'stream' && (
+    <Fragment>
+      {lanes.map((l) => l.segs.map((s) => <rect class={s.flag ? 'seg flag' : s.x > 176 ? 'seg after' : 'seg'} x={s.x} y={l.y - 3} width={s.w} height="6" rx="3" />))}
+      <line class="gate" x1="176" y1="14" x2="176" y2="186" />
+      <circle class="q" cx="176" cy="14" r="4" />
+    </Fragment>
+  )}
+
+  {motif === 'signal' && (
+    <Fragment>
+      <line class="base" x1="10" y1="100" x2={W - 10} y2="100" />
+      <polyline class="wave" points={pts.join(' ')} />
+      <circle class="ring warm" cx={anomaly.x} cy={anomaly.y} r="11" />
+      <circle class="dot-w" cx={anomaly.x} cy={anomaly.y} r="3.5" />
+    </Fragment>
+  )}
+
+  {motif === 'thermal' && (
+    <Fragment>
+      <defs>
+        <radialGradient id={`heat-${seed}`}>
+          <stop offset="0" stop-color="#b8643c" stop-opacity="0.75" />
+          <stop offset="0.55" stop-color="#b8643c" stop-opacity="0.18" />
+          <stop offset="1" stop-color="#b8643c" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      {[[96, 112, 54, 40], [214, 96, 40, 50], [270, 140, 30, 22]].map(([x, y, rx, ry]) => (
+        <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={`url(#heat-${seed})`} />
+      ))}
+      {Array.from({ length: 9 }, (_, i) => <line class="scan" x1="0" x2={W} y1={20 + i * 20} y2={20 + i * 20} />)}
+      <path class="box" d="M56 66h14M56 66v14M150 66h-14M150 66v14M56 158h14M56 158v-14M150 158h-14M150 158v-14" />
+      <path class="box" d="M182 40h12M182 40v12M248 40h-12M248 40v12M182 150h12M182 150v-12M248 150h-12M248 150v-12" />
+    </Fragment>
+  )}
+</svg>
+
+<style>
+  .motif { width: 100%; height: 100%; display: block; }
+  .dot { fill: var(--navy); opacity: 0.28; }
+  .dot-a { fill: var(--accent); }
+  .dot-w { fill: var(--warm); }
+  .q { fill: var(--navy); }
+  .ring { fill: none; stroke: var(--line-strong); stroke-dasharray: 2 4; }
+  .ring.warm { stroke: var(--warm); stroke-dasharray: none; stroke-width: 1.4; }
+  .hl { stroke: var(--accent); stroke-width: 1.1; opacity: 0.8; }
+  .hl.strong { stroke-width: 2; opacity: 1; }
+  .edge { stroke: var(--navy); stroke-width: 1; opacity: 0.3; }
+  .node { fill: var(--navy); opacity: 0.85; }
+  .tile { fill: var(--navy); }
+  .tile.flag { fill: none; stroke: var(--warm); stroke-width: 1.6; }
+  .cross { stroke: var(--warm); stroke-width: 1.6; stroke-linecap: round; }
+  .lbl { font-family: var(--font-mono); font-size: 10px; fill: var(--slate); }
+  .bracket { fill: none; stroke: var(--line-strong); }
+  .seg { fill: var(--navy); opacity: 0.22; }
+  .seg.after { opacity: 0.4; }
+  .seg.flag { fill: var(--warm); opacity: 1; }
+  .gate { stroke: var(--navy); stroke-width: 1.2; stroke-dasharray: 3 4; }
+  .base { stroke: var(--line-strong); stroke-dasharray: 2 4; }
+  .wave { fill: none; stroke: var(--navy); stroke-width: 1.6; stroke-linejoin: round; opacity: 0.75; }
+  .scan { stroke: var(--navy); opacity: 0.06; }
+  .box { fill: none; stroke: var(--navy); stroke-width: 1.6; stroke-linecap: round; }
+</style>

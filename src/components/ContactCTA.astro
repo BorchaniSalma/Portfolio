@@ -1,0 +1,73 @@
+---
+import { profile } from '../content/profile';
+import { resumeAvailable, socialLinks } from '../lib/site';
+import Icon from './Icon.astro';
+
+interface Props { headingLevel?: 'h2' | 'h1'; }
+const { headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+const links = socialLinks();
+---
+<section id="contact" class="contact section" aria-labelledby="contact-title">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow"><span class="num">—</span> Contact</p>
+      <H id="contact-title">Let's talk about a problem worth solving.</H>
+    </div>
+    <div class="side">
+      <p class="lede">
+        I'm happy to hear from engineering teams, researchers and recruiters working on applied AI, machine learning and data-intensive systems.
+      </p>
+      {profile.availability.enabled && <p class="avail"><span class="dot" aria-hidden="true"></span>{profile.availability.text}</p>}
+      <ul class="channels">
+        {links.map((l) => (
+          <li>
+            <a href={l.href} target={l.kind === 'email' ? undefined : '_blank'} rel={l.kind === 'email' ? undefined : 'me noopener'}>
+              <Icon name={l.kind} />
+              <span class="lbl">{l.label}</span>
+              <span class="val">{l.kind === 'email' ? profile.email : l.href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
+              {l.kind !== 'email' && <span class="visually-hidden">(opens in a new tab)</span>}
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {resumeAvailable && (
+        <a class="btn" href={profile.resume.path} download>
+          <Icon name="download" /> {profile.resume.label} <span class="visually-hidden">(PDF)</span>
+        </a>
+      )}
+      <p class="loc muted">Based in {profile.location}.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { background: var(--paper-2); }
+  .grid { display: grid; gap: 2.5rem 4rem; }
+  @media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .side { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  .avail { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0; font-weight: 500; }
+  .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent); }
+  .channels { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid var(--line-strong); }
+  .channels li { margin: 0; border-bottom: 1px solid var(--line-strong); }
+  .channels a {
+    display: grid;
+    grid-template-columns: 1.4rem 6rem 1fr auto;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 60px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .channels a:hover .val { color: var(--accent); text-decoration: underline; }
+  .channels :global(svg) { width: 1.25rem; height: 1.25rem; color: var(--navy); }
+  .lbl { font-weight: 600; color: var(--navy); }
+  .val { font-family: var(--font-mono); font-size: 0.82rem; color: var(--slate); overflow-wrap: anywhere; }
+  .go { color: var(--slate); }
+  @media (max-width: 480px) {
+    .channels a { grid-template-columns: 1.4rem 1fr auto; }
+    .val { display: none; }
+  }
+  .loc { margin: 0; font-size: 0.92rem; }
+</style>

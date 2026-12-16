@@ -1,0 +1,66 @@
+---
+import { publicRoles } from '../content/experience';
+import { projectBySlug } from '../content/projects';
+
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+---
+<ol class="timeline" class:list={{ compact }}>
+  {publicRoles.map((r) => {
+    const related = r.projects.map(projectBySlug).filter(Boolean);
+    return (
+      <li class="entry" data-reveal>
+        <div class="when">
+          <span class="dates">{r.dates}</span>
+          <span class="where">{r.location}</span>
+        </div>
+        <div class="what">
+          <h3>
+            {r.role}
+            <span class="org">
+              {r.organization}{r.team && <span class="team"> · {r.team}</span>}
+            </span>
+          </h3>
+          <p>{r.summary}</p>
+          {!compact && r.highlights.length > 0 && (
+            <ul class="hl">
+              {r.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+          )}
+          {related.length > 0 && (
+            <p class="related">
+              <span class="visually-hidden">Related case studies: </span>
+              {related.map((p) => p && <a href={`/work/${p.slug}/`}>{p.title}</a>)}
+            </p>
+          )}
+        </div>
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .timeline { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .entry {
+    display: grid;
+    gap: 0.5rem 2.5rem;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--line);
+    margin: 0;
+  }
+  @media (min-width: 760px) {
+    .entry { grid-template-columns: 13rem 1fr; }
+  }
+  .when { display: flex; flex-direction: column; gap: 0.15rem; }
+  .dates { font-family: var(--font-mono); font-size: 0.82rem; color: var(--navy); font-weight: 500; }
+  .where { font-size: 0.88rem; color: var(--slate); }
+  h3 { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.6rem; }
+  .org { font-size: 0.98rem; font-weight: 500; color: var(--slate); letter-spacing: 0; }
+  .what p { max-width: var(--measure); }
+  .hl { max-width: var(--measure); color: var(--ink); margin-top: 0.75rem; }
+  .hl li::marker { color: var(--accent); }
+  .related { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 0.75rem; font-size: 0.92rem; }
+  .related a { font-weight: 500; }
+  .related a::before { content: '↳ '; color: var(--slate); }
+  .compact .entry { padding-block: 1.35rem; }
+</style>
