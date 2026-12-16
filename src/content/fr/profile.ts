@@ -53,4 +53,5 @@ export const profileFr: ProfileTranslation = {
   ],
   availability: { text: 'Ouverte aux échanges sur de nouvelles opportunités en ingénierie IA.' },
   resume: { label: 'Télécharger le CV (anglais)' },
+  portrait: { alt: 'Portrait de Salma Borchani' },
 };
