@@ -5,6 +5,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Public address used for canonical URLs, hreflang, the sitemap and link previews.
+  # Change it here if the site is renamed or gets a custom domain.
+  SITE_URL = "https://salma-borchani.netlify.app"
 
 # Long-lived caching for fingerprinted assets (fonts, CSS)
 [[headers]]
