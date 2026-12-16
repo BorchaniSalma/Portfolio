@@ -19,7 +19,10 @@ const id = (s: string) => `sk-${s.toLowerCase().replace(/[^a-z]+/g, '-')}`;
       </div>
       <div class="portrait" aria-hidden={profile.portrait ? undefined : 'true'}>
         {profile.portrait ? (
-          <img src={profile.portrait.src} alt={profile.portrait.alt} width="480" height="600" loading="eager" decoding="async" />
+          <picture>
+            <source srcset={profile.portrait.webp} type="image/webp" />
+            <img src={profile.portrait.src} alt={profile.portrait.alt} width="400" height="400" loading="eager" decoding="async" />
+          </picture>
         ) : (
           <span class="mono-big">{profile.monogram}</span>
         )}
@@ -142,7 +145,9 @@ const id = (s: string) => `sk-${s.toLowerCase().replace(/[^a-z]+/g, '-')}`;
   @media (min-width: 860px) { .head-grid { grid-template-columns: 1fr auto; } }
   h1 { max-width: 16ch; }
   .portrait { width: clamp(7rem, 18vw, 12rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--navy); display: grid; place-items: center; }
+  .portrait picture { display: contents; }
   .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait:has(img) { box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--line, rgba(0,0,0,.12)); }
   .mono-big { font-family: var(--font-mono); color: var(--paper); font-size: clamp(1.6rem, 4vw, 2.6rem); letter-spacing: 0.06em; }
   .story-grid { display: grid; gap: 1.5rem 4rem; }
   @media (min-width: 900px) { .story-grid { grid-template-columns: 14rem 1fr; } .sticky-h { position: sticky; top: 6rem; align-self: start; } }

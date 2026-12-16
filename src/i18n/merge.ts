@@ -21,7 +21,7 @@ export type PublicationTranslation = Partial<Pick<Publication, 'authorsShort' | 
 };
 export type SkillGroupTranslation = Partial<Pick<SkillGroup, 'name' | 'items' | 'evidence'>>;
 export type ProfileTranslation = DeepPartial<
-  Pick<Profile, 'title' | 'altTitle' | 'location' | 'currentRole' | 'hero' | 'tagline' | 'description' | 'about' | 'valuesIntro' | 'values' | 'languages'>
+  Pick<Profile, 'title' | 'altTitle' | 'location' | 'currentRole' | 'hero' | 'tagline' | 'description' | 'about' | 'valuesIntro' | 'values' | 'languages' | 'portrait'>
 > & { availability?: { text: string }; resume?: { label: string } };
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);

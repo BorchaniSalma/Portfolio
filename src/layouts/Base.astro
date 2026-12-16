@@ -40,6 +40,7 @@ const personLd = {
   name: profile.name,
   jobTitle: profile.title,
   ...(site ? { url: site.href } : {}),
+  ...(site && profile.portrait ? { image: new URL(profile.portrait.src, site).href } : {}),
   address: { '@type': 'PostalAddress', addressLocality: 'Paris', addressCountry: 'FR' },
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'National Institute of Applied Science and Technology (INSAT)' },

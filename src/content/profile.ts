@@ -106,7 +106,14 @@ export const profile = {
    * Portrait. Only a real, approved photo — never a generated image.
    * Put it in /public/images and set the path; leave null to use the monogram.
    */
-  portrait: null as null | { src: string; alt: string },
+  // Photo supplied by Salma. Files live in public/images/ (JPG fallback + WebP).
+  portrait: {
+    src: '/images/salma-borchani.jpg',
+    webp: '/images/salma-borchani.webp',
+    small: '/images/salma-borchani-160.jpg',
+    smallWebp: '/images/salma-borchani-160.webp',
+    alt: 'Portrait of Salma Borchani',
+  } as null | { src: string; webp: string; small: string; smallWebp: string; alt: string },
 };
 
 export type Profile = typeof profile;
