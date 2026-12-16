@@ -216,3 +216,51 @@ li + li { margin-top: 0.35em; }
   .site-header, .site-footer nav, .skip-link, .hero-art, .btn { display: none !important; }
   body { background: #fff; }
 }
+
+/* ------------------------------------------------------------------
+   Themed surfaces: "space" (Wyoming research) and "cyber" (Sesame IT).
+   Redefining the tokens lets every child component (motifs, tags,
+   text) adapt automatically. All text pairs meet WCAG AA on these
+   backgrounds.
+   ------------------------------------------------------------------ */
+.theme-space, .theme-cyber {
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+}
+:where(.theme-space, .theme-cyber) > :where(:not(.backdrop)) { position: relative; z-index: 1; }
+
+.theme-space {
+  --paper: #0c1a26;
+  --paper-2: #10202e;
+  --card: #132636;
+  --ink: #e8eef3;
+  --navy: #f3f6fa;
+  --slate: #a9bccb;
+  --line: #24384a;
+  --line-strong: #3b5267;
+  --accent: #e7c98f;
+  --accent-soft: rgba(231, 201, 143, 0.16);
+  --warm: #f0a77a;
+  --focus: #e7c98f;
+  background: linear-gradient(180deg, #0c1a26 0%, #10233a 100%);
+}
+.theme-cyber {
+  --paper: #102a31;
+  --paper-2: #13323a;
+  --card: #163840;
+  --ink: #e4efee;
+  --navy: #f1f7f6;
+  --slate: #9fbcba;
+  --line: #21414a;
+  --line-strong: #37606a;
+  --accent: #6cc6bb;
+  --accent-soft: rgba(108, 198, 187, 0.16);
+  --warm: #f0a77a;
+  --focus: #8fe0d4;
+  background: radial-gradient(120% 90% at 85% 10%, #1a4a50 0%, #12313a 45%, #0e252c 100%);
+}
+.theme-space a:not(.btn), .theme-cyber a:not(.btn) { color: var(--accent); }
+.theme-space .btn, .theme-cyber .btn { --btn-bg: var(--accent); --btn-fg: #0c1a26; }
+.theme-space .btn:hover, .theme-cyber .btn:hover { background: #fff; border-color: #fff; color: #0c1a26; }
+.theme-space .btn--ghost, .theme-cyber .btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); border-color: var(--line-strong); }

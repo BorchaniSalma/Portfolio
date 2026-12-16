@@ -11,7 +11,7 @@ export const publications: Publication[] = [
     authorsShort: 'Yufeng Luo et al., including Salma Borchani',
     role: 'Co-author',
     venue: 'Open Journal of Astrophysics',
-    venueNote: 'Journal as reported in résumé · preprint arXiv:2507.12784',
+    venueNote: 'Also available as arXiv:2507.12784',
     arxivId: '2507.12784',
     url: 'https://arxiv.org/abs/2507.12784',
     laySummary:

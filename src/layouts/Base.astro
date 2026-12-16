@@ -5,7 +5,7 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { profile } from '../content/profile';
+import { alternatePath, getContent, getLocale } from '../i18n';
 import { socialLinks } from '../lib/site';
 
 interface Props {
@@ -16,6 +16,9 @@ interface Props {
   type?: 'website' | 'article' | 'profile';
   noindex?: boolean;
 }
+
+const locale = getLocale(Astro.url);
+const { profile, t } = getContent(locale);
 
 const {
   title,
@@ -42,12 +45,13 @@ const personLd = {
     { '@type': 'CollegeOrUniversity', name: 'National Institute of Applied Science and Technology (INSAT)' },
     { '@type': 'CollegeOrUniversity', name: 'University of Wyoming' },
   ],
-  knowsLanguage: profile.languages.map((l) => l.name),
+  knowsLanguage: ['Arabic', 'English', 'French'],
+  ...(profile.publishEmail ? { email: `mailto:${profile.email}` } : {}),
   sameAs: socialLinks().filter((l) => l.kind !== 'email').map((l) => l.href),
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -56,6 +60,13 @@ const personLd = {
     <meta name="author" content={profile.name} />
     {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
+    {site && !noindex && (
+      <Fragment>
+        <link rel="alternate" hreflang="en" href={new URL(alternatePath(Astro.url, 'en'), site).href} />
+        <link rel="alternate" hreflang="fr" href={new URL(alternatePath(Astro.url, 'fr'), site).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(alternatePath(Astro.url, 'en'), site).href} />
+      </Fragment>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -69,7 +80,7 @@ const personLd = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${profile.name} — ${profile.title}`} />
-    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale" content={t.ogLocale} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -77,7 +88,7 @@ const personLd = {
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{t.skip}</a>
     <Header />
     <main id="main" tabindex="-1">
       <slot />

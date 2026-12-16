@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+import Journey from '../components/Journey.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import ThemeBackdrop from '../components/ThemeBackdrop.astro';
+import Icon from '../components/Icon.astro';
+import { getContent, getLocale, localize } from '../i18n';
+import { resumeAvailable } from '../lib/site';
+
+const locale = getLocale(Astro.url);
+const { profile, featured, projects, publications, t } = getContent(locale);
+const h = t.home;
+const [lead, ...rest] = featured;
+const pub = publications[0];
+---
+<Base>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="num">●</span> {profile.location}</p>
+        <h1 id="hero-title">
+          <span class="hi">{profile.hero.greeting}</span>
+          <span class="role">{profile.title}</span>
+        </h1>
+        <p class="statement">{profile.hero.statement}</p>
+        <p class="detail">{profile.hero.detail}</p>
+        <div class="cta">
+          <a class="btn" href="#work">{h.exploreWork} <Icon name="arrow" /></a>
+          {resumeAvailable ? (
+            <a class="btn btn--ghost" href={profile.resume.path} download>
+              <Icon name="download" /> {profile.resume.label}<span class="visually-hidden"> (PDF)</span>
+            </a>
+          ) : (
+            <a class="btn btn--ghost" href="#contact">{h.getInTouch}</a>
+          )}
+        </div>
+        {profile.availability.enabled && (
+          <p class="avail"><span class="dot" aria-hidden="true"></span>{profile.availability.text}</p>
+        )}
+      </div>
+      <div class="hero-art-wrap">
+        <HeroArt />
+        <p class="art-caption" aria-hidden="true">{h.artCaption}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="section intro" aria-labelledby="intro-title">
+    <div class="wrap intro-grid">
+      <div>
+        <p class="eyebrow"><span class="num">01</span> {h.approachEyebrow}</p>
+        <h2 id="intro-title">{h.approachTitle}</h2>
+      </div>
+      <div class="intro-body">
+        <p class="lede">{profile.about[0]}</p>
+        <ol class="method" aria-label={h.methodLabel}>
+          {h.method.map((m, i) => (
+            <li data-reveal style={`transition-delay:${i * 80}ms`}>
+              <span class="step">{String(i + 1).padStart(2, '0')}</span>
+              <span class="k">{m.k}</span>
+              <span class="t">{m.t}</span>
+            </li>
+          ))}
+        </ol>
+        <a class="arrow-link" href={localize(locale, '/about/')}>{h.moreAbout} <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected work -->
+  <section id="work" class="section work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num">02</span> {h.workEyebrow}</p>
+          <h2 id="work-title">{h.workTitle}</h2>
+        </div>
+        <p>{h.workIntro}</p>
+      </div>
+      <div class="work-grid">
+        {lead && <ProjectCard project={lead} index={0} size="large" />}
+        <div class="work-pair">
+          {rest.map((p, i) => <ProjectCard project={p} index={i + 1} />)}
+        </div>
+      </div>
+      <p class="all-link">
+        <a class="arrow-link" href={localize(locale, '/work/')}>{h.allCaseStudies(projects.length)} <span class="arr" aria-hidden="true">→</span></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Research: night-sky band -->
+  <section class="section research theme-space" aria-labelledby="research-title">
+    <ThemeBackdrop theme="space" seed={3} constellation={false} />
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num">03</span> {h.researchEyebrow}</p>
+          <h2 id="research-title">{h.researchTitle}</h2>
+        </div>
+        <p>{h.researchIntro}</p>
+      </div>
+      <div class="paper-on-sky">{pub && <ResearchCard pub={pub} />}</div>
+    </div>
+  </section>
+
+  <!-- Journey + timeline preview -->
+  <section class="section journey-sec" aria-labelledby="journey-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num">04</span> {h.journeyEyebrow}</p>
+          <h2 id="journey-title">{h.journeyTitle}</h2>
+        </div>
+        <p>{h.journeyIntro}</p>
+      </div>
+      <Journey />
+      <div class="timeline-preview">
+        <h3 class="visually-hidden">{h.experience}</h3>
+        <ExperienceTimeline compact />
+        <p class="all-link">
+          <a class="arrow-link" href={`${localize(locale, '/about/')}#experience`}>{h.fullExperience} <span class="arr" aria-hidden="true">→</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 7vw, 6rem); overflow: hidden; }
+  .hero-grid { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 980px) { .hero-grid { grid-template-columns: 1.08fr 1fr; gap: 3rem; } }
+  h1 { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1.75rem; }
+  .hi { font-size: var(--step-1); font-weight: 500; color: var(--slate); letter-spacing: -0.005em; }
+  .role { font-size: var(--step-4); }
+  .statement { font-size: var(--step-2); line-height: 1.35; color: var(--ink); letter-spacing: -0.015em; max-width: 30ch; margin-bottom: 1.1rem; }
+  .detail { color: var(--slate); max-width: 52ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .avail { display: inline-flex; align-items: center; gap: 0.6rem; margin: 1.5rem 0 0; font-size: 0.92rem; color: var(--ink); font-weight: 500; }
+  .avail .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(31, 111, 115, 0.18); flex: none; }
+  .hero-art-wrap { position: relative; max-width: 620px; justify-self: center; width: 100%; }
+  .art-caption {
+    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--slate);
+    text-align: right; margin: 0.25rem 0 0; text-transform: uppercase;
+  }
+  @media (max-width: 979px) { .hero-art-wrap { order: -1; max-width: 520px; margin-bottom: -1rem; } .art-caption { display: none; } }
+
+  .intro-grid { display: grid; gap: 2rem 4rem; }
+  @media (min-width: 900px) { .intro-grid { grid-template-columns: 5fr 7fr; } }
+  .intro-body { display: flex; flex-direction: column; gap: 2rem; align-items: flex-start; }
+  .method { list-style: none; padding: 0; margin: 0; width: 100%; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  @media (min-width: 640px) { .method { grid-template-columns: 1fr 1fr; } }
+  .method li {
+    margin: 0; padding: 1.1rem 1rem 1.1rem 0; border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: 2.25rem 1fr; column-gap: 0.25rem;
+  }
+  .step { grid-row: span 2; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); padding-top: 0.2rem; }
+  .k { font-weight: 600; color: var(--navy); }
+  .t { color: var(--slate); font-size: 0.95rem; }
+
+  .work-grid { display: grid; gap: 1.5rem; }
+  .work-pair { display: grid; gap: 1.5rem; }
+  @media (min-width: 760px) { .work-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .all-link { margin-top: 2.25rem; }
+
+  .research { border-top: 0 !important; overflow: hidden; }
+  .research + .section { border-top: 0; }
+  /* The paper card keeps the light palette on the night sky. */
+  .paper-on-sky {
+    --paper: #f8f6f1; --paper-2: #f1eee6; --card: #fdfcf9; --ink: #18303f; --navy: #24465c; --slate: #52626e;
+    --line: #dcd7cc; --line-strong: #b9b2a4; --accent: #1f6f73; --accent-soft: #d8e9e6; --focus: #1f6f73;
+    box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.6);
+    border-radius: var(--radius);
+  }
+  .paper-on-sky :global(a.btn) { --btn-bg: #24465c; --btn-fg: #fff; }
+  .paper-on-sky :global(a.btn:hover) { background: #18303f; border-color: #18303f; color: #fff; }
+
+  .timeline-preview { margin-top: clamp(3rem, 6vw, 4.5rem); }
+</style>

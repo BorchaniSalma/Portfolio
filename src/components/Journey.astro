@@ -1,27 +1,31 @@
 ---
 /** The four-country journey as a quiet, accessible route (an ordered list). */
-import { journey } from '../content/experience';
+import { getContent, getLocale } from '../i18n';
+import ThemeBadge from './ThemeBadge.astro';
+const { journey, t } = getContent(getLocale(Astro.url));
 ---
-<ol class="journey" aria-label="International journey, in order">
+<ol class="journey" aria-label={t.journey.label}>
   {journey.map((j, i) => (
-    <li class="stop" data-reveal style={`transition-delay:${i * 90}ms`}>
-      <span class="pin" aria-hidden="true"><span class="n">{i + 1}</span></span>
+    <li class:list={['stop', j.theme && `stop--${j.theme}`]} data-reveal style={`transition-delay:${i * 90}ms`}>
+      <span class="pin" aria-hidden="true">
+        {j.theme === 'space' ? (
+          <svg viewBox="0 0 16 16"><path d="M8 1.5 9.4 6.6 14.5 8 9.4 9.4 8 14.5 6.6 9.4 1.5 8 6.6 6.6Z" /></svg>
+        ) : j.theme === 'cyber' ? (
+          <svg viewBox="0 0 16 16" class="shield"><path d="M8 1.2 13.6 3.3V7.6c0 3.4-2.4 5.9-5.6 7.2C4.8 13.5 2.4 11 2.4 7.6V3.3Z" /><path d="M5.6 8 7.3 9.7 10.6 6.3" /></svg>
+        ) : (
+          <span class="n">{i + 1}</span>
+        )}
+      </span>
       <span class="period">{j.period}</span>
-      <span class="country">{j.country}</span>
+      <span class="country">{j.label}</span>
       <span class="chapter">{j.chapter}</span>
+      {j.theme && <span class="tb"><ThemeBadge theme={j.theme} label={t.themes[j.theme]} /></span>}
     </li>
   ))}
 </ol>
 
 <style>
-  .journey {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0;
-    position: relative;
-  }
+  .journey { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; position: relative; }
   .stop {
     position: relative;
     display: grid;
@@ -40,7 +44,7 @@ import { journey } from '../content/experience';
   }
   .stop:last-child::before { display: none; }
   .pin {
-    grid-row: span 3;
+    grid-row: span 4;
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 50%;
@@ -52,15 +56,21 @@ import { journey } from '../content/experience';
     font-size: 0.78rem;
     color: var(--navy);
   }
-  .stop:last-child .pin { background: var(--navy); color: var(--paper); }
+  .pin svg { width: 1.05rem; height: 1.05rem; }
+  .stop--space .pin { background: #0c1a26; border-color: #0c1a26; color: #f4dcaa; box-shadow: 0 0 0 4px rgba(201, 164, 94, 0.18); }
+  .stop--space .pin svg { fill: currentColor; }
+  .stop--cyber .pin { background: #0e2228; border-color: #0e2228; color: #8fe0d4; box-shadow: 0 0 0 4px rgba(31, 111, 115, 0.18); }
+  .pin .shield { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
   .period { font-family: var(--font-mono); font-size: 0.75rem; color: var(--slate); text-transform: uppercase; letter-spacing: 0.06em; }
   .country { font-size: var(--step-1); font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
   .chapter { color: var(--slate); font-size: 0.95rem; }
+  .tb { margin-top: 0.5rem; }
 
   @media (min-width: 860px) {
     .journey { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-    .stop { grid-template-columns: 1fr; row-gap: 0.25rem; padding-bottom: 0; padding-right: 1rem; }
+    .stop { grid-template-columns: 1fr; row-gap: 0.25rem; padding-bottom: 0; padding-right: 1rem; align-content: start; }
     .pin { grid-row: auto; margin-bottom: 1rem; }
+    .tb { justify-self: start; }
     .stop::before {
       left: 2.75rem;
       right: -1.5rem;

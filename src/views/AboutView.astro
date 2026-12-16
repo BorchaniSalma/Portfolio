@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import Journey from '../components/Journey.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { getContent, getLocale, localize } from '../i18n';
+
+const locale = getLocale(Astro.url);
+const { profile, education, skillGroups, academicFamiliarity, projectBySlug, t } = getContent(locale);
+const a = t.about;
+const id = (s: string) => `sk-${s.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+---
+<Base title={a.title} description={a.description} type="profile">
+  <section class="section page-head">
+    <div class="wrap head-grid">
+      <div>
+        <p class="eyebrow"><span class="num">●</span> {a.eyebrow}</p>
+        <h1>{a.h1}</h1>
+      </div>
+      <div class="portrait" aria-hidden={profile.portrait ? undefined : 'true'}>
+        {profile.portrait ? (
+          <img src={profile.portrait.src} alt={profile.portrait.alt} width="480" height="600" loading="eager" decoding="async" />
+        ) : (
+          <span class="mono-big">{profile.monogram}</span>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section story" aria-labelledby="story-title">
+    <div class="wrap story-grid">
+      <h2 id="story-title" class="sticky-h">{a.story}</h2>
+      <div class="prose">
+        {profile.about.map((para, i) => <p class={i === 0 ? 'lede' : ''}>{para}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="journey-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">01</span> {a.journey}</p>
+      <h2 id="journey-title" class="mb">{t.home.journeyTitle}</h2>
+      <Journey />
+    </div>
+  </section>
+
+  <section id="experience" class="section" aria-labelledby="exp-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">02</span> {a.experienceEyebrow}</p>
+      <h2 id="exp-title" class="mb">{a.experienceTitle}</h2>
+      <ExperienceTimeline />
+    </div>
+  </section>
+
+  <section id="education" class="section" aria-labelledby="edu-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">03</span> {a.educationEyebrow}</p>
+      <h2 id="edu-title" class="mb">{a.educationTitle}</h2>
+      <div class="edu">
+        {education.map((e) => (
+          <article class="edu-card" data-reveal>
+            <p class="edu-dates">{e.dates} · {e.location}</p>
+            <h3>{e.institution}</h3>
+            <p class="cred">{e.credential}</p>
+            {e.notes.map((n) => <p class="muted">{n}</p>)}
+            {e.honours && (
+              <ul class="tags honours" aria-label={a.honours}>
+                {e.honours.map((h) => <li class="tag">{h}</li>)}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num">04</span> {a.skillsEyebrow}</p>
+          <h2 id="skills-title">{a.skillsTitle}</h2>
+        </div>
+        <p>{a.skillsIntro}</p>
+      </div>
+      <div class="skills">
+        {skillGroups.map((g) => (
+          <section class="skill" aria-labelledby={id(g.name)} data-reveal>
+            <h3 id={id(g.name)}>{g.name}</h3>
+            <ul class="tags">{g.items.map((s) => <li class="tag">{s}</li>)}</ul>
+            <p class="evidence">{g.evidence}</p>
+            {g.projects.length > 0 && (
+              <p class="ev-links">
+                <span class="visually-hidden">{a.see}</span>
+                {g.projects.map((s) => projectBySlug(s)).filter(Boolean).map((p) => p && <a href={localize(locale, `/work/${p.slug}/`)}>{p.title}</a>)}
+              </p>
+            )}
+          </section>
+        ))}
+      </div>
+      <div class="lang-row">
+        <div>
+          <h3 class="mini">{a.languages}</h3>
+          <ul class="langs">
+            {profile.languages.map((l) => <li><strong>{l.name}</strong> <span class="muted">— {l.level}</span></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 class="mini">{a.academic}</h3>
+          <p class="muted">{academicFamiliarity.join(', ')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="values" class="section values-sec" aria-labelledby="values-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num">05</span> {a.valuesEyebrow}</p>
+          <h2 id="values-title">{a.valuesTitle}</h2>
+        </div>
+        <p class="values-intro">{profile.valuesIntro}</p>
+      </div>
+      <ul class="values">
+        {profile.values.map((v) => (
+          <li data-reveal>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ContactCTA />
+</Base>
+
+<style>
+  .page-head { padding-bottom: 1rem; }
+  .head-grid { display: grid; gap: 2rem; align-items: end; }
+  @media (min-width: 860px) { .head-grid { grid-template-columns: 1fr auto; } }
+  h1 { max-width: 16ch; }
+  .portrait { width: clamp(7rem, 18vw, 12rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--navy); display: grid; place-items: center; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .mono-big { font-family: var(--font-mono); color: var(--paper); font-size: clamp(1.6rem, 4vw, 2.6rem); letter-spacing: 0.06em; }
+  .story-grid { display: grid; gap: 1.5rem 4rem; }
+  @media (min-width: 900px) { .story-grid { grid-template-columns: 14rem 1fr; } .sticky-h { position: sticky; top: 6rem; align-self: start; } }
+  .sticky-h { font-size: var(--step-2); }
+  .mb { margin-bottom: 2.5rem; }
+  .edu { display: grid; gap: 1.5rem; }
+  @media (min-width: 860px) { .edu { grid-template-columns: 1fr 1fr; } }
+  .edu-card { padding: 1.75rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; gap: 0.5rem; }
+  .edu-dates { font-family: var(--font-mono); font-size: 0.78rem; color: var(--slate); margin: 0; }
+  .cred { font-weight: 500; color: var(--ink); margin: 0; }
+  .honours { margin-top: 0.5rem; }
+  .honours .tag { border-color: var(--accent); color: #134a4d; background: var(--accent-soft); }
+  .skills { display: grid; gap: 1.25rem; }
+  @media (min-width: 760px) { .skills { grid-template-columns: 1fr 1fr; } }
+  .skill { padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); display: flex; flex-direction: column; gap: 0.85rem; }
+  .evidence { font-size: 0.92rem; color: var(--slate); margin: 0; }
+  .ev-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.88rem; margin: 0; }
+  .ev-links a::before { content: '↳ '; color: var(--slate); }
+  .lang-row { display: grid; gap: 1.5rem 3rem; margin-top: 2.5rem; }
+  @media (min-width: 760px) { .lang-row { grid-template-columns: 2fr 1fr; } }
+  .mini { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate); font-weight: 500; margin-bottom: 0.75rem; }
+  .langs { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+  .langs li { margin: 0; }
+  .values-intro { color: var(--ink) !important; font-size: var(--step-1); line-height: 1.5; }
+  .values { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  @media (min-width: 760px) { .values { grid-template-columns: repeat(2, 1fr); column-gap: 3rem; } }
+  @media (min-width: 1080px) { .values { grid-template-columns: repeat(3, 1fr); } }
+  .values li { margin: 0; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+  .values h3 { margin-bottom: 0.4rem; }
+  .values p { color: var(--slate); }
+</style>

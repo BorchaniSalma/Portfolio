@@ -1,7 +1,9 @@
 ---
-import { profile } from '../content/profile';
-import { nav, socialLinks } from '../lib/site';
+import { getContent, getLocale } from '../i18n';
+import { navFor, socialLinks } from '../lib/site';
 import Icon from './Icon.astro';
+const locale = getLocale(Astro.url);
+const { profile, t } = getContent(locale);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -11,17 +13,17 @@ const year = new Date().getFullYear();
       <p class="muted">{profile.title} · {profile.location}</p>
       <p class="tagline">{profile.tagline}</p>
     </div>
-    <nav aria-label="Footer">
+    <nav aria-label={t.footerNav}>
       <ul class="links">
-        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        {navFor(locale).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
       </ul>
       <ul class="links social">
-        {socialLinks().map((l) => (
+        {socialLinks(locale).map((l) => (
           <li>
             <a href={l.href} rel={l.kind === 'email' ? undefined : 'me noopener'} target={l.kind === 'email' ? undefined : '_blank'}>
               <Icon name={l.kind} />
               <span>{l.label}</span>
-              {l.kind !== 'email' && <span class="visually-hidden">(opens in a new tab)</span>}
+              {l.kind !== 'email' && <span class="visually-hidden">{t.newTab}</span>}
             </a>
           </li>
         ))}
@@ -29,7 +31,7 @@ const year = new Date().getFullYear();
     </nav>
   </div>
   <div class="wrap legal">
-    <p>© {year} {profile.name}. Illustrations are original, abstract and generated for this site.</p>
+    <p>© {year} {profile.name}. {t.legal}</p>
   </div>
 </footer>
 
@@ -39,10 +41,7 @@ const year = new Date().getFullYear();
     color: #e7edf0;
     padding-block: clamp(3rem, 6vw, 4.5rem) 1.5rem;
   }
-  .inner {
-    display: grid;
-    gap: 2.5rem;
-  }
+  .inner { display: grid; gap: 2.5rem; }
   @media (min-width: 800px) {
     .inner { grid-template-columns: 1.3fr 1fr; align-items: start; }
   }

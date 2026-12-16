@@ -1,0 +1,9 @@
+---
+import CaseStudyView from '../../../views/CaseStudyView.astro';
+import { publicProjects } from '../../../content/projects';
+
+export function getStaticPaths() {
+  return publicProjects.map((p) => ({ params: { slug: p.slug } }));
+}
+---
+<CaseStudyView slug={Astro.params.slug} />

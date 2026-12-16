@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import Motif from '../components/Motif.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import Icon from '../components/Icon.astro';
+import ThemeBackdrop from '../components/ThemeBackdrop.astro';
+import ThemeBadge from '../components/ThemeBadge.astro';
+import { getContent, getLocale, localize } from '../i18n';
+
+interface Props { slug: string; }
+const locale = getLocale(Astro.url);
+const { projects, t } = getContent(locale);
+const index = projects.findIndex((x) => x.slug === Astro.props.slug);
+const p = projects[index];
+const next = projects[(index + 1) % projects.length];
+const prev = projects[(index - 1 + projects.length) % projects.length];
+const c = t.cs;
+let n = 0;
+const num = () => String(++n).padStart(2, '0');
+const statusLabel = p.status;
+---
+<Base title={p.title} description={p.summary} type="article">
+  <article>
+    <header class:list={['cs-head', p.theme && `theme-${p.theme}`]}>
+      {p.theme && <ThemeBackdrop theme={p.theme} seed={index + 11} />}
+      <div class="wrap">
+        <p class="crumbs">
+          <a href={localize(locale, '/work/')}>{t.nav.work}</a> <span aria-hidden="true">/</span> <span>{t.categories[p.category] ?? p.category}</span>
+          {p.theme && <span class="crumb-badge"><ThemeBadge theme={p.theme} label={t.themes[p.theme]} tone="dark" /></span>}
+        </p>
+        <h1>{p.title}</h1>
+        <p class="lede summary">{p.summary}</p>
+        <dl class="facts">
+          <div><dt>{c.facts.context}</dt><dd>{t.kinds[p.kind] ?? p.kind}</dd></div>
+          <div><dt>{c.facts.organisation}</dt><dd>{p.organization}</dd></div>
+          <div><dt>{c.facts.when}</dt><dd>{p.dates}</dd></div>
+          <div><dt>{c.facts.status}</dt><dd><span class="status">{statusLabel}</span></dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class:list={['banner-band', p.theme && 'banner-band--themed']}>
+      <div class="wrap">
+        <div class:list={['banner', p.theme && `theme-${p.theme}`]}>
+          {p.theme && <ThemeBackdrop theme={p.theme} seed={index + 31} density={0.5} shield={false} />}
+          <div class="motif-wrap"><Motif motif={p.motif} seed={index + 3} fit="meet" /></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap cs-body">
+      <aside class="side" aria-label={c.summaryLabel}>
+        <h2 class="side-h">{c.stack}</h2>
+        <ul class="tags">{p.stack.map((s) => <li class="tag">{s}</li>)}</ul>
+        {p.topics.length > 0 && (
+          <Fragment>
+            <h2 class="side-h">{c.topics}</h2>
+            <p class="topics">{p.topics.join(' · ')}</p>
+          </Fragment>
+        )}
+        {p.links.length > 0 && (
+          <Fragment>
+            <h2 class="side-h">{c.links}</h2>
+            <ul class="links">
+              {p.links.map((l) => (
+                <li><a href={l.href} target="_blank" rel="noopener">{l.label} <Icon name="arrow-up-right" /><span class="visually-hidden">{t.newTab}</span></a></li>
+              ))}
+            </ul>
+          </Fragment>
+        )}
+        {p.confidentiality && <p class="conf"><span aria-hidden="true">◇</span> {p.confidentiality}</p>}
+      </aside>
+
+      <div class="main-col">
+        <section aria-labelledby="problem">
+          <h2 id="problem"><span class="n" aria-hidden="true">{num()}</span> {c.problem}</h2>
+          <p class="lede">{p.problem}</p>
+          <p class="muted">{p.context}</p>
+        </section>
+
+        <section aria-labelledby="contribution">
+          <h2 id="contribution"><span class="n" aria-hidden="true">{num()}</span> {c.contribution}</h2>
+          <ul class="list">{p.contribution.map((x) => <li>{x}</li>)}</ul>
+        </section>
+
+        {p.approach && p.approach.length > 0 && (
+          <section aria-labelledby="approach">
+            <h2 id="approach"><span class="n" aria-hidden="true">{num()}</span> {c.approach}</h2>
+            <ol class="flow">
+              {p.approach.map((a, i) => <li><span class="i" aria-hidden="true">{i + 1}</span><span>{a}</span></li>)}
+            </ol>
+          </section>
+        )}
+
+        <section aria-labelledby="outcome">
+          <h2 id="outcome"><span class="n" aria-hidden="true">{num()}</span> {c.outcome}</h2>
+          <p>{p.outcome}</p>
+          <div class="metrics">
+            {p.metrics.map((m) => (
+              <figure class="metric">
+                <p class="num">{m.value}</p>
+                <figcaption><span>{m.label}.</span><span class="attr">{m.attribution}.</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        {p.insight && (
+          <section aria-labelledby="insight" class="insight">
+            <h2 id="insight"><span class="n" aria-hidden="true">{num()}</span> {c.insight}</h2>
+            <p>{p.insight}</p>
+          </section>
+        )}
+      </div>
+    </div>
+
+    <nav class="wrap pager" aria-label={c.more}>
+      <a href={localize(locale, `/work/${prev.slug}/`)} class="pg prev"><span class="dir">{c.prev}</span><span class="t">{prev.title}</span></a>
+      <a href={localize(locale, `/work/${next.slug}/`)} class="pg next"><span class="dir">{c.next}</span><span class="t">{next.title}</span></a>
+    </nav>
+  </article>
+  <ContactCTA />
+</Base>
+
+<style>
+  .cs-head { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; overflow: hidden; }
+  .cs-head.theme-space, .cs-head.theme-cyber { padding-bottom: clamp(5rem, 10vw, 8rem); }
+  .crumbs { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate); display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+  .crumbs a { color: var(--accent); }
+  .crumb-badge { margin-left: 0.5rem; }
+  h1 { font-size: var(--step-4); max-width: 18ch; margin-top: 0.75rem; }
+  .summary { max-width: 58ch; margin-top: 1.25rem; color: var(--slate); }
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem 2rem; margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  @media (min-width: 800px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+  .facts dt { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate); }
+  .facts dd { margin: 0.25rem 0 0; font-weight: 500; color: var(--navy); }
+  .status { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .status::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+
+  .banner-band--themed { margin-top: clamp(-5rem, -8vw, -3.5rem); position: relative; z-index: 2; }
+  .banner { position: relative; aspect-ratio: 16 / 6; background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .banner.theme-space, .banner.theme-cyber { box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.55); }
+  .motif-wrap { position: absolute; inset: 1rem; }
+  @media (max-width: 700px) { .banner { aspect-ratio: 16 / 9; } }
+
+  .cs-body { display: grid; gap: 3rem; padding-block: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 960px) { .cs-body { grid-template-columns: 17rem 1fr; gap: 5rem; } .side { position: sticky; top: 6rem; align-self: start; } }
+  .side { display: flex; flex-direction: column; gap: 0.75rem; }
+  .side-h { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate); margin-top: 0.75rem; }
+  .side-h:first-child { margin-top: 0; }
+  .topics { font-size: 0.93rem; margin: 0; }
+  .links { list-style: none; padding: 0; margin: 0; }
+  .links a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; font-weight: 500; }
+  .links :global(svg) { width: 1rem; height: 1rem; }
+  .conf { font-size: 0.85rem; color: var(--slate); border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 0.75rem; }
+
+  .main-col { display: flex; flex-direction: column; gap: 3.25rem; max-width: 70ch; min-width: 0; }
+  .main-col h2 { font-size: var(--step-2); display: flex; align-items: baseline; gap: 0.9rem; margin-bottom: 1.1rem; }
+  .n { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; color: var(--accent); letter-spacing: 0.04em; }
+  .list li::marker { color: var(--accent); }
+  .flow { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .flow li { display: grid; grid-template-columns: 2.25rem 1fr; gap: 1rem; align-items: start; margin: 0; padding-bottom: 1.1rem; position: relative; }
+  .flow li:not(:last-child)::before { content: ''; position: absolute; left: calc(1.125rem - 0.5px); top: 2.25rem; bottom: 0.1rem; border-left: 1px solid var(--line-strong); }
+  .flow .i { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--navy); font-family: var(--font-mono); font-size: 0.78rem; color: var(--navy); background: var(--paper); }
+  .flow li > span:last-child { padding-top: 0.35rem; }
+  .metrics { display: grid; gap: 0.85rem; margin-top: 1.25rem; }
+  .metric { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.25rem; align-items: center; margin: 0; padding: 1.1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 10px 10px 0; }
+  .metric .num { font-size: var(--step-3); font-weight: 600; color: var(--navy); margin: 0; line-height: 1; letter-spacing: -0.03em; }
+  .metric figcaption { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.95rem; }
+  .metric .attr { font-family: var(--font-mono); font-size: 0.74rem; color: var(--slate); }
+  @media (max-width: 480px) { .metric { grid-template-columns: 1fr; gap: 0.5rem; } }
+  .insight { padding: 1.75rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+
+  .pager { display: grid; gap: 1rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 700px) { .pager { grid-template-columns: 1fr 1fr; } }
+  .pg { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; background: var(--card); }
+  .pg:hover { border-color: var(--navy); }
+  .next { text-align: right; }
+  .dir { font-family: var(--font-mono); font-size: 0.75rem; color: var(--slate); text-transform: uppercase; letter-spacing: 0.06em; }
+  .t { font-weight: 600; color: var(--navy); }
+</style>

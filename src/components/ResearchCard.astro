@@ -1,23 +1,29 @@
 ---
 import type { Publication } from '../content/types';
+import { getContent, getLocale } from '../i18n';
 import Icon from './Icon.astro';
 import Motif from './Motif.astro';
+import ThemeBackdrop from './ThemeBackdrop.astro';
 
 interface Props { pub: Publication; headingLevel?: 'h2' | 'h3'; showMethod?: boolean; }
 const { pub, headingLevel = 'h3', showMethod = false } = Astro.props;
+const { t } = getContent(getLocale(Astro.url));
 const H = headingLevel;
 ---
 <article class="paper" data-reveal>
-  <div class="art"><Motif motif="survey" seed={11} /></div>
+  <div class="art theme-space">
+    <ThemeBackdrop theme="space" seed={21} density={0.8} />
+    <div class="motif-wrap"><Motif motif="survey" seed={11} /></div>
+  </div>
   <div class="content">
     <p class="kicker">
       <span class="badge">{pub.role}</span>
       <span>{pub.venue}</span>
     </p>
-    <H class="title">{pub.title}</H>
+    <H class="title" lang="en">{pub.title}</H>
     <p class="authors">{pub.authorsShort}</p>
     <p class="summary">{pub.laySummary}</p>
-    {showMethod && <p class="method"><strong>Method.</strong> {pub.method}</p>}
+    {showMethod && <p class="method"><strong>{t.paper.method}</strong> {pub.method}</p>}
     <figure class="result">
       <p class="num">{pub.teamResult.value}</p>
       <figcaption>
@@ -27,7 +33,7 @@ const H = headingLevel;
     </figure>
     <div class="actions">
       <a class="btn" href={pub.url} target="_blank" rel="noopener">
-        <Icon name="paper" /> Read paper <span class="visually-hidden">on arXiv (opens in a new tab)</span>
+        <Icon name="paper" /> {t.paper.read} <span class="visually-hidden">{t.paper.readSr}</span>
       </a>
       <span class="note">{pub.venueNote}</span>
     </div>
@@ -41,12 +47,13 @@ const H = headingLevel;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     overflow: hidden;
+    color: var(--ink);
   }
   @media (min-width: 900px) {
     .paper { grid-template-columns: 2fr 3fr; }
   }
-  .art { background: var(--paper-2); min-height: 220px; padding: 1.5rem; display: grid; }
-  @media (min-width: 900px) { .art { border-right: 1px solid var(--line); } }
+  .art { min-height: 240px; overflow: hidden; }
+  .motif-wrap { position: absolute; inset: 1.5rem; }
   .content { padding: clamp(1.5rem, 4vw, 2.75rem); display: flex; flex-direction: column; gap: 0.85rem; }
   .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0; font-size: 0.9rem; color: var(--slate); }
   .badge {

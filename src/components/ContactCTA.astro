@@ -1,23 +1,21 @@
 ---
-import { profile } from '../content/profile';
+import { getContent, getLocale } from '../i18n';
 import { resumeAvailable, socialLinks } from '../lib/site';
 import Icon from './Icon.astro';
 
-interface Props { headingLevel?: 'h2' | 'h1'; }
-const { headingLevel = 'h2' } = Astro.props;
-const H = headingLevel;
-const links = socialLinks();
+const locale = getLocale(Astro.url);
+const { profile, t } = getContent(locale);
+const links = socialLinks(locale);
+const pretty = (href: string) => href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 <section id="contact" class="contact section" aria-labelledby="contact-title">
   <div class="wrap grid">
     <div>
-      <p class="eyebrow"><span class="num">—</span> Contact</p>
-      <H id="contact-title">Let's talk about a problem worth solving.</H>
+      <p class="eyebrow"><span class="num">—</span> {t.contact.eyebrow}</p>
+      <h2 id="contact-title">{t.contact.title}</h2>
     </div>
     <div class="side">
-      <p class="lede">
-        I'm happy to hear from engineering teams, researchers and recruiters working on applied AI, machine learning and data-intensive systems.
-      </p>
+      <p class="lede">{t.contact.intro}</p>
       {profile.availability.enabled && <p class="avail"><span class="dot" aria-hidden="true"></span>{profile.availability.text}</p>}
       <ul class="channels">
         {links.map((l) => (
@@ -25,8 +23,8 @@ const links = socialLinks();
             <a href={l.href} target={l.kind === 'email' ? undefined : '_blank'} rel={l.kind === 'email' ? undefined : 'me noopener'}>
               <Icon name={l.kind} />
               <span class="lbl">{l.label}</span>
-              <span class="val">{l.kind === 'email' ? profile.email : l.href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
-              {l.kind !== 'email' && <span class="visually-hidden">(opens in a new tab)</span>}
+              <span class="val">{l.kind === 'email' ? profile.email : pretty(l.href)}</span>
+              {l.kind !== 'email' && <span class="visually-hidden">{t.newTab}</span>}
               <span class="go" aria-hidden="true">↗</span>
             </a>
           </li>
@@ -37,7 +35,7 @@ const links = socialLinks();
           <Icon name="download" /> {profile.resume.label} <span class="visually-hidden">(PDF)</span>
         </a>
       )}
-      <p class="loc muted">Based in {profile.location}.</p>
+      <p class="loc muted">{t.contact.based(profile.location)}</p>
     </div>
   </div>
 </section>
@@ -47,8 +45,11 @@ const links = socialLinks();
   .grid { display: grid; gap: 2.5rem 4rem; }
   @media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr; align-items: start; } }
   .side { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
-  .avail { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0; font-weight: 500; }
-  .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent); }
+  .avail {
+    display: inline-flex; align-items: center; gap: 0.6rem; margin: 0; font-weight: 500;
+    padding: 0.55rem 1rem; border-radius: 999px; background: var(--accent-soft); color: #134a4d;
+  }
+  .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent); flex: none; box-shadow: 0 0 0 4px rgba(31, 111, 115, 0.18); }
   .channels { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid var(--line-strong); }
   .channels li { margin: 0; border-bottom: 1px solid var(--line-strong); }
   .channels a {
