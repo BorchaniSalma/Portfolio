@@ -1,29 +1,40 @@
 ---
-import { profile } from '../content/profile';
-import { nav } from '../lib/site';
+import { alternatePath, getContent, getLocale, localize } from '../i18n';
+import { navFor } from '../lib/site';
 
+const locale = getLocale(Astro.url);
+const { profile, t } = getContent(locale);
+const nav = navFor(locale);
+const other = locale === 'en' ? 'fr' : 'en';
+const altHref = alternatePath(Astro.url, other);
 const path = Astro.url.pathname.replace(/\/+$/, '/') || '/';
-const isCurrent = (href: string) => !href.includes('#') && href !== '/' && path.startsWith(href);
+const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href) && href !== localize(locale, '/');
 ---
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label={`${profile.name}, home`}>
+    <a class="brand" href={localize(locale, '/')} aria-label={`${profile.name}, ${t.homeLabel}`}>
       <span class="mono" aria-hidden="true">{profile.monogram}</span>
       <span class="brand-name">{profile.name}</span>
     </a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
-      <span class="visually-hidden">Menu</span>
+      <span class="visually-hidden">{t.menu}</span>
       <span class="burger" aria-hidden="true"><span></span><span></span></span>
     </button>
 
-    <nav id="site-nav" class="nav" aria-label="Main">
+    <nav id="site-nav" class="nav" aria-label={t.mainNav}>
       <ul>
         {nav.map((item) => (
           <li>
             <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
           </li>
         ))}
+        <li class="lang-item">
+          <a class="lang" href={altHref} hreflang={other} lang={other} title={t.switchToLabel}>
+            <span class="visually-hidden">{t.switchToLabel}</span>
+            <span aria-hidden="true"><span class="cur">{locale.toUpperCase()}</span><span class="slash">/</span>{other.toUpperCase()}</span>
+          </a>
+        </li>
       </ul>
     </nav>
   </div>
@@ -127,6 +138,12 @@ const isCurrent = (href: string) => !href.includes('#') && href !== '/' && path.
   .nav a[aria-current='page']::after { transform: scaleX(1); }
   .nav a[aria-current='page'] { color: var(--navy); }
 
+  .lang { font-family: var(--font-mono); font-size: 0.8rem !important; letter-spacing: 0.04em; color: var(--slate) !important; gap: 0.15rem; }
+  .lang .cur { color: var(--navy); font-weight: 500; }
+  .lang .slash { margin-inline: 0.25rem; opacity: 0.6; }
+  .lang::after { display: none; }
+  .lang-item { border-left: 1px solid var(--line); padding-left: clamp(0.25rem, 1.5vw, 1rem); }
+
   .menu-toggle {
     display: none;
     width: 44px;
@@ -157,6 +174,7 @@ const isCurrent = (href: string) => !href.includes('#') && href !== '/' && path.
     :global(.has-menu) .nav ul { flex-direction: column; gap: 0; }
     :global(.has-menu) .nav a { width: 100%; font-size: 1.1rem; min-height: 52px; border-bottom: 1px solid var(--line); }
     :global(.has-menu) .nav a::after { display: none; }
+    :global(.has-menu) .lang-item { border-left: 0; padding-left: 0; }
     /* Without JS: compact inline nav */
     .nav ul { gap: 0; }
     .nav a { font-size: 0.9rem; }

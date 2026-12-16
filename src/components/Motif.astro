@@ -7,8 +7,8 @@
 import type { Motif } from '../content/types';
 import { rng, round } from '../lib/random';
 
-interface Props { motif: Motif; seed?: number; }
-const { motif, seed = 7 } = Astro.props;
+interface Props { motif: Motif; seed?: number; fit?: 'slice' | 'meet'; }
+const { motif, seed = 7, fit = 'slice' } = Astro.props;
 const W = 320;
 const H = 200;
 const r = rng(seed * 9973 + motif.length * 131);
@@ -80,7 +80,7 @@ for (let x = 10; x <= W - 10; x += 4) {
   pts.push(`${x},${round(y)}`);
 }
 ---
-<svg class={`motif motif-${motif}`} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+<svg class={`motif motif-${motif}`} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false" preserveAspectRatio={`xMidYMid ${fit}`}>
   {motif === 'retrieval' && (
     <Fragment>
       {[26, 48, 72].map((rad) => <circle class="ring" cx={q.x} cy={q.y} r={rad} />)}

@@ -37,6 +37,9 @@ export type ProjectCategory =
 
 export type ProjectKind = 'Professional' | 'Research' | 'Internship';
 
+/** Visual flair: cybersecurity (Sesame IT work) or space (Wyoming research). */
+export type Theme = 'cyber' | 'space';
+
 export type Motif = 'retrieval' | 'survey' | 'simulation' | 'graph' | 'stream' | 'signal' | 'thermal';
 
 export interface Project {
@@ -67,6 +70,7 @@ export interface Project {
   confidentiality?: string;
   links: Link[];
   motif: Motif;
+  theme?: Theme;
   featured: boolean;
   /** Homepage order for featured projects (lower first). */
   featuredOrder?: number;
@@ -85,6 +89,7 @@ export interface Role {
   highlights: string[];
   /** Slugs of related case studies. */
   projects: string[];
+  theme?: Theme;
   visibility: Visibility;
 }
 

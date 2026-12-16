@@ -80,14 +80,14 @@ export const profile = {
    * so it stays hidden until `publishEmail` is set to true.
    */
   email: 'sborcheni@gmail.com',
-  publishEmail: false,
+  publishEmail: true,
 
   /**
    * "Open to opportunities" note. Off by default (brief §2): confirm before
    * enabling while employed. The text is shown in the contact section only.
    */
   availability: {
-    enabled: false,
+    enabled: true,
     text: 'Open to conversations about new AI engineering opportunities.',
   },
 
@@ -107,6 +107,6 @@ export const profile = {
    * Put it in /public/images and set the path; leave null to use the monogram.
    */
   portrait: null as null | { src: string; alt: string },
-} as const;
+};
 
 export type Profile = typeof profile;

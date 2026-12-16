@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import ThemeBackdrop from '../components/ThemeBackdrop.astro';
+import ThemeBadge from '../components/ThemeBadge.astro';
+import { getContent, getLocale, localize } from '../i18n';
+
+const locale = getLocale(Astro.url);
+const { publications, projectBySlug, t } = getContent(locale);
+const r = t.research;
+const researchProject = projectBySlug('astronomical-image-quality');
+---
+<Base title={r.title} description={r.description}>
+  <section class="section page-head theme-space">
+    <ThemeBackdrop theme="space" seed={8} />
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">●</span> {r.eyebrow}</p>
+      <h1>{r.h1}</h1>
+      <p class="lede intro">{r.intro}</p>
+      <ThemeBadge theme="space" label={t.themes.space} tone="dark" />
+    </div>
+  </section>
+
+  <section class="section pubs" aria-labelledby="pubs-title">
+    <div class="wrap">
+      <h2 id="pubs-title" class="sub">{r.publications}</h2>
+      <div class="list">
+        {publications.map((p) => <ResearchCard pub={p} showMethod />)}
+      </div>
+      <p class="fine muted">{r.fine}</p>
+      {researchProject && (
+        <p><a class="arrow-link" href={localize(locale, `/work/${researchProject.slug}/`)}>{r.readCase} <span class="arr" aria-hidden="true">→</span></a></p>
+      )}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="practice-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num">—</span> {r.practiceEyebrow}</p>
+          <h2 id="practice-title">{r.practiceTitle}</h2>
+        </div>
+        <p>{r.practiceIntro}</p>
+      </div>
+      <ol class="practices">
+        {r.practices.map((p, i) => (
+          <li data-reveal>
+            <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <ContactCTA />
+</Base>
+
+<style>
+  .page-head { overflow: hidden; padding-bottom: clamp(4rem, 8vw, 6rem); }
+  .intro { max-width: 62ch; margin: 1.25rem 0 1.75rem; color: var(--slate); }
+  .pubs { border-top: 0 !important; }
+  .sub { font-size: var(--step-2); margin-bottom: 1.5rem; }
+  .list { display: grid; gap: 1.5rem; }
+  .fine { font-size: 0.88rem; margin: 1.25rem 0 2rem; max-width: 70ch; }
+  .practices { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
+  @media (min-width: 860px) { .practices { grid-template-columns: repeat(3, 1fr); } }
+  .practices li { margin: 0; padding: 1.75rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .practices .n { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); }
+  .practices h3 { margin: 0.75rem 0 0.6rem; }
+  .practices p { color: var(--slate); }
+</style>

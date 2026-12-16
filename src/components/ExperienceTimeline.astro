@@ -1,18 +1,21 @@
 ---
-import { publicRoles } from '../content/experience';
-import { projectBySlug } from '../content/projects';
+import { getContent, getLocale, localize } from '../i18n';
+import ThemeBadge from './ThemeBadge.astro';
 
 interface Props { compact?: boolean; }
 const { compact = false } = Astro.props;
+const locale = getLocale(Astro.url);
+const { roles, projectBySlug, t } = getContent(locale);
 ---
 <ol class="timeline" class:list={{ compact }}>
-  {publicRoles.map((r) => {
+  {roles.map((r) => {
     const related = r.projects.map(projectBySlug).filter(Boolean);
     return (
-      <li class="entry" data-reveal>
+      <li class:list={['entry', r.theme && `entry--${r.theme}`]} data-reveal>
         <div class="when">
           <span class="dates">{r.dates}</span>
           <span class="where">{r.location}</span>
+          {r.theme && <span class="tb"><ThemeBadge theme={r.theme} label={t.themes[r.theme]} /></span>}
         </div>
         <div class="what">
           <h3>
@@ -29,8 +32,8 @@ const { compact = false } = Astro.props;
           )}
           {related.length > 0 && (
             <p class="related">
-              <span class="visually-hidden">Related case studies: </span>
-              {related.map((p) => p && <a href={`/work/${p.slug}/`}>{p.title}</a>)}
+              <span class="visually-hidden">{t.timeline.related}</span>
+              {related.map((p) => p && <a href={localize(locale, `/work/${p.slug}/`)}>{p.title}</a>)}
             </p>
           )}
         </div>
@@ -42,16 +45,29 @@ const { compact = false } = Astro.props;
 <style>
   .timeline { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
   .entry {
+    position: relative;
     display: grid;
     gap: 0.5rem 2.5rem;
     padding-block: 1.75rem;
     border-bottom: 1px solid var(--line);
     margin: 0;
   }
+  .entry--cyber::before, .entry--space::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * clamp(0.75rem, 2vw, 1.5rem));
+    top: 1.75rem;
+    bottom: 1.75rem;
+    width: 3px;
+    border-radius: 3px;
+  }
+  .entry--cyber::before { background: linear-gradient(#1f6f73, #6cc6bb); }
+  .entry--space::before { background: linear-gradient(#24324f, #c9a45e); }
   @media (min-width: 760px) {
     .entry { grid-template-columns: 13rem 1fr; }
   }
-  .when { display: flex; flex-direction: column; gap: 0.15rem; }
+  .when { display: flex; flex-direction: column; gap: 0.15rem; align-items: flex-start; }
+  .tb { margin-top: 0.6rem; }
   .dates { font-family: var(--font-mono); font-size: 0.82rem; color: var(--navy); font-weight: 500; }
   .where { font-size: 0.88rem; color: var(--slate); }
   h3 { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.6rem; }

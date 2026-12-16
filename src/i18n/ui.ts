@@ -1,0 +1,313 @@
+/**
+ * Interface strings (navigation, headings, labels) in each language.
+ * Facts and long-form copy live in src/content (English) and
+ * src/content/fr (French translations).
+ */
+export const locales = ['en', 'fr'] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = 'en';
+
+const en = {
+  langName: 'English',
+  htmlLang: 'en',
+  ogLocale: 'en_GB',
+  switchTo: 'Français',
+  switchToLabel: 'Lire cette page en français',
+  skip: 'Skip to content',
+  homeLabel: 'home',
+  menu: 'Menu',
+  mainNav: 'Main',
+  footerNav: 'Footer',
+  newTab: '(opens in a new tab)',
+  nav: { work: 'Work', research: 'Research', about: 'About', contact: 'Contact' },
+  legal: 'Illustrations are original, abstract and generated for this site.',
+
+  categories: {
+    'Generative AI': 'Generative AI',
+    'ML Engineering': 'ML Engineering',
+    Research: 'Research',
+    'Data Engineering': 'Data Engineering',
+    'Computer Vision': 'Computer Vision',
+  } as Record<string, string>,
+  kinds: { Professional: 'Professional', Research: 'Research', Internship: 'Internship' } as Record<string, string>,
+  themes: { cyber: 'Cybersecurity', space: 'Astrophysics' },
+
+  home: {
+    exploreWork: 'Explore my work',
+    getInTouch: 'Get in touch',
+    artCaption: 'scattered signal → reliable structure',
+    approachEyebrow: 'Approach',
+    approachTitle: 'From research questions to systems that hold up.',
+    method: [
+      { k: 'Understand', t: 'the problem, the data and what actually matters' },
+      { k: 'Design', t: 'an architecture that fits the constraints' },
+      { k: 'Validate', t: 'with experiments and the test conditions it needs' },
+      { k: 'Deploy', t: 'with tests, automation and integrity checks' },
+    ],
+    methodLabel: 'How I work',
+    moreAbout: 'More about me',
+    workEyebrow: 'Selected work',
+    workTitle: 'Three problems, three kinds of evidence.',
+    workIntro:
+      'A private retrieval platform, a published research method and an evaluation environment built from scratch — spanning generative AI, scientific deep learning and ML validation.',
+    allCaseStudies: (n: number) => `All ${n} case studies`,
+    researchEyebrow: 'Research',
+    researchTitle: 'Published research on large imaging surveys.',
+    researchIntro:
+      'My research internship in the Department of Physics and Astronomy at the University of Wyoming led to a co-authored paper on finding poor-quality exposures with semi-supervised learning.',
+    journeyEyebrow: 'Journey',
+    journeyTitle: 'Four countries, one thread.',
+    journeyIntro:
+      'From scientific imaging research in the United States to data engineering for a UK-based company and applied AI in cybersecurity in France.',
+    experience: 'Experience',
+    fullExperience: 'Full experience, education and skills',
+  },
+
+  card: { technologies: 'Technologies', readCase: 'Read case study' },
+
+  work: {
+    title: 'Work',
+    description:
+      'Case studies in generative AI, ML engineering, scientific research, data engineering and computer vision by Salma Borchani.',
+    eyebrow: 'Work',
+    h1: 'Case studies',
+    intro:
+      'Professional, research and internship projects — each told as problem, contribution, approach and outcome. Employer projects are described at a level approved for publication.',
+    categoriesLabel: 'Project categories',
+  },
+
+  cs: {
+    facts: { context: 'Context', organisation: 'Organisation', when: 'When', status: 'Status' },
+    summaryLabel: 'Project summary',
+    stack: 'Stack & concepts',
+    topics: 'Topics',
+    links: 'Links',
+    problem: 'The problem',
+    contribution: 'My contribution',
+    approach: 'Approach',
+    outcome: 'Outcome',
+    insight: 'Why it matters',
+    more: 'More case studies',
+    prev: '← Previous',
+    next: 'Next →',
+  },
+
+  paper: { read: 'Read paper', readSr: 'on arXiv (opens in a new tab)', method: 'Method.' },
+
+  research: {
+    title: 'Research',
+    description:
+      'Research and publications by Salma Borchani, including a co-authored paper on identifying bad exposures in large astronomical imaging surveys with semi-supervised learning.',
+    eyebrow: 'Research',
+    h1: 'Research & publications',
+    intro:
+      'Curiosity drives my research. Engineering turns it into impact. My research experience comes from deep learning work on astronomical imaging surveys in the Department of Physics and Astronomy at the University of Wyoming.',
+    publications: 'Publications',
+    fine: 'The 780-exposures figure is a result of the research team as reported in the paper; it is not an individual result. Full author list and publication details are available on arXiv.',
+    readCase: 'Read the research case study',
+    practiceEyebrow: 'In practice',
+    practiceTitle: 'A research habit in an engineering role.',
+    practiceIntro: 'The same discipline carries into industry work: question the assumptions, test properly, then build.',
+    practices: [
+      {
+        t: 'Reading the literature',
+        d: 'Working from published methods — self-supervised representations, semi-supervised classification — and understanding their assumptions before applying them.',
+      },
+      {
+        t: 'Designing experiments',
+        d: 'Setting up evaluations that can actually answer the question, including building synthetic test environments when real data is not enough.',
+      },
+      { t: 'Translating into engineering', d: 'Turning findings into pipelines and services that can be tested, deployed and maintained.' },
+    ],
+  },
+
+  about: {
+    title: 'About',
+    description:
+      'About Salma Borchani: background, experience, education, skills and values of an AI engineer and data scientist based in Paris.',
+    eyebrow: 'About',
+    h1: 'Understanding the why, then building the how.',
+    story: 'My story',
+    journey: 'Journey',
+    experienceEyebrow: 'Experience',
+    experienceTitle: 'Professional experience',
+    educationEyebrow: 'Education',
+    educationTitle: 'Education',
+    honours: 'Honours',
+    skillsEyebrow: 'Skills',
+    skillsTitle: 'Skills, shown where they were used.',
+    skillsIntro: 'Grouped by area, each with the work that demonstrates it. No percentage bars — the case studies are the evidence.',
+    see: 'See: ',
+    languages: 'Languages',
+    academic: 'Academic familiarity',
+    valuesEyebrow: 'Values & direction',
+    valuesTitle: 'How I like to work.',
+  },
+
+  timeline: { related: 'Related case studies: ' },
+  journey: { label: 'International journey, in order' },
+
+  contact: {
+    eyebrow: 'Contact',
+    title: "Let's talk about a problem worth solving.",
+    intro:
+      "I'm happy to hear from engineering teams, researchers and recruiters working on applied AI, machine learning and data-intensive systems.",
+    based: (loc: string) => `Based in ${loc}.`,
+    email: 'Email',
+  },
+};
+
+export type UI = typeof en;
+
+const fr: UI = {
+  langName: 'Français',
+  htmlLang: 'fr',
+  ogLocale: 'fr_FR',
+  switchTo: 'English',
+  switchToLabel: 'Read this page in English',
+  skip: 'Aller au contenu',
+  homeLabel: 'accueil',
+  menu: 'Menu',
+  mainNav: 'Navigation principale',
+  footerNav: 'Pied de page',
+  newTab: '(s’ouvre dans un nouvel onglet)',
+  nav: { work: 'Projets', research: 'Recherche', about: 'À propos', contact: 'Contact' },
+  legal: 'Les illustrations sont originales, abstraites et générées pour ce site.',
+
+  categories: {
+    'Generative AI': 'IA générative',
+    'ML Engineering': 'Ingénierie ML',
+    Research: 'Recherche',
+    'Data Engineering': 'Data engineering',
+    'Computer Vision': 'Vision par ordinateur',
+  },
+  kinds: { Professional: 'Professionnel', Research: 'Recherche', Internship: 'Stage' },
+  themes: { cyber: 'Cybersécurité', space: 'Astrophysique' },
+
+  home: {
+    exploreWork: 'Découvrir mes projets',
+    getInTouch: 'Me contacter',
+    artCaption: 'signal dispersé → structure fiable',
+    approachEyebrow: 'Approche',
+    approachTitle: 'Des questions de recherche aux systèmes qui tiennent la route.',
+    method: [
+      { k: 'Comprendre', t: 'le problème, les données et ce qui compte vraiment' },
+      { k: 'Concevoir', t: 'une architecture adaptée aux contraintes' },
+      { k: 'Valider', t: 'par l’expérimentation et les conditions de test nécessaires' },
+      { k: 'Déployer', t: 'avec des tests, de l’automatisation et des contrôles d’intégrité' },
+    ],
+    methodLabel: 'Ma façon de travailler',
+    moreAbout: 'En savoir plus sur moi',
+    workEyebrow: 'Projets choisis',
+    workTitle: 'Trois problèmes, trois types de preuves.',
+    workIntro:
+      'Une plateforme de recherche d’information privée, une méthode de recherche publiée et un environnement d’évaluation construit de zéro — entre IA générative, deep learning scientifique et validation de modèles.',
+    allCaseStudies: (n: number) => `Les ${n} études de cas`,
+    researchEyebrow: 'Recherche',
+    researchTitle: 'Une publication sur les grands relevés d’imagerie.',
+    researchIntro:
+      'Mon stage de recherche au département de physique et d’astronomie de l’Université du Wyoming a donné lieu à un article co-écrit sur la détection d’expositions de mauvaise qualité par apprentissage semi-supervisé.',
+    journeyEyebrow: 'Parcours',
+    journeyTitle: 'Quatre pays, un même fil conducteur.',
+    journeyIntro:
+      'De la recherche en imagerie scientifique aux États-Unis au data engineering pour une entreprise britannique, puis à l’IA appliquée à la cybersécurité en France.',
+    experience: 'Expérience',
+    fullExperience: 'Expérience, formation et compétences',
+  },
+
+  card: { technologies: 'Technologies', readCase: 'Lire l’étude de cas' },
+
+  work: {
+    title: 'Projets',
+    description:
+      'Études de cas de Salma Borchani en IA générative, ingénierie ML, recherche scientifique, data engineering et vision par ordinateur.',
+    eyebrow: 'Projets',
+    h1: 'Études de cas',
+    intro:
+      'Projets professionnels, de recherche et de stage — présentés selon le problème, ma contribution, l’approche et le résultat. Les projets d’entreprise sont décrits à un niveau autorisé pour publication.',
+    categoriesLabel: 'Catégories de projets',
+  },
+
+  cs: {
+    facts: { context: 'Contexte', organisation: 'Organisation', when: 'Période', status: 'Statut' },
+    summaryLabel: 'Résumé du projet',
+    stack: 'Technologies & concepts',
+    topics: 'Thèmes',
+    links: 'Liens',
+    problem: 'Le problème',
+    contribution: 'Ma contribution',
+    approach: 'Approche',
+    outcome: 'Résultat',
+    insight: 'Pourquoi c’est important',
+    more: 'Autres études de cas',
+    prev: '← Précédent',
+    next: 'Suivant →',
+  },
+
+  paper: { read: 'Lire l’article', readSr: 'sur arXiv (s’ouvre dans un nouvel onglet)', method: 'Méthode.' },
+
+  research: {
+    title: 'Recherche',
+    description:
+      'Recherche et publications de Salma Borchani, dont un article co-écrit sur l’identification d’expositions défectueuses dans les grands relevés d’imagerie astronomique par apprentissage semi-supervisé.',
+    eyebrow: 'Recherche',
+    h1: 'Recherche & publications',
+    intro:
+      'La curiosité guide ma recherche. L’ingénierie la transforme en impact. Mon expérience de recherche vient de travaux de deep learning sur des relevés d’imagerie astronomique, au département de physique et d’astronomie de l’Université du Wyoming.',
+    publications: 'Publications',
+    fine: 'Le chiffre de 780 expositions est un résultat de l’équipe de recherche tel que rapporté dans l’article ; ce n’est pas un résultat individuel. La liste complète des auteurs et les détails de publication sont disponibles sur arXiv.',
+    readCase: 'Lire l’étude de cas de recherche',
+    practiceEyebrow: 'En pratique',
+    practiceTitle: 'Une démarche de recherche dans un rôle d’ingénieure.',
+    practiceIntro: 'La même rigueur s’applique en entreprise : questionner les hypothèses, tester correctement, puis construire.',
+    practices: [
+      {
+        t: 'Lire la littérature',
+        d: 'S’appuyer sur des méthodes publiées — représentations auto-supervisées, classification semi-supervisée — et comprendre leurs hypothèses avant de les appliquer.',
+      },
+      {
+        t: 'Concevoir des expériences',
+        d: 'Mettre en place des évaluations capables de répondre réellement à la question, y compris des environnements de test synthétiques quand les données réelles ne suffisent pas.',
+      },
+      { t: 'Passer à l’ingénierie', d: 'Transformer les résultats en pipelines et en services testables, déployables et maintenables.' },
+    ],
+  },
+
+  about: {
+    title: 'À propos',
+    description:
+      'À propos de Salma Borchani : parcours, expérience, formation, compétences et valeurs d’une ingénieure IA et data scientist basée à Paris.',
+    eyebrow: 'À propos',
+    h1: 'Comprendre le pourquoi, puis construire le comment.',
+    story: 'Mon histoire',
+    journey: 'Parcours',
+    experienceEyebrow: 'Expérience',
+    experienceTitle: 'Expérience professionnelle',
+    educationEyebrow: 'Formation',
+    educationTitle: 'Formation',
+    honours: 'Distinctions',
+    skillsEyebrow: 'Compétences',
+    skillsTitle: 'Des compétences, là où elles ont servi.',
+    skillsIntro:
+      'Regroupées par domaine, chacune avec les projets qui la démontrent. Pas de jauges en pourcentage — les études de cas font office de preuve.',
+    see: 'Voir : ',
+    languages: 'Langues',
+    academic: 'Notions académiques',
+    valuesEyebrow: 'Valeurs & cap',
+    valuesTitle: 'Ma façon de travailler.',
+  },
+
+  timeline: { related: 'Études de cas liées : ' },
+  journey: { label: 'Parcours international, dans l’ordre' },
+
+  contact: {
+    eyebrow: 'Contact',
+    title: 'Parlons d’un problème qui mérite d’être résolu.',
+    intro:
+      'Je serai ravie d’échanger avec des équipes techniques, des chercheurs et des recruteurs qui travaillent sur l’IA appliquée, le machine learning et les systèmes à forte intensité de données.',
+    based: (loc: string) => `Basée à ${loc}.`,
+    email: 'E-mail',
+  },
+};
+
+export const ui: Record<Locale, UI> = { en, fr };

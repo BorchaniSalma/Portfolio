@@ -22,16 +22,18 @@ npm run check      # TypeScript / Astro type checks
 
 ```
 src/
-  content/          ← ALL text and facts live here (edit these files)
+  content/          ← ALL English text and facts live here (edit these files)
     profile.ts      identity, hero, about, values, links, email/résumé/availability switches
     projects.ts     case studies
     experience.ts   roles, education, the four-country journey
     research.ts     publications
     skills.ts       skill groups, each with its evidence
     types.ts        the shape of each record
-  components/       UI building blocks (Header, ProjectCard, ExperienceTimeline, ResearchCard…)
+    fr/             ← French translations of the text above (same file names)
+  i18n/             languages: ui.ts (interface labels in EN + FR), index.ts (merges content per language)
+  views/            one file per page type, shared by English and French routes  components/       UI building blocks (Header, ProjectCard, ExperienceTimeline, ResearchCard…)
   layouts/Base.astro  <head>, SEO, Open Graph, Person structured data, header and footer
-  pages/            routes: /, /work/, /work/[slug]/, /research/, /about/, 404, robots.txt, sitemap.xml
+  pages/            routes: /, /work/, /work/[slug]/, /research/, /about/ and the same under /fr/; 404, robots.txt, sitemap.xml
   styles/global.css design tokens (colours, type scale, spacing) and shared styles
   lib/              helpers (seeded random numbers for the illustrations, site settings)
 public/             served as is: favicon, og.png (social preview), résumé PDF, images
@@ -81,9 +83,17 @@ The cards use generated abstract illustrations. To use an approved figure or dia
 ### Add a skill group
 In `src/content/skills.ts`, add a group with `evidence` text and the `projects` slugs that demonstrate it.
 
-### French version (optional, later)
-The content is already separate from the UI. The simplest path: add `src/content/fr/` with the same files,
-then add `src/pages/fr/` routes that import them. Set `<html lang="fr">` and add `hreflang` links in `Base.astro`.
+### The French version
+Every page exists in English (`/about/`) and French (`/fr/about/`), with an EN / FR switch in the header.
+`hreflang` links tell search engines the two pages are translations of each other.
+
+- **Facts and settings** (dates order, metrics values, visibility, links, email…) are set once, in the English files.
+- **French text** lives in `src/content/fr/*.ts`, keyed by project `slug`, role `start` date, education `shortName`,
+  country, arXiv id and skill-group name. Anything not translated falls back to English, so a missing translation
+  never breaks the build.
+- **Interface labels** (menu, headings, buttons) are in `src/i18n/ui.ts`, under `en` and `fr`.
+- When you add a project in English, add its French text to `src/content/fr/projects.ts` under the same slug.
+- Metric labels in French are matched to the English metrics **by position**.
 
 ## Design notes
 
@@ -95,6 +105,11 @@ then add `src/pages/fr/` routes that import them. Set `<html lang="fr">` and add
 - **Palette:** warm paper `#f8f6f1`, navy `#24465c` (the CV accent), slate secondary text, a restrained teal accent `#1f6f73`.
   All text meets WCAG AA contrast.
 - **Type:** Instrument Sans (variable) for text, IBM Plex Mono for small technical labels. Both are self-hosted.
+- **Themes:** cybersecurity work (Sesame IT / Jizo AI) uses a dark teal "cyber" surface with a honeycomb grid,
+  circuit traces, moving packets and a shield; the Wyoming astronomy research uses a "space" night sky with stars, orbits
+  and a constellation. They appear on project cards, case-study headers, the homepage research band, the Research page,
+  and as small badges in the timeline and journey. A project or role gets a theme with `theme: 'cyber' | 'space'` in its
+  content record. The colours are tokens in `global.css` (`.theme-cyber`, `.theme-space`).
 - **Motion:** a line-draw in the hero, a gentle fade-in on scroll, and subtle hover states. All of it is turned off under
   `prefers-reduced-motion`. Content stays fully visible without JavaScript.
 
@@ -102,33 +117,40 @@ then add `src/pages/fr/` routes that import them. Set `<html lang="fr">` and add
 
 - Each page has its own title and description, Open Graph and Twitter tags, and a 1200×630 `og.png`.
 - `Person` JSON-LD with approved facts and `sameAs` links (LinkedIn, GitHub).
-- **Set the domain at build time** to enable canonical URLs, absolute Open Graph URLs and a populated sitemap:
+- Canonical URLs, `hreflang` links, absolute Open Graph URLs and the sitemap need the public address. **On Netlify this
+  is automatic** (Netlify provides it to the build). On a custom domain, or another host, set it explicitly:
   ```bash
   SITE_URL=https://your-domain.com npm run build
   ```
-  On Netlify or Vercel, add `SITE_URL` as an environment variable.
 
 To regenerate `public/og.png` after changing the hero (optional), take a screenshot of a 1200×630 layout.
 The current image shows the name, title, tagline and hero illustration.
 
-## Deployment (only after approval)
+## Deployment on Netlify (only after approval)
 
-This is a static site, so any static host works:
+`netlify.toml` already holds the build settings (Node 22, `npm run build`, publish `dist`), caching rules and
+security headers. No environment variables are needed.
 
-- **Netlify:** build command `npm run build`, publish directory `dist`, environment variable `SITE_URL`.
-- **Vercel:** framework preset "Astro". The defaults work. Add `SITE_URL`.
-- **GitHub Pages / Cloudflare Pages:** build command `npm run build`, output `dist`.
+1. Push this repository to GitHub (a private repository is fine).
+2. On netlify.com: **Add new site → Import an existing project → GitHub**, pick the repository. The settings are read
+   from `netlify.toml`; click **Deploy**.
+3. **Site configuration → Change site name** to get a readable free address, e.g. `salma-borchani.netlify.app`.
+4. Every push to the main branch redeploys automatically.
+5. Later, for a custom domain: **Domain management → Add a domain**. HTTPS is automatic. If you want the custom domain
+   to be the canonical address, also set `SITE_URL` in **Site configuration → Environment variables**.
 
-Then point the domain at the host and confirm `https://your-domain/sitemap.xml` lists the pages.
+Then confirm that `/sitemap.xml` lists 22 pages and submit it in Google Search Console.
 
 ## Quality checks performed
 
 - `npm run build` and `npm run check`: no errors.
-- axe-core (WCAG 2.1 AA + best practices) on all 11 pages: no violations.
+- axe-core (WCAG 2.1 AA + best practices) on all 22 pages (English and French, including the dark themed sections): no violations.
 - Crawled every internal link and anchor: none broken. Custom 404 page in place.
+- Loaded under the Content-Security-Policy from `netlify.toml`: no errors; menu, fonts and animations work.
+- French pages: no leftover English interface text; `lang="fr"`, `hreflang` and sitemap alternates verified with a simulated Netlify build.
 - Keyboard: the skip link comes first, focus is visible, and the mobile menu opens and closes with the keyboard (Esc closes it and returns focus).
 - Without JavaScript, all content and navigation are visible. No horizontal scrolling at 390px.
-- Scanned the built output for confidential terms, internal metrics and the email address (unpublished): none found.
+- Scanned the built output for confidential terms and internal metrics: none found.
 - External links (LinkedIn, GitHub, arXiv) **could not be reached from the build sandbox**. Check them by hand.
 
 `npm audit` reports a moderate advisory in `svgo`, a build-time dependency of Astro. It does not ship in the

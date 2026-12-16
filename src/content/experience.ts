@@ -1,4 +1,4 @@
-import type { Country, Education, Role } from './types';
+import type { Country, Education, Role, Theme } from './types';
 
 /** Professional timeline, newest first (brief §3). */
 export const roles: Role[] = [
@@ -24,6 +24,7 @@ export const roles: Role[] = [
       'ml-enterprise-network-security',
       'network-simulation-ml-validation',
     ],
+    theme: 'cyber',
     visibility: 'public',
   },
   {
@@ -41,6 +42,7 @@ export const roles: Role[] = [
       'Unit tests, Docker, GitLab, Jenkins and CI/CD for pre-production and production deployment.',
     ],
     projects: ['real-time-industrial-cybersecurity'],
+    theme: 'cyber',
     visibility: 'public',
   },
   {
@@ -56,7 +58,7 @@ export const roles: Role[] = [
       'Real-time data and embedding pipelines with Apache Beam; data models and influencer scoring.',
       'Relationship graphs with Memgraph.',
       'LLM-based RAG service and agentic workflows with LangGraph.',
-      'GCP, Terraform, Runpod and Hugging Face; GPU cold-start optimisation.',
+      'GCP, Terraform, Runpod and Hugging Face; reduced GPU activation time by 30% through cold-start optimisation.',
     ],
     projects: ['social-intelligence-ai-agents'],
     visibility: 'public',
@@ -73,9 +75,11 @@ export const roles: Role[] = [
       'Automated quality assessment for large astronomical imaging surveys with self-supervised and semi-supervised learning.',
     highlights: [
       'Python and PyTorch deep learning experiments.',
+      'Improved detection accuracy by 15% (relative) and built a distortion classification model reaching 92% accuracy on 10,000 images.',
       'Co-authored a scientific paper on identifying poor-quality exposures.',
     ],
     projects: ['astronomical-image-quality'],
+    theme: 'space',
     visibility: 'public',
   },
   {
@@ -119,9 +123,9 @@ export const education: Education[] = [
  * The international journey: four countries, in order.
  * Used by the journey graphic on the homepage and About page.
  */
-export const journey: { country: Country; period: string; chapter: string }[] = [
+export const journey: { country: Country; period: string; chapter: string; theme?: Theme }[] = [
   { country: 'Tunisia', period: 'from 2019', chapter: 'Software engineering at INSAT · first computer vision work' },
-  { country: 'United States', period: 'from 2023', chapter: 'Exchange year · astronomical imaging research' },
+  { country: 'United States', period: 'from 2023', chapter: 'Exchange year · astronomical imaging research', theme: 'space' },
   { country: 'United Kingdom', period: 'from 2024', chapter: 'Data engineering & LLM workflows (remote)' },
-  { country: 'France', period: 'from 2025', chapter: 'Applied AI for cybersecurity in Paris' },
+  { country: 'France', period: 'from 2025', chapter: 'Applied AI for cybersecurity in Paris', theme: 'cyber' },
 ];

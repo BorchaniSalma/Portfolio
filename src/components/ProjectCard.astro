@@ -1,6 +1,9 @@
 ---
 import type { Project } from '../content/types';
+import { getContent, getLocale, localize } from '../i18n';
 import Motif from './Motif.astro';
+import ThemeBackdrop from './ThemeBackdrop.astro';
+import ThemeBadge from './ThemeBadge.astro';
 
 interface Props {
   project: Project;
@@ -9,27 +12,33 @@ interface Props {
   headingLevel?: 'h2' | 'h3';
 }
 const { project: p, index, size = 'default', headingLevel = 'h3' } = Astro.props;
+const locale = getLocale(Astro.url);
+const { t } = getContent(locale);
 const H = headingLevel;
-const href = `/work/${p.slug}/`;
+const href = localize(locale, `/work/${p.slug}/`);
+const category = t.categories[p.category] ?? p.category;
+const kind = t.kinds[p.kind] ?? p.kind;
 ---
 <article class={`card card--${size}`} data-reveal>
-  <div class="visual">
-    <Motif motif={p.motif} seed={(index ?? 0) + 3} />
+  <div class:list={['visual', p.theme && `theme-${p.theme}`]}>
+    {p.theme && <ThemeBackdrop theme={p.theme} seed={(index ?? 0) + 5} density={0.6} shield={false} />}
+    <div class="motif-wrap"><Motif motif={p.motif} seed={(index ?? 0) + 3} /></div>
+    {p.theme && <span class="badge"><ThemeBadge theme={p.theme} label={t.themes[p.theme]} tone="dark" /></span>}
   </div>
   <div class="body">
     <p class="meta">
       {index !== undefined && <span class="idx">{String(index + 1).padStart(2, '0')}</span>}
-      <span>{p.category}</span>
-      {p.kind !== p.category && <span class="sep" aria-hidden="true">·</span>}
-      {p.kind !== p.category && <span>{p.kind}</span>}
+      <span>{category}</span>
+      {kind !== category && <span class="sep" aria-hidden="true">·</span>}
+      {kind !== category && <span>{kind}</span>}
     </p>
     <H class="title"><a href={href}>{p.title}</a></H>
     <p class="org">{p.organization} · {p.dates}</p>
     <p class="summary">{p.summary}</p>
-    <ul class="tags" aria-label="Technologies">
+    <ul class="tags" aria-label={t.card.technologies}>
       {p.stack.slice(0, size === 'large' ? 6 : 4).map((s) => <li class="tag">{s}</li>)}
     </ul>
-    <span class="more" aria-hidden="true">Read case study <span class="arr">→</span></span>
+    <span class="more" aria-hidden="true">{t.card.readCase} <span class="arr">→</span></span>
   </div>
 </article>
 
@@ -45,16 +54,18 @@ const href = `/work/${p.slug}/`;
     transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
   }
   .card:hover { border-color: var(--line-strong); box-shadow: 0 18px 40px -28px rgba(24, 48, 63, 0.45); }
-  .card:focus-within { border-color: var(--accent); }
   @media (prefers-reduced-motion: no-preference) {
     .card:hover { transform: translateY(-2px); }
   }
   .visual {
+    position: relative;
     aspect-ratio: 16 / 10;
     background: var(--paper-2);
     border-bottom: 1px solid var(--line);
-    padding: 0.5rem;
+    overflow: hidden;
   }
+  .motif-wrap { position: absolute; inset: 0.5rem; }
+  .badge { position: absolute; left: 0.85rem; top: 0.85rem; }
   .body { padding: 1.5rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; }
   .meta {
     display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0;
@@ -64,7 +75,7 @@ const href = `/work/${p.slug}/`;
   .title { font-size: var(--step-1); }
   .title a { color: var(--navy); text-decoration: none; }
   /* The whole card is clickable via the title link. */
-  .title a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .title a::after { content: ''; position: absolute; inset: 0; z-index: 2; }
   .title a:focus-visible { outline: none; }
   .card:has(.title a:focus-visible) { outline: 2.5px solid var(--focus); outline-offset: 3px; }
   .org { font-size: 0.9rem; color: var(--slate); margin: 0; }
