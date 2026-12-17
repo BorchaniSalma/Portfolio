@@ -15,7 +15,7 @@ export const publications: Publication[] = [
     arxivId: '2507.12784',
     url: 'https://arxiv.org/abs/2507.12784',
     laySummary:
-      'Modern sky surveys capture far more images than people can inspect by hand, and poor-quality exposures can affect the science built on top of them. The paper shows how a model that learned what astronomical images look like — mostly without labels — can flag the bad ones using only a small set of labelled examples.',
+      'Modern sky surveys capture far more images than people can inspect by hand, and poor-quality exposures can affect the science built on top of them. The paper shows how a model that learned what astronomical images look like, mostly without labels, can flag the bad ones using only a small set of labelled examples.',
     method:
       'A self-supervised Vision Transformer (DINOv2) produces image representations; a k-nearest-neighbour classifier, trained on a small labelled set, separates good and bad exposures in that representation space.',
     teamResult: {

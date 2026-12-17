@@ -37,7 +37,7 @@ const en = {
     getInTouch: 'Get in touch',
     artCaption: 'scattered signal → reliable structure',
     approachEyebrow: 'Approach',
-    approachTitle: 'From research questions to systems that hold up.',
+    approachTitle: 'How I approach a new problem.',
     method: [
       { k: 'Understand', t: 'the problem, the data and what actually matters' },
       { k: 'Design', t: 'an architecture that fits the constraints' },
@@ -47,18 +47,18 @@ const en = {
     methodLabel: 'How I work',
     moreAbout: 'More about me',
     workEyebrow: 'Selected work',
-    workTitle: 'Three problems, three kinds of evidence.',
+    workTitle: 'Three projects I’d show you first.',
     workIntro:
-      'A private retrieval platform, a published research method and an evaluation environment built from scratch — spanning generative AI, scientific deep learning and ML validation.',
+      'A private retrieval platform for engineering knowledge, a research method that became a paper, and a test environment I built because the data we needed didn’t exist.',
     allCaseStudies: (n: number) => `All ${n} case studies`,
     researchEyebrow: 'Research',
-    researchTitle: 'Published research on large imaging surveys.',
+    researchTitle: 'A paper from my year in Wyoming.',
     researchIntro:
       'My research internship in the Department of Physics and Astronomy at the University of Wyoming led to a co-authored paper on finding poor-quality exposures with semi-supervised learning.',
     journeyEyebrow: 'Journey',
     journeyTitle: 'Where I’ve worked, and what each place taught me to build.',
     journeyIntro:
-      'From scientific imaging research in the United States to data engineering for a UK-based company and applied AI in cybersecurity in France.',
+      'Tunisia for my degree, the United States for research, a UK company (remotely) for data engineering, and France for applied AI in cybersecurity.',
     experience: 'Experience',
     fullExperience: 'Full experience, education and skills',
   },
@@ -72,7 +72,7 @@ const en = {
     eyebrow: 'Work',
     h1: 'Case studies',
     intro:
-      'Professional, research and internship projects — each told as problem, contribution, approach and outcome. Employer projects are described at a level approved for publication.',
+      'Professional, research and internship projects. Each one covers the problem, what I did, how I did it and what came of it. Employer projects are described only as far as I’m allowed to share.',
     categoriesLabel: 'Project categories',
   },
 
@@ -86,7 +86,7 @@ const en = {
     contribution: 'My contribution',
     approach: 'Approach',
     outcome: 'Outcome',
-    insight: 'Why it matters',
+    insight: 'What I took from it',
     more: 'More case studies',
     prev: '← Previous',
     next: 'Next →',
@@ -101,17 +101,17 @@ const en = {
     eyebrow: 'Research',
     h1: 'Research & publications',
     intro:
-      'Curiosity drives my research. Engineering turns it into impact. My research experience comes from deep learning work on astronomical imaging surveys in the Department of Physics and Astronomy at the University of Wyoming.',
+      'My research experience comes from a deep learning internship in the Department of Physics and Astronomy at the University of Wyoming, where I worked on image quality in large astronomical surveys.',
     publications: 'Publications',
     fine: 'The 780-exposures figure is a result of the research team as reported in the paper; it is not an individual result. Full author list and publication details are available on arXiv.',
     readCase: 'Read the research case study',
     practiceEyebrow: 'In practice',
-    practiceTitle: 'A research habit in an engineering role.',
-    practiceIntro: 'The same discipline carries into industry work: question the assumptions, test properly, then build.',
+    practiceTitle: 'Research habits I kept.',
+    practiceIntro: 'Some habits from research came straight with me into industry: question the assumptions, test properly, then build.',
     practices: [
       {
         t: 'Reading the literature',
-        d: 'Working from published methods — self-supervised representations, semi-supervised classification — and understanding their assumptions before applying them.',
+        d: 'Starting from published methods, such as self-supervised representations or semi-supervised classification, and understanding their assumptions before applying them.',
       },
       {
         t: 'Designing experiments',
@@ -126,7 +126,7 @@ const en = {
     description:
       'About Salma Borchani: background, experience, education, skills and values of an AI engineer and data scientist based in Paris.',
     eyebrow: 'About',
-    h1: 'Understanding the why, then building the how.',
+    h1: 'I like knowing why something works before I build on it.',
     story: 'My story',
     journey: 'Journey',
     experienceEyebrow: 'Experience',
@@ -136,7 +136,7 @@ const en = {
     honours: 'Honours',
     skillsEyebrow: 'Skills',
     skillsTitle: 'Skills, shown where they were used.',
-    skillsIntro: 'Grouped by area, each with the work that demonstrates it. No percentage bars — the case studies are the evidence.',
+    skillsIntro: 'Grouped by area, with the projects where I used them. I’d rather show you the work than rate myself in percentages.',
     see: 'See: ',
     languages: 'Languages',
     academic: 'Academic familiarity',
@@ -149,9 +149,9 @@ const en = {
 
   contact: {
     eyebrow: 'Contact',
-    title: "Let's talk about a problem worth solving.",
+    title: 'Working on something in applied AI? I’d like to hear about it.',
     intro:
-      "I'm happy to hear from engineering teams, researchers and recruiters working on applied AI, machine learning and data-intensive systems.",
+      'I’m glad to hear from engineering teams, researchers and recruiters working on applied AI, machine learning or data-heavy systems. Email or LinkedIn both work.',
     based: (loc: string) => `Based in ${loc}.`,
     email: 'Email',
   },
@@ -189,7 +189,7 @@ const fr: UI = {
     getInTouch: 'Me contacter',
     artCaption: 'signal dispersé → structure fiable',
     approachEyebrow: 'Approche',
-    approachTitle: 'Des questions de recherche aux systèmes qui tiennent la route.',
+    approachTitle: 'Comment j’aborde un nouveau problème.',
     method: [
       { k: 'Comprendre', t: 'le problème, les données et ce qui compte vraiment' },
       { k: 'Concevoir', t: 'une architecture adaptée aux contraintes' },
@@ -199,18 +199,18 @@ const fr: UI = {
     methodLabel: 'Ma façon de travailler',
     moreAbout: 'En savoir plus sur moi',
     workEyebrow: 'Projets choisis',
-    workTitle: 'Trois problèmes, trois types de preuves.',
+    workTitle: 'Les trois projets que je vous montrerais en premier.',
     workIntro:
-      'Une plateforme de recherche d’information privée, une méthode de recherche publiée et un environnement d’évaluation construit de zéro — entre IA générative, deep learning scientifique et validation de modèles.',
+      'Une plateforme privée de recherche d’information pour la connaissance technique, une méthode de recherche devenue un article, et un environnement de test que j’ai construit parce que les données dont nous avions besoin n’existaient pas.',
     allCaseStudies: (n: number) => `Les ${n} études de cas`,
     researchEyebrow: 'Recherche',
-    researchTitle: 'Une publication sur les grands relevés d’imagerie.',
+    researchTitle: 'Un article issu de mon année dans le Wyoming.',
     researchIntro:
       'Mon stage de recherche au département de physique et d’astronomie de l’Université du Wyoming a donné lieu à un article co-écrit sur la détection d’expositions de mauvaise qualité par apprentissage semi-supervisé.',
     journeyEyebrow: 'Parcours',
     journeyTitle: 'Où j’ai travaillé, et ce que chaque endroit m’a appris à construire.',
     journeyIntro:
-      'De la recherche en imagerie scientifique aux États-Unis au data engineering pour une entreprise britannique, puis à l’IA appliquée à la cybersécurité en France.',
+      'La Tunisie pour mes études, les États-Unis pour la recherche, une entreprise britannique (à distance) pour le data engineering, et la France pour l’IA appliquée à la cybersécurité.',
     experience: 'Expérience',
     fullExperience: 'Expérience, formation et compétences',
   },
@@ -224,7 +224,7 @@ const fr: UI = {
     eyebrow: 'Projets',
     h1: 'Études de cas',
     intro:
-      'Projets professionnels, de recherche et de stage — présentés selon le problème, ma contribution, l’approche et le résultat. Les projets d’entreprise sont décrits à un niveau autorisé pour publication.',
+      'Projets professionnels, de recherche et de stage. Pour chacun : le problème, ce que j’ai fait, comment, et ce qui en est sorti. Les projets d’entreprise sont décrits dans la limite de ce que je peux partager.',
     categoriesLabel: 'Catégories de projets',
   },
 
@@ -238,7 +238,7 @@ const fr: UI = {
     contribution: 'Ma contribution',
     approach: 'Approche',
     outcome: 'Résultat',
-    insight: 'Pourquoi c’est important',
+    insight: 'Ce que j’en retiens',
     more: 'Autres études de cas',
     prev: '← Précédent',
     next: 'Suivant →',
@@ -253,17 +253,17 @@ const fr: UI = {
     eyebrow: 'Recherche',
     h1: 'Recherche & publications',
     intro:
-      'La curiosité guide ma recherche. L’ingénierie la transforme en impact. Mon expérience de recherche vient de travaux de deep learning sur des relevés d’imagerie astronomique, au département de physique et d’astronomie de l’Université du Wyoming.',
+      'Mon expérience de recherche vient d’un stage en deep learning au département de physique et d’astronomie de l’Université du Wyoming, où j’ai travaillé sur la qualité des images dans les grands relevés astronomiques.',
     publications: 'Publications',
     fine: 'Le chiffre de 780 expositions est un résultat de l’équipe de recherche tel que rapporté dans l’article ; ce n’est pas un résultat individuel. La liste complète des auteurs et les détails de publication sont disponibles sur arXiv.',
     readCase: 'Lire l’étude de cas de recherche',
     practiceEyebrow: 'En pratique',
-    practiceTitle: 'Une démarche de recherche dans un rôle d’ingénieure.',
-    practiceIntro: 'La même rigueur s’applique en entreprise : questionner les hypothèses, tester correctement, puis construire.',
+    practiceTitle: 'Les réflexes de recherche que j’ai gardés.',
+    practiceIntro: 'Certains réflexes de recherche m’ont suivie en entreprise : questionner les hypothèses, tester correctement, puis construire.',
     practices: [
       {
         t: 'Lire la littérature',
-        d: 'S’appuyer sur des méthodes publiées — représentations auto-supervisées, classification semi-supervisée — et comprendre leurs hypothèses avant de les appliquer.',
+        d: 'Partir de méthodes publiées, comme les représentations auto-supervisées ou la classification semi-supervisée, et comprendre leurs hypothèses avant de les appliquer.',
       },
       {
         t: 'Concevoir des expériences',
@@ -278,7 +278,7 @@ const fr: UI = {
     description:
       'À propos de Salma Borchani : parcours, expérience, formation, compétences et valeurs d’une ingénieure IA et data scientist basée à Paris.',
     eyebrow: 'À propos',
-    h1: 'Comprendre le pourquoi, puis construire le comment.',
+    h1: 'J’aime savoir pourquoi quelque chose fonctionne avant de construire dessus.',
     story: 'Mon histoire',
     journey: 'Parcours',
     experienceEyebrow: 'Expérience',
@@ -289,7 +289,7 @@ const fr: UI = {
     skillsEyebrow: 'Compétences',
     skillsTitle: 'Des compétences, là où elles ont servi.',
     skillsIntro:
-      'Regroupées par domaine, chacune avec les projets qui la démontrent. Pas de jauges en pourcentage — les études de cas font office de preuve.',
+      'Regroupées par domaine, avec les projets où je les ai utilisées. Je préfère vous montrer le travail plutôt que de me noter en pourcentages.',
     see: 'Voir : ',
     languages: 'Langues',
     academic: 'Notions académiques',
@@ -302,9 +302,9 @@ const fr: UI = {
 
   contact: {
     eyebrow: 'Contact',
-    title: 'Parlons d’un problème qui mérite d’être résolu.',
+    title: 'Vous travaillez sur un projet d’IA appliquée ? J’aimerais en entendre parler.',
     intro:
-      'Je serai ravie d’échanger avec des équipes techniques, des chercheurs et des recruteurs qui travaillent sur l’IA appliquée, le machine learning et les systèmes à forte intensité de données.',
+      'Je serai ravie d’échanger avec des équipes techniques, des chercheurs et des recruteurs qui travaillent sur l’IA appliquée, le machine learning ou des systèmes riches en données. E-mail ou LinkedIn, comme vous préférez.',
     based: (loc: string) => `Basée à ${loc}.`,
     email: 'E-mail',
   },

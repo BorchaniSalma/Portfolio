@@ -10,7 +10,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
   'private-ai-engineering-knowledge': {
     title: 'IA privée pour la connaissance technique',
     summary:
-      'Une plateforme de génération augmentée par la recherche (RAG) auto-hébergée pour la connaissance technique, fondée sur une inférence privée afin de garder la maîtrise des données internes.',
+      'Une plateforme RAG auto-hébergée pour retrouver la connaissance technique, avec une inférence en interne pour garder la maîtrise des données.',
     topics: ['RAG', 'Data engineering', 'Infrastructure IA'],
     dates: '2025 – aujourd’hui',
     context: 'Projet professionnel en cours chez Sesame IT, à Paris.',
@@ -31,7 +31,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
       'Recherche sémantique et hybride',
     ],
     insight:
-      'Une recherche d’information n’est fiable que si l’index qui la sous-tend l’est aussi. Le découpage déterministe, les mises à jour incrémentales et la validation de l’intégrité rendent le système maintenable et son comportement explicable — et l’inférence privée garde la connaissance confidentielle en interne.',
+      'Une réponse n’est fiable que si l’index derrière elle l’est. Le découpage déterministe, les mises à jour incrémentales et les contrôles d’intégrité gardent le système maintenable et son comportement explicable. L’inférence privée, elle, garde la connaissance confidentielle dans l’entreprise.',
     outcome:
       'Les composants d’ingestion, d’indexation, d’inférence locale et de recherche sont réalisés. La génération de réponses entièrement fondées sur des sources est encore en développement.',
     status: 'En développement',
@@ -42,14 +42,14 @@ export const projectsFr: Record<string, ProjectTranslation> = {
   'astronomical-image-quality': {
     title: 'Deep learning pour la qualité des images astronomiques',
     summary:
-      'Du deep learning semi-supervisé pour repérer les expositions de mauvaise qualité dans les grands relevés d’imagerie astronomique — une recherche devenue un article scientifique co-écrit.',
+      'Du deep learning semi-supervisé pour repérer les expositions de mauvaise qualité dans les grands relevés astronomiques. La méthode a été publiée dans un article dont je suis co-autrice.',
     topics: ['Vision par ordinateur', 'Apprentissage auto-supervisé'],
     organization: 'Université du Wyoming · Département de physique et d’astronomie',
     dates: 'déc. 2023 – mai 2024',
     context:
       'Stage de recherche en deep learning, travail collaboratif avec l’équipe de l’Université du Wyoming, à Laramie (États-Unis).',
     problem:
-      'À mesure que les relevés d’imagerie astronomique grandissent, l’inspection manuelle de chaque exposition devient impossible — or les expositions de mauvaise qualité peuvent fausser les analyses scientifiques en aval.',
+      'À mesure que les relevés d’imagerie astronomique grandissent, l’inspection manuelle de chaque exposition devient impossible. Or les expositions de mauvaise qualité peuvent fausser les analyses scientifiques en aval.',
     contribution: [
       'Contribution au développement et à l’évaluation d’approches de deep learning pour évaluer la qualité des expositions.',
       'Travail sur l’apprentissage auto-supervisé et semi-supervisé en Python et PyTorch.',
@@ -61,7 +61,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
       'Les candidates ont été vérifiées par inspection visuelle.',
     ],
     insight:
-      'Les représentations auto-supervisées permettent d’apprendre à partir de grands volumes d’images non annotées et de ne s’appuyer que sur un petit jeu annoté — une approche pratique dès que les annotations d’experts sont rares.',
+      'Les annotations d’experts coûtent cher. Un modèle auto-supervisé peut apprendre à partir d’énormément d’images non annotées, et un petit jeu annoté suffit ensuite. L’idée vaut bien au-delà de l’astronomie, partout où les annotations sont rares.',
     outcome:
       'L’équipe de recherche a identifié des expositions problématiques dans de nouvelles images du relevé, vérifiées par inspection visuelle, et a publié la méthode.',
     metrics: [
@@ -86,7 +86,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
   'network-simulation-ml-validation': {
     title: 'Simulation réseau automatisée & validation ML',
     summary:
-      'Faute de données de test représentatives, j’ai construit l’environnement pour les créer — permettant une évaluation contrôlée et reproductible de modèles prédictifs de sécurité.',
+      'Nous n’avions pas les données de test nécessaires pour bien évaluer nos modèles de sécurité. J’ai donc construit un environnement qui les génère, avec des scénarios contrôlés et reproductibles.',
     topics: ['Évaluation de modèles', 'Simulation', 'Recherche & ingénierie'],
     dates: '2025 – aujourd’hui',
     context: 'Poste à temps plein chez Sesame IT, à Paris. Réseaux informatiques d’entreprise.',
@@ -97,7 +97,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
       'Évaluation des modèles rendue possible sans dépendre uniquement des données réelles disponibles.',
     ],
     insight:
-      'Le plus difficile, pour un modèle, est souvent de prouver qu’il fonctionne. Plutôt que d’ajuster des algorithmes sur des données incapables de répondre à la question, ce travail a créé les conditions nécessaires pour y répondre.',
+      'Prouver qu’un modèle fonctionne est souvent plus difficile que de le construire. Ajuster des algorithmes sur des données incapables de répondre à la question ne menait nulle part, alors j’ai construit les conditions pour y répondre.',
     outcome: 'Un environnement de simulation automatisé qui permet une évaluation contrôlée et reproductible des modèles prédictifs.',
     status: 'En cours',
     confidentiality: 'Projet d’entreprise. Les scénarios, l’infrastructure de test et les résultats ne sont pas publiés.',
@@ -106,7 +106,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
   'ml-enterprise-network-security': {
     title: 'Machine learning pour la sécurité des réseaux d’entreprise',
     summary:
-      'Des pipelines ML de détection d’anomalies et d’identification des menaces réseau, associés à une IA fondée sur la recherche d’information pour enrichir les investigations de sécurité.',
+      'Des pipelines ML qui détectent anomalies et menaces dans le trafic réseau d’entreprise, et un service fondé sur la recherche d’information qui apporte du contexte aux investigations de sécurité.',
     topics: ['Cybersécurité', 'Détection d’anomalies', 'CRAG'],
     dates: '2025 – aujourd’hui',
     context: 'Poste à temps plein chez Sesame IT, à Paris.',
@@ -118,7 +118,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
       'Développement d’un service fondé sur CRAG (génération augmentée par la recherche) qui consolide et enrichit un contexte de sécurité réseau hétérogène.',
     ],
     insight:
-      'Les modèles prédictifs signalent ce qui semble inhabituel ; l’IA fondée sur la recherche d’information aide à l’expliquer. Les combiner transforme des alertes brutes en un contexte exploitable par un analyste.',
+      'Un modèle peut dire que quelque chose semble inhabituel. En général, il ne peut pas dire pourquoi. Associer détection et recherche d’information donne à l’analyste un contexte sur lequel il peut agir.',
     outcome: 'Composants ML et d’enrichissement du contexte réalisés.',
     status: 'En cours',
     confidentiality: 'Projet d’entreprise. Les caractéristiques, règles, techniques et données clients ne sont pas publiées.',
@@ -142,7 +142,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
       'Contribution à l’infrastructure cloud et à l’optimisation de l’inférence, avec GCP, Terraform, Runpod et Hugging Face.',
     ],
     insight:
-      'Les graphes capturent ce que les tableaux manquent : qui est lié à qui. Associer des pipelines en streaming, des données en graphe et des workflows LLM relie l’activité brute aux questions que se pose réellement une entreprise.',
+      'Certaines questions portent sur des liens plutôt que sur des lignes de tableau : qui influence qui, et comment cela évolue. Envoyer les données en continu dans un graphe et y ajouter des workflows LLM a permis d’y répondre.',
     outcome:
       'Livraison de pipelines, de modèles de graphe et de composants RAG / agentiques, et réduction du temps d’activation GPU grâce à l’optimisation du démarrage à froid.',
     metrics: [
@@ -157,7 +157,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
   'real-time-industrial-cybersecurity': {
     title: 'IA temps réel pour la cybersécurité industrielle',
     summary:
-      'Un moteur ML temps réel pour les réseaux industriels (OT), combinant détection d’anomalies et classification supervisée — testé, conteneurisé et déployé.',
+      'Un moteur ML temps réel pour les réseaux industriels (OT), qui combine détection d’anomalies et classification supervisée. Il a été testé, conteneurisé et déployé.',
     topics: ['Inférence en streaming', 'MLOps', 'Cybersécurité'],
     dates: 'févr. – août 2025',
     context: 'Stage en ingénierie IA chez Sesame IT, à Paris.',
@@ -169,7 +169,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
       'Mise en place de tests unitaires, de la conteneurisation et de workflows de déploiement CI/CD.',
     ],
     insight:
-      'Un modèle n’est utile en production que si le pipeline qui l’entoure l’est aussi : le traitement parallèle, les tests et le déploiement automatisé faisaient autant partie du travail que les modèles.',
+      'Un modèle n’aide en production que si le pipeline autour tient la route. Le traitement parallèle, les tests et le déploiement automatisé faisaient autant partie du travail que les modèles.',
     outcome: 'Déployé en environnements de pré-production et de production.',
     status: 'Terminé',
     confidentiality: 'Projet d’entreprise. Les performances et les détails du système ne sont pas publiés.',
@@ -178,14 +178,14 @@ export const projectsFr: Record<string, ProjectTranslation> = {
   'thermal-object-detection': {
     title: 'Détection d’objets sur images thermiques',
     summary:
-      'Un modèle à base de CNN pour détecter des objets routiers sur des images thermiques, dans un contexte d’aide à la conduite — une première base en vision par ordinateur.',
+      'Un CNN qui détecte des objets routiers sur des images thermiques, pour l’aide à la conduite. Mon premier projet de vision par ordinateur.',
     topics: ['Deep learning', 'Détection d’objets'],
     organization: 'Sagemcom · Tunisie',
     dates: 'juil. – août 2022',
     context: 'Stage de deux mois en machine learning chez Sagemcom, en Tunisie.',
     problem: 'Détecter des objets routiers à partir d’images thermiques dans un contexte d’aide à la conduite.',
     contribution: ['Développement d’un modèle de détection d’objets à base de CNN sur des images thermiques.'],
-    insight: 'Une première base en vision par ordinateur, prolongée ensuite par la recherche en imagerie astronomique.',
+    insight: 'C’est là que j’ai commencé la vision par ordinateur, et cela m’a menée directement au travail sur les images que j’ai fait ensuite dans le Wyoming.',
     outcome: 'Un modèle de détection à base de CNN opérationnel, livré pendant le stage.',
     status: 'Terminé',
   },

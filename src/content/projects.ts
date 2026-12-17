@@ -15,7 +15,7 @@ export const projects: Project[] = [
     slug: 'private-ai-engineering-knowledge',
     title: 'Private AI for Engineering Knowledge',
     summary:
-      'A self-hosted retrieval-augmented generation platform for engineering knowledge, built on private inference to keep control over internal data.',
+      'A self-hosted retrieval (RAG) platform for searching engineering knowledge, with inference run in-house so internal data stays under our control.',
     category: 'Generative AI',
     topics: ['RAG', 'Data Engineering', 'AI Infrastructure'],
     kind: 'Professional',
@@ -40,7 +40,7 @@ export const projects: Project[] = [
       'Semantic and hybrid retrieval',
     ],
     insight:
-      'Retrieval is only as trustworthy as the index behind it. Deterministic chunking, incremental updates and integrity validation make the system maintainable and its behaviour explainable — and running inference privately keeps confidential knowledge in-house.',
+      'An answer can only be trusted if the index behind it can. Deterministic chunking, incremental updates and integrity checks are what keep the system maintainable and its behaviour explainable. Running inference privately keeps confidential knowledge inside the company.',
     stack: ['Python', 'SQL', 'PostgreSQL', 'pgvector', 'Embeddings', 'Hybrid retrieval', 'Local LLM inference'],
     outcome:
       'Ingestion, indexing, local inference and retrieval components are implemented. Fully evidence-grounded answer generation is still in development.',
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     slug: 'astronomical-image-quality',
     title: 'Deep Learning for Astronomical Image Quality',
     summary:
-      'Semi-supervised deep learning to flag poor-quality exposures in large astronomical imaging surveys — research that became a co-authored scientific paper.',
+      'Semi-supervised deep learning to catch poor-quality exposures in large astronomical surveys. The method was published in a paper I co-authored.',
     category: 'Research',
     topics: ['Computer Vision', 'Self-supervised learning'],
     kind: 'Research',
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     start: '2023-12',
     context: 'Deep learning research internship, collaborative research with the University of Wyoming team, Laramie, USA.',
     problem:
-      'As astronomical imaging surveys grow, manual inspection of every exposure becomes impractical — yet poor-quality exposures can affect downstream scientific analysis.',
+      'As astronomical imaging surveys grow, manual inspection of every exposure becomes impractical. But poor-quality exposures can affect downstream scientific analysis.',
     contribution: [
       'Contributed to developing and evaluating deep learning approaches for exposure quality assessment.',
       'Worked with self-supervised and semi-supervised learning in Python and PyTorch.',
@@ -80,7 +80,7 @@ export const projects: Project[] = [
       'Candidates were verified through visual inspection.',
     ],
     insight:
-      'Self-supervised representations make it possible to learn from large volumes of unlabelled images and rely on only a small labelled set — a practical pattern whenever expert labels are scarce.',
+      'Expert labels are expensive. A self-supervised model can learn from huge numbers of unlabelled images, and after that a small labelled set is enough. The idea works well beyond astronomy, wherever labels are scarce.',
     stack: ['Python', 'PyTorch', 'Self-supervised learning', 'Semi-supervised learning', 'Vision Transformers', 'kNN'],
     outcome:
       'The research team identified problematic exposures in new survey imaging, verified by visual inspection, and published the method.',
@@ -116,7 +116,7 @@ export const projects: Project[] = [
     slug: 'network-simulation-ml-validation',
     title: 'Automated Network Simulation & ML Validation',
     summary:
-      'When representative test data was missing, I built the environment to create it — enabling controlled, repeatable evaluation of predictive security models.',
+      'We didn’t have the test data needed to evaluate our security models properly, so I built an environment that generates it, with controlled and repeatable scenarios.',
     category: 'ML Engineering',
     topics: ['Model evaluation', 'Simulation', 'Research & Engineering'],
     kind: 'Professional',
@@ -132,7 +132,7 @@ export const projects: Project[] = [
       'Made model evaluation possible without depending solely on available real-world data.',
     ],
     insight:
-      'The hardest part of a model is often proving that it works. Rather than tuning algorithms against data that could not answer the question, this work built the conditions needed to answer it.',
+      'Proving that a model works is often harder than building it. Tuning algorithms against data that couldn’t answer the question wasn’t going to help, so I built the conditions to answer it.',
     stack: ['Python', 'Simulation', 'Synthetic data', 'Model evaluation', 'Experimental design'],
     outcome:
       'An automated simulation environment that supports controlled, repeatable evaluation of predictive models.',
@@ -151,7 +151,7 @@ export const projects: Project[] = [
     slug: 'ml-enterprise-network-security',
     title: 'Machine Learning for Enterprise Network Security',
     summary:
-      'ML pipelines for network anomaly detection and threat identification, combined with retrieval-based AI to enrich security investigations.',
+      'ML pipelines that detect anomalies and threats in enterprise network traffic, plus a retrieval-based service that adds context to security investigations.',
     category: 'ML Engineering',
     topics: ['Cybersecurity', 'Anomaly detection', 'CRAG'],
     kind: 'Professional',
@@ -167,7 +167,7 @@ export const projects: Project[] = [
       'Developed a CRAG-based (retrieval-augmented generation) service that consolidates and enriches heterogeneous network security context.',
     ],
     insight:
-      'Predictive models flag what looks unusual; retrieval-based AI helps explain it. Combining both turns raw alerts into context an analyst can act on.',
+      'A model can tell you that something looks unusual. It usually can’t tell you why. Pairing detection with retrieval gives an analyst context they can act on.',
     stack: ['Python', 'Machine learning', 'Anomaly detection', 'Classification', 'RAG / CRAG', 'MITRE ATT&CK'],
     outcome: 'Implemented ML and context-enrichment components.',
     metrics: [],
@@ -202,7 +202,7 @@ export const projects: Project[] = [
       'Contributed to cloud infrastructure and inference optimisation, working with GCP, Terraform, Runpod and Hugging Face.',
     ],
     insight:
-      'Graphs capture what tables miss: who is connected to whom. Pairing streaming pipelines with graph data and LLM workflows connects raw activity to questions a business actually asks.',
+      'Some questions are about connections rather than rows: who influences whom, and how that changes over time. Streaming the data into a graph and putting LLM workflows on top is what made those questions answerable.',
     stack: ['Python', 'Apache Beam', 'Memgraph', 'LangGraph', 'LLMs', 'GCP', 'Terraform', 'Runpod', 'Hugging Face'],
     outcome: 'Delivered pipelines, graph models and RAG / agentic components, and reduced GPU activation time through cold-start optimisation.',
     metrics: [
@@ -223,7 +223,7 @@ export const projects: Project[] = [
     slug: 'real-time-industrial-cybersecurity',
     title: 'Real-Time AI for Industrial Cybersecurity',
     summary:
-      'A real-time ML engine for operational technology (OT) networks, combining anomaly detection and supervised classification — tested, containerised and deployed.',
+      'A real-time ML engine for industrial (OT) networks that combines anomaly detection with supervised classification. It was tested, containerised and deployed.',
     category: 'ML Engineering',
     topics: ['Streaming inference', 'MLOps', 'Cybersecurity'],
     kind: 'Internship',
@@ -239,7 +239,7 @@ export const projects: Project[] = [
       'Implemented unit tests, containerisation and CI/CD deployment workflows.',
     ],
     insight:
-      'A model is only useful in production if the pipeline around it is: parallel processing, tests and automated deployment were as much part of the work as the models.',
+      'A model only helps in production if the pipeline around it holds up. Parallel processing, tests and automated deployment were as much part of the job as the models.',
     stack: ['Python', 'Supervised ML', 'Anomaly detection', 'Multiprocessing', 'Docker', 'GitLab', 'Jenkins', 'CI/CD'],
     outcome: 'Deployed to pre-production and production environments.',
     metrics: [],
@@ -255,7 +255,7 @@ export const projects: Project[] = [
     slug: 'thermal-object-detection',
     title: 'Thermal Image Object Detection',
     summary:
-      'A CNN-based model for detecting road objects in thermal images, in a driver-assistance context — an early foundation in computer vision.',
+      'A CNN that detects road objects in thermal images, for driver assistance. My first computer vision project.',
     category: 'Computer Vision',
     topics: ['Deep learning', 'Object detection'],
     kind: 'Internship',
@@ -266,7 +266,7 @@ export const projects: Project[] = [
     problem: 'Detect road objects from thermal imagery in a driver-assistance context.',
     contribution: ['Developed a CNN-based object detection model on thermal images.'],
     insight:
-      'An early foundation in computer vision that later carried into astronomical imaging research.',
+      'This is where I started with computer vision, and it carried straight into the image work I did later in Wyoming.',
     stack: ['Python', 'CNNs', 'Object detection', 'Computer Vision'],
     outcome: 'A working CNN-based detection model delivered within the internship.',
     metrics: [],
