@@ -1,134 +1,118 @@
-<<<<<<< HEAD
-# Salma Borchani: Portfolio
+# Salma Borchani · Portfolio
 
-The personal website of Salma Borchani, an AI engineer and data scientist based in Paris.
+Source code of **[salma-borchani.netlify.app](https://salma-borchani.netlify.app)**, the personal website of Salma Borchani, AI engineer and data scientist based in Paris.
 
-**Live site:** https://salma-borchani.netlify.app
+![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Netlify](https://img.shields.io/badge/hosted%20on-Netlify-00C7B7?logo=netlify&logoColor=white)
+![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-1f6f73)
 
-It holds case studies of her work in machine learning, generative AI and data engineering, her published astronomy
-research, and her path through Tunisia, the United States, the United Kingdom and France. The site is available in
-English and French.
+---
 
-## Built with
+## Contents
 
-- [Astro](https://astro.build) and TypeScript, generating a fully static site
-- Self-hosted fonts: Instrument Sans and IBM Plex Mono
-- Hosted on Netlify
+1. [About the site](#about-the-site)
+2. [Features](#features)
+3. [Tech stack](#tech-stack)
+4. [Getting started](#getting-started)
+5. [Project structure](#project-structure)
+6. [Editing content](#editing-content)
+7. [Design](#design)
+8. [Deployment](#deployment)
+9. [License and contact](#license-and-contact)
 
-There is no backend, no database, no contact form, no analytics and no third-party scripts. The only JavaScript is a
-small script for the mobile menu and a gentle fade-in on scroll.
+---
 
-## Design
+## About the site
 
-The visual idea is *scattered signal → reliable structure*: the illustrations start as an irregular field of points,
-like a sky survey, and settle into a connected structure. Every illustration is original SVG, drawn in code when the
-site is built. Two visual themes are drawn from the work itself: a night sky for the astronomy research and a circuit
-pattern for the cybersecurity projects.
+The site presents Salma's work in **machine learning, generative AI and data engineering**, her **published astronomy research**, and her path through Tunisia, the United States, the United Kingdom and France. It is available in **English and French**.
 
-Accessibility was part of the design from the start:
-- text contrast meets WCAG AA
-- the whole site works by keyboard, and without JavaScript
-- animation is turned off for visitors who prefer reduced motion
+| Page | Content |
+|---|---|
+| **Home** | Introduction, featured case studies, journey |
+| **Work** | All case studies, each on its own page (`/work/<slug>/`) |
+| **Research** | Publications, including the co-authored astronomy paper |
+| **About** | Background, experience timeline, education, skills, résumé download |
 
-## Running it locally
+The site is fully static: no backend, no database, no cookies, no analytics and no third-party scripts.
 
-Requires Node.js 22 or later.
+## Features
 
-```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # static output in dist/
-```
-
-## Content
-
-All text, the portrait and the résumé belong to Salma Borchani. Please don't reuse them without permission. You're
-welcome to read the code and learn from how the site is built.
-=======
-# Salma Borchani — Portfolio
-
-Source code for **[salma-borchani.netlify.app](https://salma-borchani.netlify.app)**, the personal website of
-Salma Borchani, AI Engineer & Data Scientist based in Paris.
-
-The site presents selected work, research, experience and education in **English and French**. It is a fully
-static site built with [Astro](https://astro.build) and TypeScript: no backend, no database, no cookies and no
-tracking. The only client-side JavaScript is about 1 KB, for the mobile menu and a fade-in on scroll.
-
-## Highlights
-
-- **Bilingual:** every page exists at `/…` (English) and `/fr/…` (French), linked with `hreflang`.
-- **Content-driven:** all text and facts live in typed TypeScript files; components never hard-code content.
-- **Accessible:** tested with axe-core against WCAG 2.1 AA. It is keyboard-navigable, has a skip link and
-  visible focus, respects `prefers-reduced-motion`, and stays fully readable without JavaScript.
-- **Fast:** static HTML and CSS, self-hosted fonts, and original illustrations generated as inline SVG at build time.
-- **Search-friendly:** per-page metadata, Open Graph and Twitter cards, `Person` structured data (JSON-LD),
-  canonical URLs, a sitemap and `robots.txt`.
-- **Hardened:** a Content-Security-Policy and other security headers configured in `netlify.toml`.
+- **Bilingual.** Every page exists in English (`/…`) and French (`/fr/…`), linked with `hreflang` tags.
+- **Content-driven.** All text lives in typed TypeScript files. Components never hard-code content.
+- **Accessible.** Designed for WCAG 2.1 AA: AA text contrast, a skip link, visible focus, full keyboard navigation and `prefers-reduced-motion` support. The site stays fully readable without JavaScript.
+- **Fast.** Static HTML and CSS, self-hosted fonts, and illustrations generated as inline SVG at build time. Client-side JavaScript is limited to the mobile menu and a fade-in on scroll.
+- **Search- and share-friendly.** Every page has its own metadata, Open Graph and Twitter cards, and a canonical URL. The site also provides `Person` structured data (JSON-LD), `sitemap.xml` and `robots.txt`.
+- **Hardened.** A Content-Security-Policy and other security headers are set in `netlify.toml`.
 
 ## Tech stack
 
 | Area | Choice |
 |---|---|
-| Framework | Astro 7 (static output) |
+| Framework | [Astro](https://astro.build) 7, static output |
 | Language | TypeScript (strict) |
-| Styling | Scoped CSS and design tokens in `src/styles/global.css` |
+| Styling | Scoped component CSS and design tokens in `src/styles/global.css` |
 | Fonts | Instrument Sans and IBM Plex Mono, self-hosted via Fontsource |
 | Hosting | Netlify, deployed automatically from `main` |
 
 ## Getting started
 
-Requires **Node.js 22.12 or later**.
+**Requirements:** Node.js 22.12 or later.
 
 ```bash
+git clone https://github.com/BorchaniSalma/Portfolio.git
+cd Portfolio
 npm install
-npm run dev        # local development server at http://localhost:4321
+npm run dev        # http://localhost:4321
 ```
 
-| Command | Description |
+| Command | What it does |
 |---|---|
 | `npm run dev` | Start the development server with live reload |
 | `npm run build` | Build the production site into `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run check` | Run Astro and TypeScript checks |
-| `npm run resume` | Regenerate the résumé PDF (requires Playwright, see below) |
+| `npm run resume` | Regenerate the résumé PDF (see [Résumé](#résumé)) |
 
 ## Project structure
 
 ```
 src/
-  content/          Site content in English: profile, projects, experience, research, skills
-    fr/             French translations, keyed to the English records
-    types.ts        Shared types for all content records
-  i18n/             Interface labels (EN/FR) and helpers that merge content per language
-  views/            Page templates shared by the English and French routes
-  pages/            Routes, plus 404, sitemap.xml and robots.txt
-  components/       UI components (header, project cards, timeline, illustrations…)
-  layouts/          Base layout: <head>, SEO metadata, structured data
-  styles/           Global styles and design tokens
-  lib/              Small helpers
-public/             Static files served as-is (icons, social image, résumé, images)
+├── content/        Site content in English: profile, projects, experience, research, skills
+│   ├── fr/         French translations, matched to the English records
+│   └── types.ts    Shared types for all content records
+├── i18n/           Interface labels (EN/FR) and helpers that merge content per language
+├── pages/          Routes (EN at the root, FR under fr/), plus 404, sitemap.xml and robots.txt
+├── views/          Page templates shared by the English and French routes
+├── components/     UI components: header, project cards, timeline, illustrations…
+├── layouts/        Base layout: <head>, SEO metadata, structured data
+├── styles/         Global styles and design tokens
+└── lib/            Small helpers
+public/             Static files served as-is: icons, social image, portrait, résumé
 resume-source/      HTML source of the résumé PDF
 scripts/            Build scripts (résumé generation)
 ```
 
 ## Editing content
 
-All wording lives in `src/content/`. Edit the TypeScript files there; the pages update automatically.
+All wording lives in `src/content/`. Edit the TypeScript files there and the pages update automatically.
 
-- **Profile, hero and About text:** `src/content/profile.ts`
-- **Case studies:** `src/content/projects.ts`. Each public project gets a page at `/work/<slug>/`. Use
-  `featured` and `featuredOrder` to show a project on the homepage, and `visibility` to control whether it is built.
-- **Experience, education and journey:** `src/content/experience.ts`
-- **Publications:** `src/content/research.ts`
-- **Skills:** `src/content/skills.ts`
-- **Interface labels** (navigation, headings, buttons): `src/i18n/ui.ts`
+| To change… | Edit |
+|---|---|
+| Profile, hero and About text, availability note | `src/content/profile.ts` |
+| Case studies | `src/content/projects.ts` |
+| Experience, education and journey | `src/content/experience.ts` |
+| Publications | `src/content/research.ts` |
+| Skills | `src/content/skills.ts` |
+| Interface labels (navigation, headings, buttons) | `src/i18n/ui.ts` |
+
+**Case studies.** Each public project gets a page at `/work/<slug>/`. Set `featured` and `featuredOrder` to show a project on the homepage. Set `visibility` to control whether it is built: anything marked `pending` or `private` is never published.
 
 ### Translations
 
-Facts and settings (dates, links, metric values, visibility) are defined once, in the English files.
-French text lives in `src/content/fr/` under the same file names and is matched by key: project slug, role start
-date, institution short name, country, arXiv id and skill-group name. Any missing French text falls back to
-English, so the build never breaks. When you add or change English content, update the French file as well.
+Facts and settings (dates, links, metric values, visibility) are defined once, in the English files. French text lives in `src/content/fr/` under the same file names. Each French record is matched to its English one by key: project slug, role start date, institution short name, country, arXiv id or skill-group name.
+
+Missing French text falls back to English, so the build never breaks. When you add or change English content, update the French file too.
 
 ### Résumé
 
@@ -141,38 +125,35 @@ npm run resume           # writes public/resume/Salma_Borchani_Resume_EN.pdf
 
 The download button appears only when that file exists and `resume.enabled` is `true` in `profile.ts`.
 
-> Everything in `public/` is published as-is. Only add files that are meant to be public.
+### Portrait
+
+The photo lives in `public/images/`, in JPG and WebP at two sizes, and is set by `portrait` in `profile.ts`. Set it to `null` to show the `SB` monogram instead.
+
+> **Everything in `public/` is published as-is.** Only add files that are meant to be public.
 
 ## Design
 
-The visual concept is **"scattered signal → reliable structure"**: the hero illustration starts as an irregular
-field of points, like a sky survey, and resolves into a connected lattice with a highlighted route. It reflects a path
-from scientific research to AI engineering.
+The visual concept is **"scattered signal → reliable structure"**. The hero illustration starts as an irregular field of points, like a sky survey, and resolves into a connected lattice with a highlighted route. It mirrors a path from scientific research to AI engineering.
 
 - **Palette:** warm paper `#f8f6f1`, navy `#24465c` and a teal accent `#1f6f73`, all meeting WCAG AA contrast.
-- **Themes:** cybersecurity work uses a dark "cyber" surface (honeycomb grid, circuit traces); astronomy research
-  uses a "space" night sky (stars, orbits). Apply a theme with `theme: 'cyber' | 'space'` on a project or role.
-- **Illustrations:** original, deterministic SVG generated at build time. They are decorative (`aria-hidden`) and
-  do not represent data.
+- **Themes:** cybersecurity work uses a dark **cyber** surface (honeycomb grid, circuit traces), and astronomy research uses a **space** night sky (stars, orbits). Set `theme: 'cyber' | 'space'` on a project or role to apply one.
+- **Illustrations:** original, deterministic SVG generated at build time. They are decorative (`aria-hidden`) and do not represent data.
 - **Motion:** subtle, and fully disabled under `prefers-reduced-motion`.
 
 ## Deployment
 
-The site is hosted on Netlify. `netlify.toml` contains the build command, Node version, cache rules and security
-headers, and every push to `main` triggers a new deployment.
+The site is hosted on Netlify. `netlify.toml` defines the build command, the Node version, cache rules and security headers. Every push to `main` triggers a new deployment.
 
-The public address is set by `SITE_URL` in `netlify.toml`. Canonical URLs, Open Graph URLs and the sitemap all use it.
-If the site moves to a custom domain, update that value. To build locally with a specific address:
+The public address comes from `SITE_URL` in `netlify.toml` and is used for canonical URLs, `hreflang` links, Open Graph URLs and the sitemap. If the site moves to a custom domain, update that value. To build locally with a specific address:
 
 ```bash
 SITE_URL=https://example.com npm run build
 ```
 
-## Contact
+## License and contact
+
+The **code** is open to read and learn from. The **content** (text, photos and résumé) belongs to Salma Borchani and may not be reused without permission.
 
 - Website: [salma-borchani.netlify.app](https://salma-borchani.netlify.app)
 - LinkedIn: [linkedin.com/in/salma-borcheni](https://www.linkedin.com/in/salma-borcheni/)
 - GitHub: [@BorchaniSalma](https://github.com/BorchaniSalma)
-
-© Salma Borchani. The site content, text and photos are personal and may not be reused without permission.
->>>>>>> 7130099df4e6e7049317489225adf791e638bcab
