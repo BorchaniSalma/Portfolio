@@ -7,6 +7,7 @@ dist/
 # Never commit private source material (CVs with phone numbers, briefs, employer documents)
 private/
 *.tex
+<<<<<<< HEAD
 
 # Local tool configuration (kept out of the repository)
 CLAUDE.md
@@ -14,3 +15,5 @@ CLAUDE.md
 
 # Local design-critique snapshots
 .impeccable/
+=======
+>>>>>>> 7130099df4e6e7049317489225adf791e638bcab
