@@ -1,0 +1,89 @@
+---
+/**
+ * Easter-egg referee, on every page. Listens for the secret inputs
+ * (Konami code, typed words) and for `egg:found` events sent by other
+ * components (avatar, sky, universe), remembers what was found, makes the
+ * avatar react if she is on the page, and shows a small toast.
+ */
+import { eggs, eggIds } from '../content/eggs';
+import { getLocale } from '../i18n';
+const locale = getLocale(Astro.url);
+const E = eggs[locale];
+const data = {
+  total: eggIds.length,
+  names: Object.fromEntries(eggIds.map((id) => [id, E.eggs[id].name])),
+  lines: Object.fromEntries(eggIds.map((id) => [id, E.eggs[id].line])),
+  found: E.found('{name}', 0, 0),
+  all: E.all,
+};
+---
+<div class="egg-toast" data-egg-toast data-eggs={JSON.stringify(data)} role="status" aria-live="polite"></div>
+
+<style>
+  .egg-toast {
+    position: fixed; left: 50%; top: 5.25rem; z-index: 90; max-width: min(92vw, 520px);
+    padding: 0.8rem 1.15rem; border-radius: 14px; text-align: center; font-weight: 600; font-size: 0.95rem;
+    background: #121f33; color: var(--navy); border: 1px solid rgba(242, 200, 121, 0.55);
+    box-shadow: 0 0 0 1px rgba(242, 200, 121, 0.2), 0 20px 50px -20px rgba(242, 200, 121, 0.5);
+    opacity: 0; transform: translate(-50%, -14px); pointer-events: none; transition: opacity 0.4s, transform 0.5s var(--ease);
+  }
+  .egg-toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .egg-toast small { display: block; font-weight: 500; color: var(--slate); margin-top: 0.25rem; }
+</style>
+
+<script>
+  import { sfx } from '../lib/sound';
+
+  const el = document.querySelector<HTMLElement>('[data-egg-toast]');
+  if (el) {
+    const D = JSON.parse(el.dataset.eggs!) as { total: number; names: Record<string, string>; lines: Record<string, string>; found: string; all: string };
+    const KEY = 'salma-eggs';
+    const load = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+    let t = 0;
+    const toast = (html: string, ms = 4500) => {
+      el.innerHTML = html; el.classList.add('show');
+      clearTimeout(t); t = window.setTimeout(() => el.classList.remove('show'), ms);
+    };
+    const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
+    const avatarHere = () => !!document.querySelector('[data-guide]');
+
+    addEventListener('egg:found', (e) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (!D.names[id]) return;
+      const found = load();
+      const isNew = !found.includes(id);
+      if (isNew) { found.push(id); try { localStorage.setItem(KEY, JSON.stringify(found)); } catch {} }
+      dispatchEvent(new CustomEvent('guide:say', { detail: D.lines[id] }));
+      const head = D.found.replace('{name}', D.names[id]).replace('(0/0)', `(${found.length}/${D.total})`);
+      // Without the avatar on the page, the toast carries her line too.
+      toast(esc(head) + (avatarHere() ? '' : `<small>${esc(D.lines[id])}</small>`));
+      if (id !== 'singer') sfx('chime');
+      if (isNew && found.length === D.total) setTimeout(() => { toast(esc(D.all), 6000); sfx('fanfare'); }, 2600);
+      dispatchEvent(new CustomEvent('eggs:change', { detail: found.length }));
+    });
+
+    // Konami code and secret words.
+    const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    let k = 0, typed = '';
+    addEventListener('keydown', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest('input, textarea, [contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return;
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      k = key === konami[k] ? k + 1 : key === konami[0] ? 1 : 0;
+      if (k === konami.length) {
+        k = 0;
+        dispatchEvent(new CustomEvent('sky:shower'));
+        dispatchEvent(new CustomEvent('egg:found', { detail: 'konami' }));
+      }
+      if (e.key.length === 1) {
+        typed = (typed + key).slice(-6);
+        if (/(^|[^s])tea$|thé$/.test(typed)) { typed = ''; dispatchEvent(new CustomEvent('egg:found', { detail: 'tea' })); }
+        if (typed.endsWith('sudo')) { typed = ''; dispatchEvent(new CustomEvent('egg:found', { detail: 'sudo' })); }
+      }
+    });
+
+    // A hint for the curious ones who open the console.
+    console.log('%c✦ Salma’s Universe ✦', 'font: 600 16px sans-serif; color: #f2c879');
+    console.log(`There are ${D.total} secrets hidden here. A classic code (↑↑↓↓←→←→BA) is a good place to start. Also: I really like tea.`);
+  }
+</script>
