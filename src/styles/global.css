@@ -1,21 +1,26 @@
 /* ------------------------------------------------------------------
-   Design tokens
-   Editorial, calm, technical-but-human. Navy ink (#24465C, the CV
-   accent), warm paper background, a restrained teal accent.
+   Design tokens: "Salma's Universe"
+   A deep night sky (from the Wyoming research palette), starlight text,
+   a golden accent (the launch ring) and a soft nebula violet.
+   All text pairs meet WCAG AA on --paper and --card.
    ------------------------------------------------------------------ */
 :root {
-  --paper: #f8f6f1;
-  --paper-2: #f1eee6;
-  --card: #fdfcf9;
-  --ink: #18303f;          /* body text — 12.6:1 on paper */
-  --navy: #24465c;         /* headings / brand */
-  --slate: #52626e;        /* secondary text — 6.0:1 on paper */
-  --line: #dcd7cc;
-  --line-strong: #b9b2a4;
-  --accent: #1f6f73;       /* teal — 5.6:1 on paper */
-  --accent-soft: #d8e9e6;
-  --warm: #b8643c;         /* sparing warm highlight (art only) */
-  --focus: #1f6f73;
+  color-scheme: dark;
+  --paper: #0a1320;
+  --paper-2: #0f1b2d;
+  --card: rgba(18, 31, 51, 0.82);
+  --card-solid: #121f33;
+  --ink: #e6edf4;          /* body text — 14:1 on paper */
+  --navy: #f5f8fc;         /* headings */
+  --slate: #a9b8c8;        /* secondary text — 8.6:1 on paper */
+  --line: #22334b;
+  --line-strong: #3b506b;
+  --accent: #f2c879;       /* starlight gold — 11:1 on paper */
+  --accent-soft: rgba(242, 200, 121, 0.14);
+  --nebula: #a493f5;
+  --warm: #f0a77a;
+  --focus: #f2c879;
+  --glow: 0 0 0 1px rgba(242, 200, 121, 0.35), 0 18px 50px -24px rgba(242, 200, 121, 0.35);
 
   --font-sans: 'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -47,7 +52,13 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background:
+    radial-gradient(60vmax 40vmax at 85% -5%, rgba(164, 147, 245, 0.16), transparent 70%),
+    radial-gradient(50vmax 35vmax at -10% 35%, rgba(70, 140, 190, 0.14), transparent 70%),
+    radial-gradient(55vmax 40vmax at 100% 95%, rgba(242, 200, 121, 0.07), transparent 70%),
+    linear-gradient(180deg, #0a1320 0%, #0b1526 50%, #08101b 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--step-0);
@@ -160,8 +171,8 @@ li + li { margin-top: 0.35em; }
 
 /* Buttons */
 .btn {
-  --btn-bg: var(--navy);
-  --btn-fg: #fff;
+  --btn-bg: var(--accent);
+  --btn-fg: #0a1320;
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
@@ -177,9 +188,9 @@ li + li { margin-top: 0.35em; }
   text-decoration: none;
   transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
-.btn:hover { background: var(--ink); border-color: var(--ink); }
-.btn--ghost { --btn-bg: transparent; --btn-fg: var(--navy); border-color: var(--line-strong); }
-.btn--ghost:hover { background: var(--card); border-color: var(--navy); color: var(--navy); }
+.btn:hover { background: #fff; border-color: #fff; color: #0a1320; box-shadow: 0 0 28px -6px rgba(242, 200, 121, 0.7); }
+.btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); border-color: var(--line-strong); }
+.btn--ghost:hover { background: rgba(255, 255, 255, 0.06); border-color: var(--accent); color: var(--navy); box-shadow: none; }
 .btn svg { width: 1.05em; height: 1.05em; flex: none; }
 @media (prefers-reduced-motion: no-preference) {
   .btn:hover { transform: translateY(-1px); }
@@ -196,7 +207,7 @@ li + li { margin-top: 0.35em; }
   border-bottom: 1px solid var(--line-strong);
   padding-bottom: 0.1em;
 }
-.arrow-link:hover { border-color: var(--navy); }
+.arrow-link:hover { border-color: var(--accent); color: var(--accent); }
 .arrow-link .arr { transition: transform 0.2s var(--ease); }
 @media (prefers-reduced-motion: no-preference) {
   .arrow-link:hover .arr { transform: translateX(3px); }
@@ -213,8 +224,9 @@ li + li { margin-top: 0.35em; }
 }
 
 @media print {
-  .site-header, .site-footer nav, .skip-link, .hero-art, .btn { display: none !important; }
-  body { background: #fff; }
+  .site-header, .site-footer nav, .skip-link, .hero-art, .btn, .sky { display: none !important; }
+  :root { --paper: #fff; --card: #fff; --ink: #18303f; --navy: #18303f; --slate: #52626e; --line: #dcd7cc; --accent: #1f6f73; }
+  body { background: #fff; color: #18303f; }
 }
 
 /* ------------------------------------------------------------------
@@ -231,24 +243,12 @@ li + li { margin-top: 0.35em; }
 :where(.theme-space, .theme-cyber) > :where(:not(.backdrop)) { position: relative; z-index: 1; }
 
 .theme-space {
-  --paper: #0c1a26;
-  --paper-2: #10202e;
-  --card: #132636;
-  --ink: #e8eef3;
-  --navy: #f3f6fa;
-  --slate: #a9bccb;
-  --line: #24384a;
-  --line-strong: #3b5267;
-  --accent: #e7c98f;
-  --accent-soft: rgba(231, 201, 143, 0.16);
-  --warm: #f0a77a;
-  --focus: #e7c98f;
-  background: linear-gradient(180deg, #0c1a26 0%, #10233a 100%);
+  background: linear-gradient(180deg, rgba(12, 26, 38, 0.55) 0%, rgba(16, 35, 58, 0.55) 100%);
 }
 .theme-cyber {
   --paper: #102a31;
   --paper-2: #13323a;
-  --card: #163840;
+  --card: rgba(22, 56, 64, 0.85);
   --ink: #e4efee;
   --navy: #f1f7f6;
   --slate: #9fbcba;
@@ -258,9 +258,9 @@ li + li { margin-top: 0.35em; }
   --accent-soft: rgba(108, 198, 187, 0.16);
   --warm: #f0a77a;
   --focus: #8fe0d4;
-  background: radial-gradient(120% 90% at 85% 10%, #1a4a50 0%, #12313a 45%, #0e252c 100%);
+  background: radial-gradient(120% 90% at 85% 10%, rgba(26, 74, 80, 0.85) 0%, rgba(18, 49, 58, 0.8) 45%, rgba(14, 37, 44, 0.8) 100%);
 }
 .theme-space a:not(.btn), .theme-cyber a:not(.btn) { color: var(--accent); }
-.theme-space .btn, .theme-cyber .btn { --btn-bg: var(--accent); --btn-fg: #0c1a26; }
+.theme-cyber .btn { --btn-bg: var(--accent); --btn-fg: #0c1a26; }
 .theme-space .btn:hover, .theme-cyber .btn:hover { background: #fff; border-color: #fff; color: #0c1a26; }
 .theme-space .btn--ghost, .theme-cyber .btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); border-color: var(--line-strong); }
