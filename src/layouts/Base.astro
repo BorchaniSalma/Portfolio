@@ -16,6 +16,8 @@ interface Props {
   image?: string;
   type?: 'website' | 'article' | 'profile';
   noindex?: boolean;
+  /** Landing mode: no footer, the page is just the avatar. */
+  bare?: boolean;
 }
 
 const locale = getLocale(Astro.url);
@@ -27,6 +29,7 @@ const {
   image = '/og.png',
   type = 'website',
   noindex = false,
+  bare = false,
 } = Astro.props;
 
 const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — ${profile.title}`;
@@ -96,7 +99,7 @@ const personLd = {
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
     <script>
       // Gentle reveal-on-scroll. Content is fully visible without JS and
       // with prefers-reduced-motion (handled in CSS).

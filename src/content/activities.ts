@@ -120,8 +120,7 @@ export const activities: Activity[] = [
     start: '2023-12',
     summary: '4.0 GPA in the fall semester of my exchange year.',
     story: ['Named to the President’s List for a 4.0 GPA during the fall semester of my exchange year.'],
-    // TODO(Salma): the site currently says "President's Honor Roll" in education; LinkedIn says "President's List". Which is right?
-    visibility: 'pending',
+    visibility: 'public',
   },
   {
     id: 'irex-panelist',
@@ -202,6 +201,11 @@ export const activities: Activity[] = [
       'It reinforced how much empathetic communication and mentorship matter, and earned me a Leadership Certificate from the University of Wyoming.',
     ],
     highlights: ['Leadership Certificate, University of Wyoming'],
+    video: {
+      src: '/media/latina-leadership-certificate.mp4',
+      poster: '/images/activities/latina-certificate-video-poster.webp',
+      label: { en: 'Watch: receiving my Leadership Certificate', fr: 'Vidéo : la remise de mon certificat de leadership' },
+    },
     photos: [
       { src: '/images/activities/latina-conference.webp', alt: { en: 'Salma at the Wyoming Latina Youth Conference', fr: 'Salma à la Wyoming Latina Youth Conference' } },
       { src: '/images/activities/latina-certificates-group.webp', alt: { en: 'College mentors holding their leadership certificates', fr: 'Les mentors universitaires avec leurs certificats de leadership' } },

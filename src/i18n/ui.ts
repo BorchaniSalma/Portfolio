@@ -35,6 +35,7 @@ const en = {
   home: {
     exploreWork: 'Explore my work',
     diveIn: 'Dive into my world',
+    classicRoute: 'or take the classic route',
     getInTouch: 'Get in touch',
     artCaption: 'scattered signal → reliable structure',
     approachEyebrow: 'Approach',
@@ -188,6 +189,7 @@ const fr: UI = {
   home: {
     exploreWork: 'Découvrir mes projets',
     diveIn: 'Plonger dans mon univers',
+    classicRoute: 'ou prendre la route classique',
     getInTouch: 'Me contacter',
     artCaption: 'signal dispersé → structure fiable',
     approachEyebrow: 'Approche',

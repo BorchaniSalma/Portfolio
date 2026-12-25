@@ -115,7 +115,7 @@ export const education: Education[] = [
     dates: 'Aug 2023 – May 2024',
     location: 'Wyoming, United States',
     notes: ['Exchange year during the engineering degree, alongside a deep learning research internship.'],
-    honours: ['GPA 4.0 / 4.0', "President's Honor Roll"],
+    honours: ['GPA 4.0 / 4.0', "President's List"],
   },
 ];
 

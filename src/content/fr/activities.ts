@@ -40,6 +40,14 @@ export const activitiesFr: Record<string, ActivityTranslation> = {
     ],
     highlights: ['27 sélectionnés sur plus de 10 000 candidatures', 'Astrophysique à l’Université du Wyoming'],
   },
+  'presidents-list': {
+    title: 'President’s List, Université du Wyoming',
+    organization: 'Université du Wyoming',
+    place: 'Laramie, Wyoming, États-Unis',
+    dates: 'Automne 2023',
+    summary: 'Une moyenne de 4,0 au semestre d’automne de mon année d’échange.',
+    story: ['Inscrite sur la President’s List pour une moyenne de 4,0 au semestre d’automne de mon année d’échange.'],
+  },
   'irex-panelist': {
     title: 'Intervenante, orientation pré-départ de la promotion 2025',
     role: 'Intervenante alumni',
