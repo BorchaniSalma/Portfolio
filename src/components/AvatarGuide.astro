@@ -203,6 +203,11 @@ const lines = guide[locale];
     15% { opacity: 1; }
     100% { opacity: 0; transform: translate(var(--dx), -140px) scale(1.15) rotate(12deg); }
   }
+  /* Easter egg effects are triggered by the visitor, so they play even with reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .guide :global(.note) { animation-duration: 2.6s !important; animation-iteration-count: 1 !important; }
+    .guide-svg.waving .wave { animation-duration: 0.9s !important; animation-iteration-count: 2 !important; }
+  }
   .bubble {
     position: absolute; left: 66%; top: 2%; z-index: 2; width: max-content; max-width: min(250px, 44vw); min-width: 120px;
     background: var(--card-solid, var(--card)); color: var(--ink); font-weight: 600; font-size: 0.98rem; line-height: 1.35;

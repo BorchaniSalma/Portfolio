@@ -340,6 +340,8 @@ const say = Object.fromEntries(chapters.map((c) => [c.id, `${c.t.name}: ${c.t.ta
   @media (prefers-reduced-motion: reduce) {
     .comet { animation: none; opacity: 0.85; left: auto; right: 2%; top: 4%; }
     .tennis { animation: none; transform: translate(40px, -40px); }
+    .tennis.hit { animation: tennis-out 1.1s cubic-bezier(0.2, 0.6, 0.4, 1) forwards !important; animation-iteration-count: 1 !important; }
+    .comet.caught { animation: comet-caught 0.8s ease-out forwards !important; animation-iteration-count: 1 !important; }
   }
   @media (max-width: 759px) { .tennis { display: none; } }
 
