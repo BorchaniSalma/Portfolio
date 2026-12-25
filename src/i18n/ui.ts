@@ -34,6 +34,7 @@ const en = {
 
   home: {
     exploreWork: 'Explore my work',
+    diveIn: 'Dive into my world',
     getInTouch: 'Get in touch',
     artCaption: 'scattered signal → reliable structure',
     approachEyebrow: 'Approach',
@@ -186,6 +187,7 @@ const fr: UI = {
 
   home: {
     exploreWork: 'Découvrir mes projets',
+    diveIn: 'Plonger dans mon univers',
     getInTouch: 'Me contacter',
     artCaption: 'signal dispersé → structure fiable',
     approachEyebrow: 'Approche',

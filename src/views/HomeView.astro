@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroArt from '../components/HeroArt.astro';
+import AvatarGuide from '../components/AvatarGuide.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ResearchCard from '../components/ResearchCard.astro';
 import Journey from '../components/Journey.astro';
@@ -24,21 +24,13 @@ const pub = publications[0];
       <div class="hero-copy">
         <p class="eyebrow"><span class="num">●</span> {profile.location}</p>
         <h1 id="hero-title">
-          <span class="hi">
-            {profile.portrait && (
-              <picture>
-                <source srcset={profile.portrait.smallWebp} type="image/webp" />
-                <img class="avatar" src={profile.portrait.small} alt="" width="160" height="160" decoding="async" />
-              </picture>
-            )}
-            {profile.hero.greeting}
-          </span>
+          <span class="hi">{profile.hero.greeting}</span>
           <span class="role">{profile.title}</span>
         </h1>
         <p class="statement">{profile.hero.statement}</p>
         <p class="detail">{profile.hero.detail}</p>
         <div class="cta">
-          <a class="btn" href="#work">{h.exploreWork} <Icon name="arrow" /></a>
+          <a class="btn" href="#work" data-dive>{h.diveIn} <span aria-hidden="true">🚀</span></a>
           {resumeAvailable ? (
             <a class="btn btn--ghost" href={profile.resume.path} download>
               <Icon name="download" /> {profile.resume.label}<span class="visually-hidden"> (PDF)</span>
@@ -52,8 +44,7 @@ const pub = publications[0];
         )}
       </div>
       <div class="hero-art-wrap">
-        <HeroArt />
-        <p class="art-caption" aria-hidden="true">{h.artCaption}</p>
+        <AvatarGuide locale={locale} />
       </div>
     </div>
   </section>
@@ -148,7 +139,6 @@ const pub = publications[0];
   @media (min-width: 980px) { .hero-grid { grid-template-columns: 1.08fr 1fr; gap: 3rem; } }
   h1 { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1.75rem; }
   .hi { display: flex; align-items: center; gap: 0.85rem; }
-  .avatar { width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--line, rgba(0,0,0,.12)); }
   .hi { font-size: var(--step-1); font-weight: 500; color: var(--slate); letter-spacing: -0.005em; }
   .role { font-size: var(--step-4); }
   .statement { font-size: var(--step-2); line-height: 1.35; color: var(--ink); letter-spacing: -0.015em; max-width: 30ch; margin-bottom: 1.1rem; }
@@ -156,12 +146,8 @@ const pub = publications[0];
   .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
   .avail { display: inline-flex; align-items: center; gap: 0.6rem; margin: 1.5rem 0 0; font-size: 0.92rem; color: var(--ink); font-weight: 500; }
   .avail .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(31, 111, 115, 0.18); flex: none; }
-  .hero-art-wrap { position: relative; max-width: 620px; justify-self: center; width: 100%; }
-  .art-caption {
-    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--slate);
-    text-align: right; margin: 0.25rem 0 0; text-transform: uppercase;
-  }
-  @media (max-width: 979px) { .hero-art-wrap { order: -1; max-width: 520px; margin-bottom: -1rem; } .art-caption { display: none; } }
+  .hero-art-wrap { position: relative; max-width: 440px; justify-self: center; width: 100%; }
+  @media (max-width: 979px) { .hero-art-wrap { order: -1; max-width: 300px; margin-bottom: -0.5rem; } }
 
   .intro-grid { display: grid; gap: 2rem 4rem; }
   @media (min-width: 900px) { .intro-grid { grid-template-columns: 5fr 7fr; } }
