@@ -3,8 +3,8 @@
  * certifications. Each entry belongs to a planet of the universe.
  * Sources: Salma's LinkedIn posts and her own descriptions (Dec 2026).
  *
- * `visibility: 'pending'` = not confirmed yet (a date or detail is missing).
- * Only 'public' entries will ever be shown on the site.
+ * `visibility: 'pending'` = a detail needs confirming before it can be shown.
+ * Only 'public' entries are shown. An empty `dates` is simply not displayed.
  */
 import type { Visibility } from './types';
 
@@ -55,7 +55,7 @@ export const activities: Activity[] = [
       'We focused on our members’ growth and on helping everyone who wanted to break their usual patterns. I gave my first talk in front of a large audience at our general assembly, and learned that teamwork is the key to any mission.',
     ],
     highlights: ['300+ members', '7-person executive board', 'First public talk at the general assembly'],
-    visibility: 'pending',
+    visibility: 'public',
   },
   {
     id: 'tunsa-ticad8',
@@ -65,8 +65,8 @@ export const activities: Activity[] = [
     role: 'Organising committee member · IT team lead at TUNSA',
     organization: 'TUNSA, Tunisian Space Association',
     place: 'Science City, Tunis, Tunisia',
-    dates: '2022', // TODO(Salma): confirm year and your IT-team-lead dates
-    start: '2022',
+    dates: '', // TODO(Salma): year of the event, and your IT-team-lead dates
+    start: '',
     summary:
       'Represented the Tunisian Space Association on the organising committee of a TICAD 8 parallel event on Japanese–African–Tunisian space cooperation, with JAXA and UNOOSA representatives.',
     story: [
@@ -74,7 +74,7 @@ export const activities: Activity[] = [
       'The event highlighted how space technology can support sustainable development, with Japanese universities and companies, Tunisian institutions and representatives of JAXA and the United Nations Office for Outer Space Affairs.',
     ],
     highlights: ['JAXA and UNOOSA representatives', 'Japan–Africa–Tunisia space cooperation'],
-    visibility: 'pending',
+    visibility: 'public',
   },
 
   /* ---------------- Observatory: Wyoming ---------------- */
@@ -193,7 +193,7 @@ export const activities: Activity[] = [
     start: '',
     summary: 'Automating ML model development, deployment and monitoring for production.',
     story: ['Hands-on training in automating machine learning development and monitoring, and deploying production-ready models.'],
-    visibility: 'pending',
+    visibility: 'public',
   },
   {
     id: 'aws-cloud-practitioner',
@@ -206,7 +206,7 @@ export const activities: Activity[] = [
     start: '',
     summary: 'Cloud computing fundamentals and AWS best practices.',
     story: ['Earned the AWS Certified Cloud Practitioner certification.'],
-    visibility: 'pending',
+    visibility: 'public',
   },
 ];
 

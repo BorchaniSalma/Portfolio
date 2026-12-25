@@ -12,11 +12,11 @@
 import { guide } from '../content/guide';
 import type { Locale } from '../i18n/ui';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; compact?: boolean }
+const { locale, compact = false } = Astro.props;
 const lines = guide[locale];
 ---
-<div class="guide" data-guide data-lines={JSON.stringify(lines)}>
+<div class:list={["guide", { compact }]} data-guide data-lines={JSON.stringify(lines)}>
   <div class="bubble" data-bubble aria-hidden="true"></div>
   <p class="visually-hidden" aria-live="polite" data-live></p>
 <svg class="guide-svg" data-mouth="smile" viewBox="0 0 360 400" role="img" aria-label={lines.label}>
@@ -155,7 +155,7 @@ const lines = guide[locale];
       <path d="M120 278 C128 296 110 312 118 332 C126 350 108 366 114 388" stroke="#4e2e1c" stroke-width="2" stroke-linecap="round" fill="none" opacity=".45" />
     </g>
   </svg>
-  <p class="hint" aria-hidden="true">{lines.hint}</p>
+  {!compact && <p class="hint" aria-hidden="true">{lines.hint}</p>}
   <div class="launch" data-launch hidden>
     <canvas class="launch-stars" aria-hidden="true"></canvas>
     <div class="launch-center" aria-hidden="true">
@@ -511,7 +511,11 @@ const lines = guide[locale];
 
         // 5. arrive: jump to the target behind the overlay, then fade it away
         const href = link.getAttribute('href') || '#';
-        if (!href.startsWith('#')) { location.href = href; return; }
+        if (!href.startsWith('#')) {
+          try { sessionStorage.setItem('salma-dive', '1'); } catch {}
+          location.href = href;
+          return;
+        }
         const dest = document.querySelector<HTMLElement>(href);
         if (dest) {
           dest.scrollIntoView({ behavior: 'auto', block: 'start' });
@@ -533,6 +537,9 @@ const lines = guide[locale];
         busy = false;
       });
     });
+
+    // Other parts of the page can make her talk: dispatchEvent(new CustomEvent('guide:say', { detail: 'Hi!' }))
+    addEventListener('guide:say', (e) => { const text = (e as CustomEvent<string>).detail; if (text && onScreen) say(text, { force: true, mouth: 'grin', ms: 3000 }); });
 
     const touch = matchMedia('(hover: none)').matches;
     setTimeout(() => onScreen && say(touch ? L.greetTouch : L.greet, { force: true, ms: 3200 }), 700);

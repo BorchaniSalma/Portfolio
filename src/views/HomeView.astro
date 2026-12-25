@@ -30,7 +30,7 @@ const pub = publications[0];
         <p class="statement">{profile.hero.statement}</p>
         <p class="detail">{profile.hero.detail}</p>
         <div class="cta">
-          <a class="btn" href="#work" data-dive>{h.diveIn} <span aria-hidden="true">🚀</span></a>
+          <a class="btn" href={localize(locale, '/world/')} data-dive>{h.diveIn} <span aria-hidden="true">🚀</span></a>
           {resumeAvailable ? (
             <a class="btn btn--ghost" href={profile.resume.path} download>
               <Icon name="download" /> {profile.resume.label}<span class="visually-hidden"> (PDF)</span>
@@ -145,7 +145,7 @@ const pub = publications[0];
   .detail { color: var(--slate); max-width: 52ch; }
   .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
   .avail { display: inline-flex; align-items: center; gap: 0.6rem; margin: 1.5rem 0 0; font-size: 0.92rem; color: var(--ink); font-weight: 500; }
-  .avail .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(31, 111, 115, 0.18); flex: none; }
+  .avail .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), 0 0 12px rgba(242, 200, 121, 0.6); flex: none; }
   .hero-art-wrap { position: relative; max-width: 440px; justify-self: center; width: 100%; }
   @media (max-width: 979px) { .hero-art-wrap { order: -1; max-width: 300px; margin-bottom: -0.5rem; } }
 
@@ -169,15 +169,7 @@ const pub = publications[0];
 
   .research { border-top: 0 !important; overflow: hidden; }
   .research + .section { border-top: 0; }
-  /* The paper card keeps the light palette on the night sky. */
-  .paper-on-sky {
-    --paper: #f8f6f1; --paper-2: #f1eee6; --card: #fdfcf9; --ink: #18303f; --navy: #24465c; --slate: #52626e;
-    --line: #dcd7cc; --line-strong: #b9b2a4; --accent: #1f6f73; --accent-soft: #d8e9e6; --focus: #1f6f73;
-    box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.6);
-    border-radius: var(--radius);
-  }
-  .paper-on-sky :global(a.btn) { --btn-bg: #24465c; --btn-fg: #fff; }
-  .paper-on-sky :global(a.btn:hover) { background: #18303f; border-color: #18303f; color: #fff; }
+  .paper-on-sky { box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.6); border-radius: var(--radius); }
 
   .timeline-preview { margin-top: clamp(3rem, 6vw, 4.5rem); }
 </style>

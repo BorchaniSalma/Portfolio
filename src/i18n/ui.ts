@@ -19,7 +19,7 @@ const en = {
   mainNav: 'Main',
   footerNav: 'Footer',
   newTab: '(opens in a new tab)',
-  nav: { work: 'Work', research: 'Research', about: 'About', contact: 'Contact' },
+  nav: { world: 'Universe', work: 'Work', research: 'Research', about: 'About', contact: 'Contact' },
   legal: 'Illustrations are original, abstract and generated for this site.',
 
   categories: {
@@ -172,7 +172,7 @@ const fr: UI = {
   mainNav: 'Navigation principale',
   footerNav: 'Pied de page',
   newTab: '(s’ouvre dans un nouvel onglet)',
-  nav: { work: 'Projets', research: 'Recherche', about: 'À propos', contact: 'Contact' },
+  nav: { world: 'Univers', work: 'Projets', research: 'Recherche', about: 'À propos', contact: 'Contact' },
   legal: 'Les illustrations sont originales, abstraites et générées pour ce site.',
 
   categories: {

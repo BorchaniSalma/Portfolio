@@ -1,0 +1,578 @@
+---
+/**
+ * Salma's Universe: an explorable star map. The avatar sits at the centre,
+ * planets orbit around her, and landing on a planet opens its chapter
+ * (missions, projects, adventures...). Visited planets are remembered and
+ * exploring all of them unlocks a badge.
+ *
+ * Without JS the planets are plain links to the chapter sections, which are
+ * rendered below the map, so every fact is in the HTML.
+ */
+import Base from '../layouts/Base.astro';
+import AvatarGuide from '../components/AvatarGuide.astro';
+import { getContent, getLocale, localize } from '../i18n';
+import { socialLinks } from '../lib/site';
+import { activities, type Activity } from '../content/activities';
+import { activitiesFr } from '../content/fr/activities';
+import { guide } from '../content/guide';
+import { planets, labProjects, worldUi, funFactsTitle } from '../content/world';
+
+const locale = getLocale(Astro.url);
+const { profile, projects, roles, education, publications } = getContent(locale);
+const w = worldUi[locale];
+const fr = locale === 'fr';
+
+const acts: Activity[] = activities
+  .filter((a) => a.visibility === 'public')
+  .map((a) => (fr ? { ...a, ...activitiesFr[a.id] } : a));
+
+const RX = [0, 21, 32, 43];
+const RY = [0, 21, 31, 40];
+const chapters = planets.map((p, i) => {
+  const rad = (p.angle * Math.PI) / 180;
+  const x = 50 + RX[p.orbit] * Math.cos(rad);
+  const y = 50 + RY[p.orbit] * Math.sin(rad);
+  const mine = (org: string, list?: string[]) => !!list?.some((o) => org.includes(o));
+  return {
+    ...p,
+    n: i + 1,
+    t: p.text[locale],
+    x: x.toFixed(2),
+    y: y.toFixed(2),
+    roles: roles.filter((r) => mine(r.organization, p.orgs)),
+    projects: projects.filter((pr) => mine(pr.organization, p.projectOrgs)).sort((a, b) => b.start.localeCompare(a.start)),
+    education: education.filter((e) => (p.id === 'origins' && e.shortName === 'INSAT') || (p.id === 'observatory' && e.shortName === 'UW')),
+    papers: p.id === 'observatory' ? publications : [],
+    adventures: acts.filter((a) => a.planet === p.id && a.kind !== 'certification'),
+    certifications: acts.filter((a) => a.planet === p.id && a.kind === 'certification'),
+    lab: p.id === 'lab' ? labProjects : [],
+    facts: p.id === 'stage' ? guide[locale].facts : [],
+    contact: p.id === 'comms' ? socialLinks(locale) : [],
+  };
+});
+const total = chapters.length;
+const say = Object.fromEntries(chapters.map((c) => [c.id, `${c.t.name}: ${c.t.tagline}`]));
+---
+<Base title={w.title} description={w.description}>
+  <section class="world" data-world data-total={total} data-say={JSON.stringify(say)} data-badge={w.badge}>
+    <div class="wrap hud">
+      <div class="hud-text">
+        <p class="eyebrow"><span class="num">●</span> {w.eyebrow}</p>
+        <h1>{w.heading}</h1>
+        <p class="lede">{w.intro}</p>
+      </div>
+      <div class="hud-side">
+        <div class="progress" data-progress hidden>
+          <p class="progress-label" data-progress-label>{w.explored(0, total)}</p>
+          <ol class="dots" aria-hidden="true">
+            {chapters.map((c) => <li data-dot={c.id} style={`--c:${c.colors[2]}`}></li>)}
+          </ol>
+          <button type="button" class="reset" data-reset>{w.reset}</button>
+        </div>
+        <p class="classic">{w.classic} <a href={localize(locale, '/work/')}>{w.classicLink} →</a></p>
+      </div>
+    </div>
+
+    <div class="map-wrap">
+      <div class="map" data-map>
+        <svg class="orbits" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {[1, 2, 3].map((o) => <ellipse cx="50" cy="50" rx={RX[o]} ry={RY[o]} />)}
+        </svg>
+        <div class="sun">
+          <div class="sun-glow" aria-hidden="true"></div>
+          <AvatarGuide locale={locale} compact />
+          <p class="here">{w.youAreHere}</p>
+        </div>
+        <ul class="planets">
+          {chapters.map((c) => (
+            <li style={`--x:${c.x}%; --y:${c.y}%; --size:${c.size}px; --c1:${c.colors[0]}; --c2:${c.colors[1]}; --c3:${c.colors[2]}; --d:${(c.n * 0.7).toFixed(1)}s`}>
+              <a class="planet" href={`#p-${c.id}`} data-planet={c.id} aria-label={w.land(c.t.name)}>
+                <span class="globe" aria-hidden="true">
+                  {c.ring && <span class="ring"></span>}
+                  {Array.from({ length: c.moons ?? 0 }, (_, m) => <span class="moon" style={`--m:${m}`}></span>)}
+                  <span class="check">✓</span>
+                </span>
+                <span class="label" aria-hidden="true">
+                  <span class="key">{c.n}</span>
+                  <strong>{c.t.name}</strong>
+                  <small>{c.t.place}</small>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="hint">{w.hint}</p>
+    </div>
+  </section>
+
+  <div class="panels" data-panels>
+    <div class="scrim" data-scrim hidden></div>
+    {chapters.map((c, i) => {
+      const prev = chapters[(i - 1 + total) % total];
+      const next = chapters[(i + 1) % total];
+      return (
+        <section id={`p-${c.id}`} class="panel" data-panel={c.id} aria-labelledby={`h-${c.id}`} tabindex="-1" style={`--c1:${c.colors[0]}; --c2:${c.colors[1]}; --c3:${c.colors[2]}`}>
+          <div class="panel-head">
+            <span class="mini" aria-hidden="true"></span>
+            <div>
+              <p class="place">{c.n} · {c.t.place}</p>
+              <h2 id={`h-${c.id}`}>{c.t.name}</h2>
+              <p class="tagline">{c.t.tagline}</p>
+            </div>
+            <button type="button" class="close" data-close aria-label={w.close} hidden>×</button>
+          </div>
+          <p class="intro">{c.t.intro}</p>
+
+          {c.roles.length > 0 && (
+            <div class="group">
+              <h3>{w.roles}</h3>
+              {c.roles.map((r) => (
+                <article class="item">
+                  <p class="meta">{r.dates} · {r.location}</p>
+                  <h4>{r.role} <span class="org">· {r.organization}{r.team ? `, ${r.team}` : ''}</span></h4>
+                  <p>{r.summary}</p>
+                  {r.highlights.length > 0 && <ul>{r.highlights.slice(0, 3).map((h) => <li>{h}</li>)}</ul>}
+                </article>
+              ))}
+            </div>
+          )}
+
+          {c.education.length > 0 && (
+            <div class="group">
+              <h3>{w.education}</h3>
+              {c.education.map((e) => (
+                <article class="item">
+                  <p class="meta">{e.dates} · {e.location}</p>
+                  <h4>{e.credential} <span class="org">· {e.institution}</span></h4>
+                  {e.notes.length > 0 && <ul>{e.notes.map((n) => <li>{n}</li>)}</ul>}
+                </article>
+              ))}
+            </div>
+          )}
+
+          {(c.projects.length > 0 || c.papers.length > 0) && (
+            <div class="group">
+              <h3>{w.projects}</h3>
+              <div class="cards">
+                {c.projects.map((pr) => (
+                  <a class="card" href={localize(locale, `/work/${pr.slug}/`)}>
+                    <span class="meta">{pr.dates}</span>
+                    <strong>{pr.title}</strong>
+                    <span class="sum">{pr.summary}</span>
+                    <span class="go">{w.viewCase} →</span>
+                  </a>
+                ))}
+                {c.papers.map((pub) => (
+                  <a class="card" href={pub.url} target="_blank" rel="noopener">
+                    <span class="meta">{pub.venue}</span>
+                    <strong lang="en">{pub.title}</strong>
+                    <span class="sum">{pub.laySummary}</span>
+                    <span class="go">{w.paper} ↗</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {c.adventures.length > 0 && (
+            <div class="group">
+              <h3>{w.activities}</h3>
+              {c.adventures.map((a) => (
+                <article class="item adventure">
+                  {(a.dates || a.place) && <p class="meta">{[a.dates, a.place].filter(Boolean).join(' · ')}</p>}
+                  <h4>{a.title}</h4>
+                  {a.role && <p class="role">{a.role} · {a.organization}</p>}
+                  {a.story.map((para) => <p>{para}</p>)}
+                  {a.highlights && <ul class="chips">{a.highlights.map((h) => <li>{h}</li>)}</ul>}
+                </article>
+              ))}
+            </div>
+          )}
+
+          {c.facts.length > 0 && (
+            <div class="group">
+              <h3>{funFactsTitle[locale]}</h3>
+              <ul class="facts">{c.facts.map((f) => <li>{f}</li>)}</ul>
+            </div>
+          )}
+
+          {c.lab.length > 0 && (
+            <div class="group">
+              <h3>{w.lab}</h3>
+              <div class="cards">
+                {c.lab.map((l) => (
+                  <a class="card" href={l.repo} target="_blank" rel="noopener">
+                    <span class="meta">{l.area} · {l.year}</span>
+                    <strong>{l.title[locale]}</strong>
+                    <span class="sum">{l.summary[locale]}</span>
+                    <span class="stack">{l.stack.join(' · ')}</span>
+                    <span class="go">{w.viewRepo} ↗</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {c.certifications.length > 0 && (
+            <div class="group">
+              <h3>{w.certifications}</h3>
+              <ul class="certs">
+                {c.certifications.map((a) => <li><strong>{a.title}</strong><span>{a.organization}{a.dates ? ` · ${a.dates}` : ''}</span></li>)}
+              </ul>
+            </div>
+          )}
+
+          {c.contact.length > 0 && (
+            <div class="group">
+              <ul class="signals">
+                {c.contact.map((l) => (
+                  <li>
+                    <a class={l.kind === 'email' ? 'btn' : 'btn btn--ghost'} href={l.href} target={l.kind === 'email' ? undefined : '_blank'} rel={l.kind === 'email' ? undefined : 'me noopener'}>
+                      {l.kind === 'email' ? w.contactCta : l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p class="muted small">{profile.location}</p>
+            </div>
+          )}
+
+          <nav class="panel-nav" aria-label={c.t.name}>
+            <a href={`#p-${prev.id}`} data-go={prev.id}>← <span class="visually-hidden">{w.prev}:</span> {prev.t.name}</a>
+            <a href={`#p-${next.id}`} data-go={next.id}><span class="visually-hidden">{w.next}:</span> {next.t.name} →</a>
+          </nav>
+        </section>
+      );
+    })}
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</Base>
+
+<style>
+  /* ---------- HUD ---------- */
+  .world { position: relative; padding-top: clamp(1.5rem, 4vw, 3rem); overflow: hidden; }
+  .hud { display: grid; gap: 1.25rem 3rem; align-items: end; }
+  @media (min-width: 900px) { .hud { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+  .hud h1 { font-size: var(--step-3); }
+  .hud .lede { color: var(--slate); margin-top: 0.75rem; }
+  .hud-side { display: grid; gap: 0.9rem; justify-items: start; }
+  @media (min-width: 900px) { .hud-side { justify-items: end; text-align: right; } }
+  .progress { display: grid; gap: 0.5rem; justify-items: inherit; }
+  .progress[hidden] { display: none; }
+  .progress-label { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--ink); }
+  .dots { display: flex; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .dots li { margin: 0; width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1px solid var(--line-strong); transition: background 0.4s, box-shadow 0.4s, border-color 0.4s; }
+  .dots li.on { background: var(--c); border-color: var(--c); box-shadow: 0 0 10px var(--c); }
+  .reset { font: 500 0.75rem var(--font-mono); color: var(--slate); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+  .hud { transition: opacity 0.5s; }
+  .world.zoomed .hud, .world.zoomed .hint { opacity: 0.12; }
+  .classic { margin: 0; font-size: 0.9rem; color: var(--slate); }
+
+  /* ---------- Map ---------- */
+  .map-wrap { --map-h: clamp(540px, 72vh, 760px); position: relative; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter) max(2rem, calc(100vh - 70px - var(--map-h) - 2.5rem)); }
+  .map {
+    position: relative; height: var(--map-h); margin-top: 1rem;
+    transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.6s;
+    transform-origin: 0 0;
+  }
+  .orbits { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .orbits ellipse { fill: none; stroke: rgba(169, 184, 200, 0.22); stroke-width: 1; stroke-dasharray: 2 6; vector-effect: non-scaling-stroke; }
+  .sun { position: absolute; left: 50%; top: 50%; width: clamp(130px, 15vw, 190px); transform: translate(-50%, -54%); z-index: 2; text-align: center; }
+  .sun-glow { position: absolute; inset: -45%; border-radius: 50%; background: radial-gradient(circle, rgba(242, 200, 121, 0.28), rgba(164, 147, 245, 0.12) 45%, transparent 70%); pointer-events: none; animation: breathe 6s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.08); opacity: 0.8; } }
+  .sun :global(.bubble) { left: 72%; top: -6%; font-size: 0.88rem; max-width: 220px; }
+  .here { margin: 0.2rem 0 0; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+
+  .planets { list-style: none; margin: 0; padding: 0; }
+  .planets li { position: absolute; left: var(--x); top: var(--y); margin: 0; z-index: 3; }
+  .planet {
+    position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+    display: grid; justify-items: center; gap: 0.55rem; text-decoration: none; color: var(--ink);
+    animation: float 7s ease-in-out infinite; animation-delay: calc(var(--d) * -1);
+  }
+  @keyframes float { 50% { translate: 0 -8px; } }
+  .globe {
+    position: relative; width: var(--size); height: var(--size); border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 28%, var(--c2) 0%, transparent 42%),
+      radial-gradient(circle at 70% 75%, rgba(0, 0, 0, 0.55), transparent 60%),
+      repeating-linear-gradient(-18deg, transparent 0 9px, rgba(255, 255, 255, 0.06) 9px 13px),
+      var(--c1);
+    box-shadow: inset -10px -12px 24px rgba(0, 0, 0, 0.45), 0 0 34px -6px var(--c3);
+    transition: transform 0.45s var(--ease), box-shadow 0.45s;
+  }
+  .ring {
+    position: absolute; left: 50%; top: 50%; width: 165%; height: 42%; border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--c2) 70%, transparent);
+    border-top-color: transparent; transform: translate(-50%, -50%) rotate(-16deg);
+    box-shadow: 0 0 12px -2px var(--c3);
+  }
+  .moon {
+    position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%;
+    background: #dfe6ee; box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+    animation: moon calc(9s + var(--m) * 4s) linear infinite; animation-delay: calc(var(--m) * -3s);
+  }
+  @keyframes moon {
+    from { transform: rotate(0deg) translateX(calc(var(--size) * 0.72 + var(--m) * 7px)) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(calc(var(--size) * 0.72 + var(--m) * 7px)) rotate(-360deg); }
+  }
+  .check {
+    position: absolute; right: -4px; top: -4px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: #0a1320; font-size: 0.75rem; font-weight: 700;
+    opacity: 0; transform: scale(0.4); transition: opacity 0.3s, transform 0.4s var(--ease);
+  }
+  .planet.visited .check { opacity: 1; transform: none; }
+  .label { display: grid; justify-items: center; line-height: 1.2; text-align: center; white-space: nowrap; }
+  .label strong { font-size: 0.95rem; color: var(--navy); }
+  .label small { font-family: var(--font-mono); font-size: 0.7rem; color: var(--slate); letter-spacing: 0.04em; }
+  .key {
+    font-family: var(--font-mono); font-size: 0.65rem; color: var(--slate); border: 1px solid var(--line-strong);
+    border-radius: 4px; padding: 0 0.3rem; margin-bottom: 0.25rem; opacity: 0; transition: opacity 0.3s;
+  }
+  .planet:hover .globe, .planet:focus-visible .globe { transform: scale(1.12); box-shadow: inset -10px -12px 24px rgba(0, 0, 0, 0.45), 0 0 60px -4px var(--c3); }
+  .planet:hover .key, .planet:focus-visible .key { opacity: 1; }
+  .planet:focus-visible { outline: none; }
+  .planet:focus-visible .globe { outline: 2px solid var(--accent); outline-offset: 6px; }
+  .hint { text-align: center; font-family: var(--font-mono); font-size: 0.75rem; color: var(--slate); margin: 0; }
+  @media (hover: none) { .hint { display: none; } }
+
+  /* Arrival after the dive: a white bloom that fades as the map settles. */
+  .world::after { content: ''; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle, rgba(255, 246, 226, 0.95), rgba(255, 246, 226, 0.4) 60%, rgba(255, 246, 226, 0)); opacity: 0; z-index: 50; }
+  :global(.arrived) .world::after { animation: bloom-out 1.3s ease-out forwards; }
+  :global(.arrived) .map { animation: settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @keyframes bloom-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes settle { from { transform: scale(1.25); opacity: 0.2; } to { transform: none; opacity: 1; } }
+
+  /* ---------- Mobile map: planets in a grid around the avatar ---------- */
+  @media (max-width: 759px) {
+    .map { height: auto; display: grid; gap: 1.5rem; padding-top: 0.5rem; }
+    .orbits { display: none; }
+    .sun { position: relative; left: auto; top: auto; transform: none; margin: 0 auto; width: 150px; }
+    .sun :global(.bubble) { left: 70%; }
+    .planets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.25rem 1rem; padding-block: 1rem 0.5rem; }
+    .planets li { position: static; display: grid; place-items: center; }
+    .planet { position: static; transform: none; }
+    .globe { width: calc(var(--size) * 0.8); height: calc(var(--size) * 0.8); }
+  }
+
+  /* ---------- Panels ---------- */
+  .panels { position: relative; }
+  .panel { max-width: 760px; margin: 0 auto; padding: 2.5rem var(--gutter); border-top: 1px solid var(--line); }
+  .panel:focus { outline: none; }
+  .panel-head { display: grid; grid-template-columns: auto 1fr auto; gap: 1.1rem; align-items: center; }
+  .mini { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, var(--c2), transparent 45%), var(--c1); box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.45), 0 0 24px -4px var(--c3); }
+  .place { margin: 0; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c2); }
+  .panel h2 { font-size: var(--step-3); }
+  .tagline { margin: 0.2rem 0 0; color: var(--slate); }
+  .close {
+    align-self: start; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; cursor: pointer;
+    color: var(--ink); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line-strong);
+  }
+  .close:hover { border-color: var(--accent); color: var(--accent); }
+  .intro { font-size: var(--step-1); line-height: 1.5; margin: 1.5rem 0 0.5rem; color: var(--ink); }
+  .group { margin-top: 2rem; }
+  .group h3 { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+  .group h3::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-strong), transparent); }
+  .item { padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+  .item + .item { margin-top: 0.85rem; }
+  .item h4 { font-size: 1.05rem; color: var(--navy); line-height: 1.3; margin: 0.15rem 0 0.5rem; }
+  .item .org { font-weight: 500; color: var(--slate); }
+  .item p { font-size: 0.95rem; color: var(--ink); }
+  .item ul { font-size: 0.92rem; color: var(--slate); margin: 0.5rem 0 0; }
+  .meta { margin: 0; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--slate); }
+  .role { font-size: 0.88rem !important; color: var(--c2) !important; margin-bottom: 0.6rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin-top: 0.75rem !important; }
+  .chips li { margin: 0; font-family: var(--font-mono); font-size: 0.72rem; padding: 0.3em 0.7em; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .cards { display: grid; gap: 0.85rem; }
+  @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card {
+    display: flex; flex-direction: column; gap: 0.4rem; padding: 1.1rem 1.2rem; border-radius: var(--radius);
+    border: 1px solid var(--line); background: var(--card); text-decoration: none; color: var(--ink);
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease);
+  }
+  .card:hover { border-color: rgba(242, 200, 121, 0.45); box-shadow: var(--glow); transform: translateY(-2px); }
+  .card strong { color: var(--navy); line-height: 1.3; }
+  .card .sum { font-size: 0.9rem; color: var(--slate); flex: 1; }
+  .card .stack { font-family: var(--font-mono); font-size: 0.7rem; color: var(--slate); }
+  .card .go { font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+  .facts { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+  .facts li { margin: 0; padding: 0.8rem 1rem 0.8rem 2.6rem; position: relative; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 0.95rem; }
+  .facts li::before { content: '✦'; position: absolute; left: 1rem; top: 0.8rem; color: var(--c2); }
+  .certs { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+  .certs li { margin: 0; display: grid; padding: 0.8rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
+  .certs span { font-size: 0.85rem; color: var(--slate); }
+  .signals { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .signals li { margin: 0; }
+  .small { font-size: 0.85rem; margin-top: 1rem; }
+  .panel-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .panel-nav a { font-weight: 600; text-decoration: none; color: var(--slate); }
+  .panel-nav a:hover { color: var(--accent); }
+
+  /* With JS: panels become a drawer that slides over the map. */
+  :global(.js) .panel {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 60; width: min(600px, 100%); max-width: none; margin: 0;
+    overflow-y: auto; overscroll-behavior: contain; padding: 2rem clamp(1.25rem, 3vw, 2.25rem) 2.5rem;
+    background: linear-gradient(180deg, rgba(13, 23, 39, 0.96), rgba(9, 16, 28, 0.98));
+    border-left: 1px solid var(--line); border-top: 0;
+    box-shadow: -30px 0 80px -30px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(14px);
+    transform: translateX(104%); visibility: hidden;
+    transition: transform 0.6s cubic-bezier(0.65, 0, 0.25, 1), visibility 0s 0.6s;
+  }
+  :global(.js) .panel.open { transform: none; visibility: visible; transition: transform 0.6s cubic-bezier(0.65, 0, 0.25, 1) 0.15s, visibility 0s; }
+  :global(.js) .panel::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--c1), var(--c2), transparent); }
+  .scrim { position: fixed; inset: 0; z-index: 55; background: rgba(4, 8, 15, 0.35); opacity: 0; transition: opacity 0.5s; }
+  .scrim.show { opacity: 1; }
+  .scrim[hidden] { display: none; }
+  @media (max-width: 759px) {
+    :global(.js) .panel { top: auto; height: 88vh; width: 100%; border-left: 0; border-top: 1px solid var(--line); border-radius: 22px 22px 0 0; transform: translateY(104%); }
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 1.5rem; z-index: 80; max-width: min(92vw, 460px);
+    padding: 0.85rem 1.2rem; border-radius: 14px; text-align: center; font-weight: 600;
+    background: #121f33; color: var(--navy); border: 1px solid rgba(242, 200, 121, 0.5); box-shadow: var(--glow);
+    opacity: 0; transform: translate(-50%, 20px); pointer-events: none; transition: opacity 0.4s, transform 0.5s var(--ease);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .planet, .moon, .sun-glow { animation: none; }
+    .map { transition: none; }
+  }
+</style>
+
+<script>
+  const worldEl = document.querySelector<HTMLElement>('[data-world]');
+  if (worldEl) {
+    const world: HTMLElement = worldEl;
+    const KEY = 'salma-universe-visited';
+    const total = Number(world.dataset.total);
+    const lines: Record<string, string> = JSON.parse(world.dataset.say || '{}');
+    const map = world.querySelector<HTMLElement>('[data-map]')!;
+    const planetLinks = [...world.querySelectorAll<HTMLAnchorElement>('[data-planet]')];
+    const ids = planetLinks.map((a) => a.dataset.planet!);
+    const panels = new Map([...document.querySelectorAll<HTMLElement>('[data-panel]')].map((p) => [p.dataset.panel!, p]));
+    const scrim = document.querySelector<HTMLElement>('[data-scrim]')!;
+    const toast = document.querySelector<HTMLElement>('[data-toast]')!;
+    const progress = world.querySelector<HTMLElement>('[data-progress]')!;
+    const progressLabel = world.querySelector<HTMLElement>('[data-progress-label]')!;
+    const labelTpl = progressLabel.textContent || '';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const small = () => matchMedia('(max-width: 759px)').matches;
+    const say = (text: string) => dispatchEvent(new CustomEvent('guide:say', { detail: text }));
+
+    // Arrival from the dive on the home page.
+    try {
+      if (sessionStorage.getItem('salma-dive')) {
+        sessionStorage.removeItem('salma-dive');
+        if (!reduce) { document.documentElement.classList.add('arrived'); setTimeout(() => document.documentElement.classList.remove('arrived'), 1700); }
+      }
+    } catch {}
+
+    // ---------- exploration progress ----------
+    let visited = new Set<string>();
+    try { visited = new Set(JSON.parse(localStorage.getItem(KEY) || '[]').filter((id: string) => ids.includes(id))); } catch {}
+    const render = () => {
+      progressLabel.textContent = labelTpl.replace(/^\d+/, String(visited.size));
+      planetLinks.forEach((a) => a.classList.toggle('visited', visited.has(a.dataset.planet!)));
+      world.querySelectorAll<HTMLElement>('[data-dot]').forEach((d) => d.classList.toggle('on', visited.has(d.dataset.dot!)));
+    };
+    const showToast = (text: string) => {
+      toast.textContent = text; toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4200);
+    };
+    const visit = (id: string) => {
+      if (visited.has(id)) return;
+      visited.add(id);
+      try { localStorage.setItem(KEY, JSON.stringify([...visited])); } catch {}
+      render();
+      if (visited.size === total) setTimeout(() => showToast(world.dataset.badge || ''), 700);
+    };
+    progress.hidden = false;
+    render();
+    world.querySelector('[data-reset]')!.addEventListener('click', () => {
+      visited.clear();
+      try { localStorage.removeItem(KEY); } catch {}
+      render();
+    });
+
+    // ---------- landing on a planet ----------
+    let current: string | null = null;
+    let returnTo: HTMLElement | null = null;
+    document.querySelectorAll<HTMLButtonElement>('[data-close]').forEach((b) => { b.hidden = false; b.addEventListener('click', () => close()); });
+
+    const zoomTo = (id: string) => {
+      if (small() || reduce) return;
+      const link = planetLinks.find((a) => a.dataset.planet === id)!;
+      const globe = link.querySelector<HTMLElement>('.globe')!;
+      map.style.transform = '';
+      const m = map.getBoundingClientRect();
+      const g = globe.getBoundingClientRect();
+      const px = g.left + g.width / 2 - m.left, py = g.top + g.height / 2 - m.top;
+      const panelW = Math.min(600, innerWidth);
+      const tx = (innerWidth - panelW) / 2 - m.left, ty = innerHeight / 2 - m.top;
+      const s = 1.9;
+      map.style.transform = `translate(${tx - px * s}px, ${ty - py * s}px) scale(${s})`;
+    };
+
+    function open(id: string, { from }: { from?: HTMLElement } = {}) {
+      const panel = panels.get(id);
+      if (!panel) return;
+      if (current && current !== id) panels.get(current)!.classList.remove('open');
+      if (!current) returnTo = from || (document.activeElement as HTMLElement);
+      current = id;
+      const top = map.getBoundingClientRect().top + scrollY - 70;
+      if (!small() && Math.abs(scrollY - top) > 4) scrollTo({ top, behavior: 'auto' });
+      zoomTo(id);
+      world.classList.add('zoomed');
+      scrim.hidden = false; void scrim.offsetWidth; scrim.classList.add('show');
+      panel.classList.add('open');
+      panel.scrollTop = 0;
+      setTimeout(() => panel.focus({ preventScroll: true }), reduce ? 0 : 350);
+      history.replaceState(null, '', `#p-${id}`);
+      visit(id);
+    }
+    function close() {
+      if (!current) return;
+      panels.get(current)!.classList.remove('open');
+      current = null;
+      map.style.transform = '';
+      world.classList.remove('zoomed');
+      scrim.classList.remove('show');
+      setTimeout(() => { if (!current) scrim.hidden = true; }, 500);
+      history.replaceState(null, '', location.pathname + location.search);
+      returnTo?.focus({ preventScroll: true });
+    }
+
+    planetLinks.forEach((a) => {
+      a.addEventListener('click', (e) => { e.preventDefault(); open(a.dataset.planet!, { from: a }); });
+      a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !current) say(lines[a.dataset.planet!]); });
+      a.addEventListener('focus', () => { if (!current) say(lines[a.dataset.planet!]); });
+    });
+    document.querySelectorAll<HTMLAnchorElement>('[data-go]').forEach((a) => {
+      a.addEventListener('click', (e) => { e.preventDefault(); open(a.dataset.go!); });
+    });
+    scrim.addEventListener('click', close);
+    addEventListener('keydown', (e) => {
+      if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Escape' && current) { e.preventDefault(); close(); return; }
+      const n = Number(e.key);
+      if (n >= 1 && n <= ids.length) { open(ids[n - 1]); return; }
+      if (current && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        const i = ids.indexOf(current);
+        open(ids[(i + (e.key === 'ArrowRight' ? 1 : -1) + ids.length) % ids.length]);
+      }
+    });
+    addEventListener('resize', () => { if (current) zoomTo(current); });
+
+    // Deep link: /world/#p-cyber opens that planet.
+    const fromHash = location.hash.match(/^#p-(.+)$/)?.[1];
+    if (fromHash && panels.has(fromHash)) setTimeout(() => open(fromHash), 300);
+    addEventListener('hashchange', () => {
+      const id = location.hash.match(/^#p-(.+)$/)?.[1];
+      if (id && panels.has(id) && id !== current) open(id);
+    });
+  }
+</script>
