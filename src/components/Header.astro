@@ -1,11 +1,13 @@
 ---
 import { alternatePath, getContent, getLocale, localize } from '../i18n';
 import { navFor } from '../lib/site';
+import { eggs } from '../content/eggs';
 
 const locale = getLocale(Astro.url);
 const { profile, t } = getContent(locale);
 const nav = navFor(locale);
 const other = locale === 'en' ? 'fr' : 'en';
+const S = eggs[locale].sound;
 const altHref = alternatePath(Astro.url, other);
 const path = Astro.url.pathname.replace(/\/+$/, '/') || '/';
 const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href) && href !== localize(locale, '/');
@@ -29,6 +31,16 @@ const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href)
             <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
           </li>
         ))}
+        <li class="sound-item">
+          <button type="button" class="sound" data-sound aria-pressed="false" data-label-on={S.on} data-label-off={S.off} title={S.off} hidden>
+            <span class="visually-hidden" data-sound-label>{S.off}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+              <g class="waves"><path d="M15.5 9.2a4 4 0 0 1 0 5.6" /><path d="M18 6.8a7.5 7.5 0 0 1 0 10.4" /></g>
+              <g class="mute"><path d="M16 9.5l5 5M21 9.5l-5 5" /></g>
+            </svg>
+          </button>
+        </li>
         <li class="lang-item">
           <a class="lang" href={altHref} hreflang={other} lang={other} title={t.switchToLabel}>
             <span class="visually-hidden">{t.switchToLabel}</span>
@@ -41,6 +53,20 @@ const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href)
 </header>
 
 <script>
+  import { setSound, sfx, soundOn } from '../lib/sound';
+  const snd = document.querySelector<HTMLButtonElement>('[data-sound]');
+  if (snd) {
+    snd.hidden = false;
+    const label = snd.querySelector<HTMLElement>('[data-sound-label]')!;
+    const show = (on: boolean) => {
+      snd.setAttribute('aria-pressed', String(on));
+      const text = on ? snd.dataset.labelOn! : snd.dataset.labelOff!;
+      label.textContent = text; snd.title = text;
+    };
+    show(soundOn());
+    snd.addEventListener('click', () => { const on = !soundOn(); setSound(on); show(on); if (on) sfx('toggle'); });
+  }
+
   const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const navEl = document.getElementById('site-nav');
   if (btn && navEl) {
@@ -142,6 +168,17 @@ const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href)
   .lang .cur { color: var(--navy); font-weight: 500; }
   .lang .slash { margin-inline: 0.25rem; opacity: 0.6; }
   .lang::after { display: none; }
+  .sound {
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    background: transparent; border: 1px solid var(--line-strong); color: var(--slate); transition: color 0.2s, border-color 0.2s, box-shadow 0.3s;
+  }
+  .sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .sound .spk { fill: currentColor; stroke: none; }
+  .sound .waves { display: none; }
+  .sound[aria-pressed='true'] { color: var(--accent); border-color: var(--accent); box-shadow: 0 0 14px -4px var(--accent); }
+  .sound[aria-pressed='true'] .waves { display: inline; }
+  .sound[aria-pressed='true'] .mute { display: none; }
+  .sound:hover { color: var(--accent); border-color: var(--accent); }
   .lang-item { border-left: 1px solid var(--line); padding-left: clamp(0.25rem, 1.5vw, 1rem); }
 
   .menu-toggle {

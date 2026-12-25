@@ -49,7 +49,7 @@ export const guide: Record<Locale, GuideLines> = {
     facts: [
       "Fun fact: I love music… but trust me, you don't want to hear me sing 🎤",
       'I always dreamt of being a pharmacist. Look at me now 💊➡️🤖',
-      'Travelling and discovering cultures is my thing. I have lived in 4 countries so far 🌍',
+      'Travelling and discovering cultures is my thing. I have lived in 3 countries so far 🌍',
       "I'm not into sports, except tennis. I'm terrible at it, but I love it 🎾",
       'Thrillers are my favourite books. Freida McFadden is my queen 📚',
       "I don't drink coffee. Tea, always 🍵",
@@ -75,7 +75,7 @@ export const guide: Record<Locale, GuideLines> = {
     facts: [
       'Fun fact : j’adore la musique… mais crois-moi, tu ne veux pas m’entendre chanter 🎤',
       'J’ai toujours rêvé d’être pharmacienne. Et regarde-moi maintenant 💊➡️🤖',
-      'Voyager et découvrir des cultures, c’est mon truc. J’ai vécu dans 4 pays 🌍',
+      'Voyager et découvrir des cultures, c’est mon truc. J’ai vécu dans 3 pays 🌍',
       'Je ne suis pas sportive, sauf pour le tennis. Je suis nulle, mais j’adore 🎾',
       'Mes livres préférés ? Les thrillers. Freida McFadden est ma reine 📚',
       'Je ne bois pas de café. Du thé, toujours 🍵',

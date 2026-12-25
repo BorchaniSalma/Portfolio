@@ -192,9 +192,20 @@ const lines = guide[locale];
   .guide-svg .idle { animation: bob 5s ease-in-out infinite; }
   @keyframes bob { 50% { transform: translateY(-3px); } }
 
+  @media (max-width: 520px) { .guide .bubble { left: 50%; top: 60%; max-width: min(220px, 50vw); font-size: 0.9rem; border-radius: 4px 16px 16px 16px; transform-origin: 0 0; } }
+  .guide :global(.note) {
+    position: absolute; top: 18%; z-index: 3; font-size: 1.6rem; color: var(--accent); pointer-events: none;
+    text-shadow: 0 0 12px rgba(242, 200, 121, 0.7); opacity: 0;
+    animation: note 2.6s ease-out forwards;
+  }
+  @keyframes note {
+    0% { opacity: 0; transform: translate(0, 10px) scale(0.6) rotate(-10deg); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), -140px) scale(1.15) rotate(12deg); }
+  }
   .bubble {
-    position: absolute; left: 66%; top: 2%; z-index: 2; max-width: 240px; min-width: 120px;
-    background: var(--card); color: var(--ink); font-weight: 600; font-size: 0.98rem; line-height: 1.35;
+    position: absolute; left: 66%; top: 2%; z-index: 2; width: max-content; max-width: min(250px, 44vw); min-width: 120px;
+    background: var(--card-solid, var(--card)); color: var(--ink); font-weight: 600; font-size: 0.98rem; line-height: 1.35;
     padding: 0.7rem 0.95rem; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px;
     box-shadow: 0 10px 30px -12px rgba(24, 48, 63, 0.35);
     opacity: 0; transform: translateY(8px) scale(.95); transform-origin: 0 100%;
@@ -272,6 +283,7 @@ const lines = guide[locale];
 </style>
 
 <script>
+  import { sfx } from '../lib/sound';
   type Lines = {
     greet: string; greetTouch: string; right: string[]; left: string[]; up: string[]; down: string[];
     hoverMe: string[]; hoverDive: string[]; idle: string[]; back: string[]; facts: string[];
@@ -295,10 +307,10 @@ const lines = guide[locale];
     const pick = (a: string[]) => a[Math.floor(Math.random() * a.length)];
 
     /* speech: one bubble at a time, never spams */
-    let hideT = 0, talkT = 0, lastSay = 0, busy = false;
+    let hideT = 0, talkT = 0, lastSay = 0, busy = false, holdUntil = 0;
     function say(text: string, { ms = 2600, mouth = 'talk', force = false } = {}) {
       const now = performance.now();
-      if (!force && (busy || now - lastSay < 1800)) return;
+      if (!force && (busy || now - lastSay < 1800 || now < holdUntil)) return;
       lastSay = now;
       bubble.textContent = text;
       bubble.classList.add('show');
@@ -380,8 +392,33 @@ const lines = guide[locale];
     /* touching or clicking the avatar */
     let fact = Math.floor(Math.random() * L.facts.length);
     svg.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !busy) say(pick(L.hoverMe), { mouth: 'grin' }); });
+    // Easter egg: five quick clicks and she starts singing (badly, as promised).
+    let clicks: number[] = [];
+    const sing = () => {
+      sfx('sing');
+      svg.classList.add('waving');
+      setTimeout(() => svg.classList.remove('waving'), 2400);
+      ['♪', '♫', '♪', '♬', '♫', '♪'].forEach((n, i) => {
+        const el = document.createElement('span');
+        el.className = 'note'; el.textContent = n; el.setAttribute('aria-hidden', 'true');
+        el.style.setProperty('--dx', `${(Math.random() - 0.5) * 120}px`);
+        el.style.left = `${40 + Math.random() * 20}%`;
+        el.style.animationDelay = `${i * 0.28}s`;
+        root.appendChild(el);
+        setTimeout(() => el.remove(), 3200 + i * 280);
+      });
+    };
     svg.addEventListener('click', () => {
       if (busy) return;
+      sfx('pop');
+      const now = performance.now();
+      clicks = [...clicks.filter((t) => now - t < 3000), now];
+      if (clicks.length >= 5) {
+        clicks = [];
+        sing();
+        dispatchEvent(new CustomEvent('egg:found', { detail: 'singer' }));
+        return;
+      }
       fact = (fact + 1) % L.facts.length;
       say(L.facts[fact], { ms: 4200, force: true });
     });
@@ -474,6 +511,7 @@ const lines = guide[locale];
         link.classList.add('launching');
         svg.classList.add('helmet-on');
         say(start, { force: true, ms: 1200, mouth: 'grin' });
+        sfx('liftoff');
         await wait(700);
 
         // 2. a portal opens from the button onto the night sky
@@ -496,6 +534,7 @@ const lines = guide[locale];
         for (const n of [n3, n2, n1]) {
           if (skipped) break;
           countEl.textContent = n;
+          sfx('tick');
           countEl.classList.remove('pop'); void countEl.offsetWidth; countEl.classList.add('pop');
           live.textContent = n;
           drawRing();
@@ -506,6 +545,7 @@ const lines = guide[locale];
         goEl.textContent = go;
         live.textContent = go;
         launch.classList.add('go');
+        if (!skipped) sfx('go');
         if (!reduce && !skipped) { launch.classList.add('warp'); rampSpeed(0.075, 950); }
         await wait(1050);
 
@@ -539,7 +579,7 @@ const lines = guide[locale];
     });
 
     // Other parts of the page can make her talk: dispatchEvent(new CustomEvent('guide:say', { detail: 'Hi!' }))
-    addEventListener('guide:say', (e) => { const text = (e as CustomEvent<string>).detail; if (text && onScreen) say(text, { force: true, mouth: 'grin', ms: 3000 }); });
+    addEventListener('guide:say', (e) => { const text = (e as CustomEvent<string>).detail; if (text && onScreen) { say(text, { force: true, mouth: 'grin', ms: 3400 }); holdUntil = performance.now() + 3400; } });
 
     const touch = matchMedia('(hover: none)').matches;
     setTimeout(() => onScreen && say(touch ? L.greetTouch : L.greet, { force: true, ms: 3200 }), 700);

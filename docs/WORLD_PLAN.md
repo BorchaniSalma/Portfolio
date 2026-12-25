@@ -47,7 +47,7 @@ Why a space universe:
 | Cursor goes **up** | Looks up: "Looking at the stars? Me too ✨" |
 | Cursor goes **down** | "There's more below… or dive in!" |
 | Cursor over the avatar | Blinks and smiles: "Hehe, that tickles." |
-| Click on the avatar | A random fun fact from a list you write (e.g. "I've lived in 4 countries"). |
+| Click on the avatar | A random fun fact from a list you write (e.g. "I've lived in 3 countries"). |
 | Hover on "Dive into my world" | Eyes go wide: "Oh, you're going in?" |
 | Click "Dive into my world" | "Buckle up… 3… 2… 1… Here we go! 🚀" Avatar puts on a helmet, the camera zooms into the stars, and the star map appears. |
 | No movement for 10 s | Yawns, then "Still there? 😴" |

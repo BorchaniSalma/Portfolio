@@ -208,6 +208,8 @@ export const worldUi = {
     visited: 'visited',
     land: (name: string) => `Land on ${name}`,
     photo: 'Photo',
+    tennis: 'A tennis ball?',
+    comet: 'A mysterious comet',
   },
   fr: {
     title: 'L’univers de Salma',
@@ -238,5 +240,7 @@ export const worldUi = {
     visited: 'visitée',
     land: (name: string) => `Atterrir sur ${name}`,
     photo: 'Photo',
+    tennis: 'Une balle de tennis ?',
+    comet: 'Une mystérieuse comète',
   },
 } as const;
