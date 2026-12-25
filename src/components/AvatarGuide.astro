@@ -1,0 +1,543 @@
+---
+/**
+ * The avatar guide: an illustrated Salma whose eyes follow the cursor and who
+ * talks to the visitor (direction, idle, return, hover, click = fun facts).
+ * Any link on the page with `data-dive` starts the "dive": helmet on, a portal
+ * opens from the button onto a starfield, a 3-2-1 countdown on a golden ring,
+ * a hyperspace jump, then the overlay fades out on the link's target.
+ * Skippable (button or Escape); short and calm with reduced motion.
+ * Lines live in src/content/guide.ts. Without JS it is a static illustration
+ * and the dive link works as a normal link.
+ */
+import { guide } from '../content/guide';
+import type { Locale } from '../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const lines = guide[locale];
+---
+<div class="guide" data-guide data-lines={JSON.stringify(lines)}>
+  <div class="bubble" data-bubble aria-hidden="true"></div>
+  <p class="visually-hidden" aria-live="polite" data-live></p>
+<svg class="guide-svg" data-mouth="smile" viewBox="0 0 360 400" role="img" aria-label={lines.label}>
+    <defs>
+      <linearGradient id="hairGrad" gradientUnits="userSpaceOnUse" x1="0" y1="55" x2="0" y2="400">
+        <stop offset="0" stop-color="#2b1a12" />
+        <stop offset=".3" stop-color="#43281a" />
+        <stop offset=".6" stop-color="#673b21" />
+        <stop offset=".85" stop-color="#8f532a" />
+        <stop offset="1" stop-color="#a86532" />
+      </linearGradient>
+      <linearGradient id="hairFront" gradientUnits="userSpaceOnUse" x1="0" y1="55" x2="0" y2="400">
+        <stop offset="0" stop-color="#3a2317" />
+        <stop offset=".3" stop-color="#55331f" />
+        <stop offset=".6" stop-color="#7c4726" />
+        <stop offset=".85" stop-color="#a1602f" />
+        <stop offset="1" stop-color="#b8733a" />
+      </linearGradient>
+      <linearGradient id="hoodie" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1f5a45" />
+        <stop offset="1" stop-color="#153f31" />
+      </linearGradient>
+      <radialGradient id="skin" cx=".45" cy=".4" r=".7">
+        <stop offset="0" stop-color="#fbe1cd" />
+        <stop offset="1" stop-color="#efc5a7" />
+      </radialGradient>
+      <radialGradient id="iris" cx=".5" cy=".45" r=".55">
+        <stop offset="0" stop-color="#9a6436" />
+        <stop offset=".7" stop-color="#5e3820" />
+        <stop offset="1" stop-color="#3a2214" />
+      </radialGradient>
+      <clipPath id="clipL"><ellipse cx="154" cy="163" rx="15" ry="13.5" /></clipPath>
+      <clipPath id="clipR"><ellipse cx="206" cy="163" rx="15" ry="13.5" /></clipPath>
+    </defs>
+
+    <g class="idle">
+      <!-- back hair -->
+      <path fill="url(#hairGrad)" d="M186 54 C114 54 92 110 96 172 C99 214 86 254 90 294 C94 326 108 346 126 354 L150 300 L234 300 C250 304 262 306 274 302 C270 272 268 238 268 198 C268 120 252 54 186 54 Z" />
+
+      <!-- body / hoodie -->
+      <path fill="url(#hoodie)" d="M74 400 C76 340 104 304 142 292 L218 292 C256 304 284 340 286 400 Z" />
+      <path fill="#174a39" d="M138 293 C148 322 163 336 180 338 C197 336 212 322 222 293 C207 303 196 308 180 308 C164 308 153 303 138 293 Z" />
+      <path d="M168 330 L165 368 M192 330 L195 368" stroke="#e9efe9" stroke-width="3" stroke-linecap="round" opacity=".85" />
+      <g transform="translate(234 354)" opacity=".9">
+        <circle r="12" fill="none" stroke="#e9efe9" stroke-width="2" />
+        <ellipse rx="19" ry="6" fill="none" stroke="#f2c879" stroke-width="2" transform="rotate(-20)" />
+        <path d="M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8 Z" fill="#f2c879" />
+      </g>
+
+      <!-- waving hand (shown on "Hi!") -->
+      <g class="wave">
+        <path d="M270 312 C284 280 296 258 304 242" stroke="#153f31" stroke-width="26" stroke-linecap="round" fill="none" />
+        <circle cx="306" cy="232" r="15" fill="url(#skin)" />
+        <path d="M298 220 L296 208 M305 217 L305 204 M312 219 L314 207" stroke="#efc5a7" stroke-width="5" stroke-linecap="round" />
+      </g>
+
+      <!-- neck -->
+      <path fill="#eebf9f" d="M163 224 L197 224 L199 298 C190 305 170 305 161 298 Z" />
+      <path fill="#dfa988" opacity=".5" d="M163 232 C172 248 188 248 197 232 L197 252 C188 262 172 262 163 252 Z" />
+
+      <!-- head (tilts with the cursor) -->
+      <g class="head" data-head>
+        <!-- rounder, softer face -->
+        <path fill="url(#skin)" d="M180 86 C225 86 247 117 247 160 C247 202 226 233 180 241 C134 233 113 202 113 160 C113 117 135 86 180 86 Z" />
+
+        <ellipse cx="141" cy="194" rx="12" ry="7" fill="#ee8f8f" opacity=".32" />
+        <ellipse cx="219" cy="194" rx="12" ry="7" fill="#ee8f8f" opacity=".32" />
+
+        <!-- eyebrows -->
+        <path class="brow" d="M137 140 Q153 131 170 137" stroke="#3a2317" stroke-width="4.2" stroke-linecap="round" fill="none" />
+        <path class="brow" d="M190 137 Q207 131 223 140" stroke="#3a2317" stroke-width="4.2" stroke-linecap="round" fill="none" />
+
+        <!-- big round eyes -->
+        <g class="eye" >
+          <ellipse cx="154" cy="163" rx="15" ry="13.5" fill="#fff" />
+          <g clip-path="url(#clipL)">
+            <g class="pupil" data-pupil="154,164">
+              <circle cx="154" cy="164" r="10" fill="url(#iris)" />
+              <circle cx="154" cy="164" r="5" fill="#160d07" />
+              <circle cx="157.5" cy="160" r="3" fill="#fff" />
+              <circle cx="150.5" cy="167.5" r="1.4" fill="#fff" opacity=".8" />
+            </g>
+          </g>
+          <path d="M138 160 Q152 146 170 157" stroke="#22130b" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          <path d="M139 158 L134 154 M143 153 L140 148" stroke="#22130b" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+        <g class="eye" >
+          <ellipse cx="206" cy="163" rx="15" ry="13.5" fill="#fff" />
+          <g clip-path="url(#clipR)">
+            <g class="pupil" data-pupil="206,164">
+              <circle cx="206" cy="164" r="10" fill="url(#iris)" />
+              <circle cx="206" cy="164" r="5" fill="#160d07" />
+              <circle cx="209.5" cy="160" r="3" fill="#fff" />
+              <circle cx="202.5" cy="167.5" r="1.4" fill="#fff" opacity=".8" />
+            </g>
+          </g>
+          <path d="M190 157 Q208 146 222 160" stroke="#22130b" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          <path d="M221 158 L226 154 M217 153 L220 148" stroke="#22130b" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+
+        <!-- nose -->
+        <path d="M179 178 Q176 189 180 193 Q184 194 187 191" stroke="#d29c7d" stroke-width="2.4" stroke-linecap="round" fill="none" />
+
+        <!-- mouths -->
+        <g class="mouth">
+          <path class="m-smile" d="M165 207 Q180 220 196 206 Q181 214 165 207 Z" fill="#c2585f" />
+          <g class="m-talk"><ellipse cx="180" cy="211" rx="10" ry="7" fill="#8e3a40" /><path d="M171 209 Q180 205 189 209" stroke="#fff" stroke-width="2.5" fill="none" /></g>
+          <g class="m-grin"><path d="M161 204 Q180 230 200 204 Z" fill="#8e3a40" /><path d="M164 205 Q180 211 197 205 L196 208 Q180 214 165 208 Z" fill="#fff" /></g>
+          <ellipse class="m-o" cx="180" cy="211" rx="6" ry="7.5" fill="#8e3a40" />
+        </g>
+
+        <!-- front hair: sleek crown, part near the centre -->
+        <path fill="url(#hairFront)" d="M186 58 C142 56 112 92 110 162 C120 130 140 108 168 101 C180 98 186 86 186 58 Z" />
+        <path fill="url(#hairFront)" d="M186 58 C224 58 250 94 250 162 C242 128 222 105 194 99 C188 90 186 76 186 58 Z" />
+        <path d="M186 60 C187 74 188 87 192 98" stroke="#22140c" stroke-width="2" stroke-linecap="round" fill="none" opacity=".55" />
+        <!-- her left side (viewer-right): smooth, straight, tucked behind the shoulder -->
+        <path fill="url(#hairFront)" d="M245 126 C255 170 251 214 258 252 C262 272 259 290 253 304 C241 290 237 270 235 248 C231 214 237 170 223 112 Z" />
+        <!-- her right side (viewer-left): upper part of the big cascade, framing the face -->
+        <path fill="url(#hairFront)" d="M116 124 C106 168 116 204 110 236 C106 254 101 266 99 282 L147 282 C149 264 147 246 141 230 C133 198 131 160 143 112 Z" />
+        <!-- caramel highlights -->
+        <path d="M127 112 C115 150 123 190 117 228 C114 246 108 258 106 272" stroke="#c27b3e" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75" />
+        <path d="M206 68 C230 80 244 106 247 140" stroke="#8a522c" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6" />
+        <path d="M160 70 C138 84 124 106 119 134" stroke="#6e4026" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".6" />
+
+        <!-- astronaut helmet (shown when diving) -->
+        <g class="helmet">
+          <circle cx="180" cy="160" r="122" fill="rgba(190,225,255,.14)" stroke="#d7dee7" stroke-width="8" />
+          <path d="M106 110 A92 92 0 0 1 168 62" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7" />
+        </g>
+      </g>
+
+      <!-- lower part of the cascade: falls in front of the shoulder down to the chest, wavy -->
+      <path fill="url(#hairFront)" d="M100 254 C86 274 106 290 94 310 C82 330 104 346 90 366 C80 382 96 399 121 398 C140 392 128 374 140 360 C154 342 132 326 146 308 C158 292 140 276 149 262 C146 250 136 240 124 240 C112 240 104 246 100 254 Z" />
+      <path d="M106 262 C96 280 112 296 102 314 C92 332 110 348 100 368" stroke="#c27b3e" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".75" />
+      <path d="M136 266 C144 282 128 298 136 316 C144 334 126 350 132 372" stroke="#d08a48" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".55" />
+      <path d="M120 278 C128 296 110 312 118 332 C126 350 108 366 114 388" stroke="#4e2e1c" stroke-width="2" stroke-linecap="round" fill="none" opacity=".45" />
+    </g>
+  </svg>
+  <p class="hint" aria-hidden="true">{lines.hint}</p>
+  <div class="launch" data-launch hidden>
+    <canvas class="launch-stars" aria-hidden="true"></canvas>
+    <div class="launch-center" aria-hidden="true">
+      <p class="launch-label">{lines.launchLabel}</p>
+      <div class="dial">
+        <svg viewBox="0 0 120 120"><circle class="dial-track" cx="60" cy="60" r="54" /><circle class="dial-progress" cx="60" cy="60" r="54" /></svg>
+        <span class="count" data-count></span>
+      </div>
+      <p class="launch-go" data-go></p>
+    </div>
+    <button type="button" class="skip" data-skip>{lines.skip} <span aria-hidden="true">→</span></button>
+  </div>
+</div>
+
+<style>
+  .guide { position: relative; width: 100%; max-width: 400px; margin-inline: auto; }
+  .guide-svg { width: 100%; height: auto; display: block; cursor: pointer; overflow: visible; -webkit-tap-highlight-color: transparent; }
+  .guide-svg .head { transform-box: view-box; transform-origin: 180px 300px; transition: transform .35s var(--ease); }
+  .guide-svg .eye { transform-box: fill-box; transform-origin: center; }
+  .guide-svg .eye.blink { animation: blink .16s ease-in-out; }
+  @keyframes blink { 50% { transform: scaleY(.08); } }
+  .guide-svg .brow { transition: transform .25s ease; }
+  .guide-svg.surprised .brow { transform: translateY(-5px); }
+  .guide-svg .mouth > * { opacity: 0; transition: opacity .12s; }
+  .guide-svg[data-mouth="smile"] .m-smile,
+  .guide-svg[data-mouth="talk"] .m-talk,
+  .guide-svg[data-mouth="grin"] .m-grin,
+  .guide-svg[data-mouth="o"] .m-o { opacity: 1; }
+  .guide-svg .helmet { opacity: 0; transform-box: view-box; transform-origin: 180px 160px; transform: scale(1.25); transition: opacity .4s, transform .5s var(--ease); }
+  .guide-svg.helmet-on .helmet { opacity: 1; transform: scale(1); }
+  .guide-svg .wave { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+  .guide-svg.waving .wave { opacity: 1; animation: wave .9s ease-in-out 2; }
+  @keyframes wave { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(14deg); } }
+  .guide-svg .idle { animation: bob 5s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-3px); } }
+
+  .bubble {
+    position: absolute; left: 66%; top: 2%; z-index: 2; max-width: 240px; min-width: 120px;
+    background: var(--card); color: var(--ink); font-weight: 600; font-size: 0.98rem; line-height: 1.35;
+    padding: 0.7rem 0.95rem; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px;
+    box-shadow: 0 10px 30px -12px rgba(24, 48, 63, 0.35);
+    opacity: 0; transform: translateY(8px) scale(.95); transform-origin: 0 100%;
+    transition: opacity .2s, transform .25s var(--ease); pointer-events: none;
+  }
+  .bubble.show { opacity: 1; transform: none; }
+  @media (max-width: 520px) { .bubble { left: auto; right: 0; top: -4%; max-width: 70%; } }
+
+  .hint { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); text-align: center; margin: 0.25rem 0 0; }
+
+  /* ---------- the dive ---------- */
+  .launch {
+    position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden;
+    color: #eef3f6;
+    background: radial-gradient(ellipse at 50% 45%, #1d3350 0%, #0e1c2d 55%, #070f19 100%);
+    clip-path: circle(0px at var(--x, 50%) var(--y, 50%));
+    transition: clip-path 0.85s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.55s ease;
+  }
+  .launch[hidden] { display: none; }
+  .launch.open { clip-path: circle(var(--r, 150vmax) at var(--x, 50%) var(--y, 50%)); }
+  .launch.leaving { opacity: 0; }
+  .launch-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .launch::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 244, 220, 0.42), rgba(255, 244, 220, 0) 62%);
+  }
+  .launch.warp::after { animation: bloom 1s ease-in forwards; }
+  @keyframes bloom { to { opacity: 1; } }
+
+  .launch-center { position: relative; display: grid; justify-items: center; gap: 1.25rem; text-align: center; padding: 1rem; }
+  .launch-label {
+    margin: 0; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.3em; text-transform: uppercase; color: #9fb3c2;
+    opacity: 0; transform: translateY(6px); transition: opacity 0.5s 0.45s, transform 0.6s 0.45s var(--ease);
+  }
+  .launch.open .launch-label { opacity: 1; transform: none; }
+  .dial { position: relative; width: clamp(124px, 17vw, 164px); aspect-ratio: 1; display: grid; place-items: center; opacity: 0; transform: scale(0.9); transition: opacity 0.4s, transform 0.7s var(--ease); }
+  .launch.counting .dial { opacity: 1; transform: none; }
+  .dial svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .dial-track { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 1.5; }
+  .dial-progress {
+    fill: none; stroke: #f2c879; stroke-width: 2.5; stroke-linecap: round;
+    stroke-dasharray: 339.29; stroke-dashoffset: 339.29;
+    filter: drop-shadow(0 0 6px rgba(242, 200, 121, 0.65));
+  }
+  .count { font-size: clamp(2.6rem, 5.5vw, 3.5rem); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .count.pop { animation: pop 0.5s var(--ease); }
+  @keyframes pop { from { opacity: 0; transform: scale(0.72); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  .launch-go {
+    position: absolute; left: 50%; top: 50%; margin: 0; white-space: nowrap;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem); font-weight: 600; letter-spacing: -0.01em;
+    text-shadow: 0 0 30px rgba(242, 200, 121, 0.35);
+    opacity: 0; transform: translate(-50%, calc(-50% + 12px)); transition: opacity 0.45s, transform 0.6s var(--ease);
+  }
+  .launch.go .launch-go { opacity: 1; transform: translate(-50%, -50%); }
+  .launch.go .dial { opacity: 0; transform: scale(1.35); }
+  .launch.go .launch-label { opacity: 0; transition-delay: 0s; }
+  .skip {
+    position: absolute; right: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem);
+    font: 500 0.85rem var(--font-sans); color: #b9c7d1; cursor: pointer;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px;
+    padding: 0.45rem 0.95rem; transition: background 0.2s, color 0.2s;
+  }
+  .skip:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .skip:focus-visible { outline: 2px solid #f2c879; outline-offset: 2px; }
+
+  /* the rocket on the button lifts off */
+  :global(a[data-dive] > span[aria-hidden]) { display: inline-block; transition: transform 0.7s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.6s ease; }
+  :global(a[data-dive].launching > span[aria-hidden]) { transform: translate(10px, -22px) rotate(-12deg); opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .guide-svg .idle, .guide-svg .eye.blink, .guide-svg.waving .wave { animation: none; }
+    .guide-svg *, .bubble, .launch, .launch * { transition-duration: .01ms !important; transition-delay: 0s !important; }
+    .count.pop, .launch.warp::after { animation: none; }
+  }
+</style>
+
+<script>
+  type Lines = {
+    greet: string; greetTouch: string; right: string[]; left: string[]; up: string[]; down: string[];
+    hoverMe: string[]; hoverDive: string[]; idle: string[]; back: string[]; facts: string[];
+    countdown: string[]; launchLabel: string; skip: string;
+  };
+  type Zone = 'near' | 'right' | 'left' | 'up' | 'down';
+
+  function initGuide(root: HTMLElement) {
+    const L = JSON.parse(root.dataset.lines || '{}') as Lines;
+    const svg = root.querySelector<SVGSVGElement>('.guide-svg')!;
+    const head = svg.querySelector<SVGGElement>('[data-head]')!;
+    const eyes = Array.from(svg.querySelectorAll<SVGGElement>('.eye'));
+    const pupils = Array.from(svg.querySelectorAll<SVGGElement>('[data-pupil]')).map((el) => {
+      const [cx, cy] = (el.dataset.pupil || '0,0').split(',').map(Number);
+      return { el, cx, cy };
+    });
+    const bubble = root.querySelector<HTMLElement>('[data-bubble]')!;
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    const launch = root.querySelector<HTMLElement>('[data-launch]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pick = (a: string[]) => a[Math.floor(Math.random() * a.length)];
+
+    /* speech: one bubble at a time, never spams */
+    let hideT = 0, talkT = 0, lastSay = 0, busy = false;
+    function say(text: string, { ms = 2600, mouth = 'talk', force = false } = {}) {
+      const now = performance.now();
+      if (!force && (busy || now - lastSay < 1800)) return;
+      lastSay = now;
+      bubble.textContent = text;
+      bubble.classList.add('show');
+      live.textContent = text;
+      clearTimeout(hideT); clearTimeout(talkT);
+      svg.dataset.mouth = mouth;
+      talkT = window.setTimeout(() => { svg.dataset.mouth = 'smile'; }, Math.min(1200, ms));
+      hideT = window.setTimeout(() => bubble.classList.remove('show'), ms);
+    }
+
+    /* eyes follow the cursor (also with reduced motion: that is not decorative motion) */
+    let target = { x: innerWidth / 2, y: innerHeight / 2 };
+    const cur = { ...target };
+    let onScreen = true;
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(svg);
+    function frame() {
+      if (onScreen) {
+        const ease = reduce ? 1 : 0.2;
+        cur.x += (target.x - cur.x) * ease;
+        cur.y += (target.y - cur.y) * ease;
+        const r = svg.getBoundingClientRect();
+        const px = ((cur.x - r.left) / r.width) * 360;
+        const py = ((cur.y - r.top) / r.height) * 400;
+        for (const p of pupils) {
+          const dx = px - p.cx, dy = py - p.cy, d = Math.hypot(dx, dy) || 1;
+          const k = Math.min(1, d / 120);
+          p.el.setAttribute('transform', `translate(${(dx / d) * 7 * k} ${(dy / d) * 6 * k})`);
+        }
+        if (!reduce) {
+          const tilt = Math.max(-3.5, Math.min(3.5, (px - 180) / 90));
+          head.style.transform = `rotate(${tilt}deg)`;
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    /* where is the cursor, relative to the avatar? */
+    function zoneOf(x: number, y: number): Zone {
+      const r = svg.getBoundingClientRect();
+      const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * 0.4);
+      if (Math.hypot(dx, dy) < r.width * 0.45) return 'near';
+      if (Math.abs(dx) > Math.abs(dy)) return dx > 0 ? 'right' : 'left';
+      return dy < 0 ? 'up' : 'down';
+    }
+    let zone: Zone | null = null, lastReacted: Zone | null = null, zoneT = 0, idleT = 0;
+    const resetIdle = () => {
+      clearTimeout(idleT);
+      idleT = window.setTimeout(() => onScreen && say(pick(L.idle), { mouth: 'o', ms: 3000 }), 10000);
+    };
+    addEventListener('pointermove', (e) => {
+      target = { x: e.clientX, y: e.clientY };
+      resetIdle();
+      if (e.pointerType !== 'mouse' || !onScreen) return;
+      const z = zoneOf(e.clientX, e.clientY);
+      if (z === zone) return;
+      zone = z;
+      clearTimeout(zoneT);
+      zoneT = window.setTimeout(() => {
+        if (busy || zone === null || zone === 'near' || zone === lastReacted) return;
+        lastReacted = zone;
+        if (zone === 'right') { svg.classList.add('waving'); setTimeout(() => svg.classList.remove('waving'), 1800); }
+        say(pick(L[zone]), { force: true });
+      }, 450);
+    }, { passive: true });
+    addEventListener('focusin', (e) => {
+      const el = e.target as Element | null;
+      const r = el?.getBoundingClientRect();
+      if (r && r.width) target = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
+
+    /* blinking */
+    const blink = () => {
+      eyes.forEach((e) => { e.classList.remove('blink'); void e.getBBox(); e.classList.add('blink'); });
+      setTimeout(blink, 2500 + Math.random() * 3500);
+    };
+    if (!reduce) setTimeout(blink, 2000);
+
+    /* touching or clicking the avatar */
+    let fact = Math.floor(Math.random() * L.facts.length);
+    svg.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !busy) say(pick(L.hoverMe), { mouth: 'grin' }); });
+    svg.addEventListener('click', () => {
+      if (busy) return;
+      fact = (fact + 1) % L.facts.length;
+      say(L.facts[fact], { ms: 4200, force: true });
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && onScreen) setTimeout(() => say(pick(L.back), { force: true, mouth: 'grin' }), 300);
+    });
+
+    /* ---------- the dive ---------- */
+    const canvas = launch.querySelector<HTMLCanvasElement>('canvas')!;
+    const countEl = launch.querySelector<HTMLElement>('[data-count]')!;
+    const goEl = launch.querySelector<HTMLElement>('[data-go]')!;
+    const ring = launch.querySelector<SVGCircleElement>('.dial-progress')!;
+    const skipBtn = launch.querySelector<HTMLButtonElement>('[data-skip]')!;
+    const RING = 2 * Math.PI * 54;
+    const STEP = reduce ? 450 : 650;
+
+    // Waits that "Skip" can cut short.
+    let skipped = false;
+    let pending: Array<() => void> = [];
+    const wait = (ms: number) => new Promise<void>((resolve) => {
+      if (skipped) return resolve();
+      const t = window.setTimeout(resolve, reduce ? Math.min(ms, 450) : ms);
+      pending.push(() => { clearTimeout(t); resolve(); });
+    });
+    const skip = () => { skipped = true; pending.forEach((f) => f()); pending = []; };
+    skipBtn.addEventListener('click', skip);
+    addEventListener('keydown', (e) => { if (busy && e.key === 'Escape') skip(); });
+
+    // Starfield: gently drifting stars that stretch into streaks on the jump.
+    let speed = 0, starsOn = false;
+    function runStars() {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = (canvas.width = Math.round(innerWidth * dpr));
+      const h = (canvas.height = Math.round(innerHeight * dpr));
+      const cx = w / 2, cy = h / 2;
+      const spawn = (z = Math.random() * 0.95 + 0.05) => ({ x: (Math.random() * 2 - 1) * w, y: (Math.random() * 2 - 1) * h, z, pz: z, warm: Math.random() < 0.14 });
+      const stars = Array.from({ length: 340 }, () => spawn());
+      starsOn = true;
+      const tick = () => {
+        if (!starsOn) return;
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.pz = s.z;
+          s.z -= speed;
+          if (s.z <= 0.03) { Object.assign(s, spawn(1)); continue; }
+          const x1 = cx + (s.x * 0.5) / s.z, y1 = cy + (s.y * 0.5) / s.z;
+          const x0 = cx + (s.x * 0.5) / s.pz, y0 = cy + (s.y * 0.5) / s.pz;
+          if (x1 < -50 || x1 > w + 50 || y1 < -50 || y1 > h + 50) { Object.assign(s, spawn(1)); continue; }
+          const near = 1 - s.z;
+          ctx.strokeStyle = s.warm ? `rgba(242,200,121,${0.25 + near * 0.75})` : `rgba(235,243,250,${0.2 + near * 0.8})`;
+          ctx.lineWidth = (0.6 + near * 2.2) * dpr;
+          ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 + 0.01, y1 + 0.01); ctx.stroke();
+        }
+        if (!reduce) requestAnimationFrame(tick);
+      };
+      tick();
+    }
+    const rampSpeed = (to: number, ms: number) => {
+      const from = speed, t0 = performance.now();
+      const step = (now: number) => {
+        const k = Math.min(1, (now - t0) / ms);
+        speed = from + (to - from) * k * k;  // ease in: the jump accelerates
+        if (k < 1 && starsOn) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const drawRing = () => {
+      ring.style.transition = 'none';
+      ring.style.strokeDashoffset = String(RING);
+      void ring.getBoundingClientRect();
+      ring.style.transition = `stroke-dashoffset ${STEP}ms linear`;
+      ring.style.strokeDashoffset = '0';
+    };
+
+    document.querySelectorAll<HTMLAnchorElement>('a[data-dive]').forEach((link) => {
+      link.addEventListener('pointerenter', () => { svg.classList.add('surprised'); say(pick(L.hoverDive), { mouth: 'o' }); });
+      link.addEventListener('pointerleave', () => svg.classList.remove('surprised'));
+      link.addEventListener('click', async (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || busy) return;
+        e.preventDefault();
+        busy = true; skipped = false;
+        const [start, n3, n2, n1, go] = L.countdown;
+        const back = document.activeElement as HTMLElement | null;
+
+        // 1. lift-off: rocket leaves the button, helmet on
+        svg.classList.remove('surprised');
+        link.classList.add('launching');
+        svg.classList.add('helmet-on');
+        say(start, { force: true, ms: 1200, mouth: 'grin' });
+        await wait(700);
+
+        // 2. a portal opens from the button onto the night sky
+        const r = link.getBoundingClientRect();
+        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+        launch.style.setProperty('--x', `${x}px`);
+        launch.style.setProperty('--y', `${y}px`);
+        launch.style.setProperty('--r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40}px`);
+        countEl.textContent = ''; goEl.textContent = '';
+        launch.hidden = false;
+        speed = reduce ? 0 : 0.0022;
+        runStars();
+        void launch.offsetWidth;
+        launch.classList.add('open');
+        skipBtn.focus({ preventScroll: true });
+        await wait(850);
+
+        // 3. countdown on the golden ring
+        launch.classList.add('counting');
+        for (const n of [n3, n2, n1]) {
+          if (skipped) break;
+          countEl.textContent = n;
+          countEl.classList.remove('pop'); void countEl.offsetWidth; countEl.classList.add('pop');
+          live.textContent = n;
+          drawRing();
+          await wait(STEP);
+        }
+
+        // 4. here we go: hyperspace jump
+        goEl.textContent = go;
+        live.textContent = go;
+        launch.classList.add('go');
+        if (!reduce && !skipped) { launch.classList.add('warp'); rampSpeed(0.075, 950); }
+        await wait(1050);
+
+        // 5. arrive: jump to the target behind the overlay, then fade it away
+        const href = link.getAttribute('href') || '#';
+        if (!href.startsWith('#')) { location.href = href; return; }
+        const dest = document.querySelector<HTMLElement>(href);
+        if (dest) {
+          dest.scrollIntoView({ behavior: 'auto', block: 'start' });
+          dest.setAttribute('tabindex', '-1');
+          dest.focus({ preventScroll: true });
+        } else back?.focus({ preventScroll: true });
+        history.replaceState(null, '', href);
+        launch.classList.add('leaving');
+        await new Promise((res) => setTimeout(res, reduce ? 50 : 600));
+
+        // reset everything for the next launch
+        starsOn = false; speed = 0;
+        launch.hidden = true;
+        launch.classList.remove('open', 'counting', 'go', 'warp', 'leaving');
+        ring.style.transition = 'none'; ring.style.strokeDashoffset = String(RING);
+        link.classList.remove('launching');
+        svg.classList.remove('helmet-on');
+        live.textContent = '';
+        busy = false;
+      });
+    });
+
+    const touch = matchMedia('(hover: none)').matches;
+    setTimeout(() => onScreen && say(touch ? L.greetTouch : L.greet, { force: true, ms: 3200 }), 700);
+    resetIdle();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-guide]').forEach(initGuide);
+</script>
