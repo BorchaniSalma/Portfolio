@@ -73,7 +73,8 @@ export const activitiesFr: Record<string, ActivityTranslation> = {
     highlights: ['80 heures de bénévolat', 'Formations prévention du suicide et premiers secours'],
   },
   'latina-youth-conference': {
-    title: 'Mentore, Latina Youth Conference',
+    title: 'Mentore, Wyoming Latina Youth Conference',
+    dates: 'Mai 2024',
     role: 'Mentore universitaire · certificat de leadership',
     organization: 'Université du Wyoming',
     place: 'Wyoming, États-Unis',

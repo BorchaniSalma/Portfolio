@@ -207,6 +207,7 @@ export const worldUi = {
     youAreHere: 'You are here',
     visited: 'visited',
     land: (name: string) => `Land on ${name}`,
+    photo: 'Photo',
   },
   fr: {
     title: 'L’univers de Salma',
@@ -236,5 +237,6 @@ export const worldUi = {
     youAreHere: 'Vous êtes ici',
     visited: 'visitée',
     land: (name: string) => `Atterrir sur ${name}`,
+    photo: 'Photo',
   },
 } as const;
