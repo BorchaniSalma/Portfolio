@@ -12,10 +12,11 @@ export const resumeAvailable = (() => {
 export const navFor = (locale: Locale) => {
   const t = ui[locale].nav;
   return [
+    { label: t.world, href: localize(locale, '/world/') },
     { label: t.work, href: localize(locale, '/work/') },
     { label: t.research, href: localize(locale, '/research/') },
     { label: t.about, href: localize(locale, '/about/') },
-    { label: t.contact, href: `${localize(locale, '/')}#contact` },
+    { label: t.contact, href: localize(locale, '/world/#p-comms') },
   ];
 };
 

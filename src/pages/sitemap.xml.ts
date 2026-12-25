@@ -8,7 +8,7 @@ import { localize, locales } from '../i18n';
  * (the URL variable); elsewhere set SITE_URL (see README).
  */
 export const GET: APIRoute = ({ site }) => {
-  const paths = ['/', '/work/', '/research/', '/about/', ...publicProjects.map((p) => `/work/${p.slug}/`)];
+  const paths = ['/', '/world/', '/work/', '/research/', '/about/', ...publicProjects.map((p) => `/work/${p.slug}/`)];
   const abs = (p: string) => new URL(p, site).href;
   const urls = site
     ? paths

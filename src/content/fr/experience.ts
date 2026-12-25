@@ -75,7 +75,7 @@ export const educationFr: Record<string, EducationTranslation> = {
     dates: 'août 2023 – mai 2024',
     location: 'Wyoming, États-Unis',
     notes: ['Année d’échange pendant le cycle ingénieur, en parallèle d’un stage de recherche en deep learning.'],
-    honours: ['GPA 4.0 / 4.0', "President's Honor Roll"],
+    honours: ['GPA 4.0 / 4.0', "President's List"],
   },
 };
 

@@ -3,10 +3,11 @@
  * certifications. Each entry belongs to a planet of the universe.
  * Sources: Salma's LinkedIn posts and her own descriptions (Dec 2026).
  *
- * `visibility: 'pending'` = not confirmed yet (a date or detail is missing).
- * Only 'public' entries will ever be shown on the site.
+ * `visibility: 'pending'` = a detail needs confirming before it can be shown.
+ * Only 'public' entries are shown. An empty `dates` is simply not displayed.
  */
 import type { Visibility } from './types';
+import type { Locale } from '../i18n/ui';
 
 export type ActivityKind = 'leadership' | 'community' | 'stage' | 'honour' | 'certification' | 'association';
 
@@ -32,8 +33,10 @@ export interface Activity {
   /** Key figures, written exactly as they can be published. */
   highlights?: string[];
   link?: { label: string; href: string };
-  /** Photos in /public/images/activities/, added later. */
-  photos?: { src: string; alt: string }[];
+  /** Photos in /public/images/activities/ (described in both languages). */
+  photos?: { src: string; alt: Record<Locale, string> }[];
+  /** A short video in /public/media/, with a poster image. */
+  video?: { src: string; poster: string; label: Record<Locale, string> };
   visibility: Visibility;
 }
 
@@ -55,7 +58,7 @@ export const activities: Activity[] = [
       'We focused on our members’ growth and on helping everyone who wanted to break their usual patterns. I gave my first talk in front of a large audience at our general assembly, and learned that teamwork is the key to any mission.',
     ],
     highlights: ['300+ members', '7-person executive board', 'First public talk at the general assembly'],
-    visibility: 'pending',
+    visibility: 'public',
   },
   {
     id: 'tunsa-ticad8',
@@ -65,8 +68,8 @@ export const activities: Activity[] = [
     role: 'Organising committee member · IT team lead at TUNSA',
     organization: 'TUNSA, Tunisian Space Association',
     place: 'Science City, Tunis, Tunisia',
-    dates: '2022', // TODO(Salma): confirm year and your IT-team-lead dates
-    start: '2022',
+    dates: '', // TODO(Salma): year of the event, and your IT-team-lead dates
+    start: '',
     summary:
       'Represented the Tunisian Space Association on the organising committee of a TICAD 8 parallel event on Japanese–African–Tunisian space cooperation, with JAXA and UNOOSA representatives.',
     story: [
@@ -74,7 +77,10 @@ export const activities: Activity[] = [
       'The event highlighted how space technology can support sustainable development, with Japanese universities and companies, Tunisian institutions and representatives of JAXA and the United Nations Office for Outer Space Affairs.',
     ],
     highlights: ['JAXA and UNOOSA representatives', 'Japan–Africa–Tunisia space cooperation'],
-    visibility: 'pending',
+    photos: [
+      { src: '/images/activities/ticad8-tunis.webp', alt: { en: 'Salma with a member of the Japanese delegation at the TICAD 8 parallel event in Tunis', fr: 'Salma avec un membre de la délégation japonaise lors de l’événement parallèle de la TICAD 8 à Tunis' } },
+    ],
+    visibility: 'public',
   },
 
   /* ---------------- Observatory: Wyoming ---------------- */
@@ -94,6 +100,13 @@ export const activities: Activity[] = [
       'It was a dream come true, and it opened the door to deep learning research on astronomical images.',
     ],
     highlights: ['27 scholars out of 10,000+ applications', 'Astrophysics at the University of Wyoming'],
+    photos: [
+      { src: '/images/activities/wyoming-tunisian-flag.webp', alt: { en: 'Salma holding the Tunisian flag on the University of Wyoming campus', fr: 'Salma tenant le drapeau tunisien sur le campus de l’Université du Wyoming' } },
+      { src: '/images/activities/wyoming-w.webp', alt: { en: 'Salma in front of the giant yellow W of the University of Wyoming', fr: 'Salma devant le grand W jaune de l’Université du Wyoming' } },
+      { src: '/images/activities/wyoming-graduation.webp', alt: { en: 'Salma in cap and gown at the University of Wyoming', fr: 'Salma en toge et toque à l’Université du Wyoming' } },
+      { src: '/images/activities/tjsp-ceremony.webp', alt: { en: 'Salma receiving her Thomas Jefferson Scholarship Program certificate', fr: 'Salma recevant son certificat du programme Thomas Jefferson' } },
+      { src: '/images/activities/tjsp-ceremony-group.webp', alt: { en: 'The Thomas Jefferson scholars holding their certificates', fr: 'Les boursiers Thomas Jefferson avec leurs certificats' } },
+    ],
     visibility: 'public',
   },
   {
@@ -107,8 +120,7 @@ export const activities: Activity[] = [
     start: '2023-12',
     summary: '4.0 GPA in the fall semester of my exchange year.',
     story: ['Named to the President’s List for a 4.0 GPA during the fall semester of my exchange year.'],
-    // TODO(Salma): the site currently says "President's Honor Roll" in education; LinkedIn says "President's List". Which is right?
-    visibility: 'pending',
+    visibility: 'public',
   },
   {
     id: 'irex-panelist',
@@ -123,6 +135,9 @@ export const activities: Activity[] = [
     summary: 'Shared my U.S. experience and practical tips with the next cohort of scholars.',
     story: [
       'I joined the pre-departure orientation of the 2025 cohort as a panelist, to talk about my journey in the States and share tips with the new scholars. Giving back to this community is an honour.',
+    ],
+    photos: [
+      { src: '/images/activities/tjsp-2025-panel.webp', alt: { en: 'Salma with the other panelists at the 2025 pre-departure orientation', fr: 'Salma avec les autres intervenants de l’orientation pré-départ 2025' } },
     ],
     visibility: 'public',
   },
@@ -143,6 +158,11 @@ export const activities: Activity[] = [
       'My theater teacher, who was one of the producers, offered me the role of Zubaida Ula in The Laramie Project. I was so honoured.',
       'Being in the show was amazing: I met talented people, professionals and students alike, and discovered my passion for acting. It was a special experience and I am grateful for it.',
     ],
+    video: {
+      src: '/media/laramie-project.mp4',
+      poster: '/images/activities/laramie-project-poster.webp',
+      label: { en: 'Watch a moment from the show', fr: 'Voir un extrait du spectacle' },
+    },
     visibility: 'public',
   },
   {
@@ -160,24 +180,37 @@ export const activities: Activity[] = [
       'As a wellness ambassador I volunteered for 80 hours: helping with vaccination campaigns, stress-management activities and the smoothie bikes, and completing training in suicide prevention and first aid.',
     ],
     highlights: ['80 volunteer hours', 'Suicide-prevention and first-aid training'],
+    photos: [
+      { src: '/images/activities/wellness-team.webp', alt: { en: 'Salma with the Wellness Center team at the University of Wyoming', fr: 'Salma avec l’équipe du Wellness Center de l’Université du Wyoming' } },
+    ],
     visibility: 'public',
   },
   {
     id: 'latina-youth-conference',
     kind: 'leadership',
     planet: 'stage',
-    title: 'College mentor, Latina Youth Conference',
+    title: 'College mentor, Wyoming Latina Youth Conference',
     role: 'College mentor · Leadership Certificate',
     organization: 'University of Wyoming',
     place: 'Wyoming, USA',
-    dates: '', // TODO(Salma): date
-    start: '',
+    dates: 'May 2024',
+    start: '2024-05',
     summary: 'Mentored young participants at the Latina Youth Conference and earned a Leadership Certificate from the University of Wyoming.',
     story: [
       'Mentoring at the Latina Youth Conference let me give back to the community and grow as a leader. Working with talented young people from many backgrounds, we shared stories and ideas and learned from each other.',
       'It reinforced how much empathetic communication and mentorship matter, and earned me a Leadership Certificate from the University of Wyoming.',
     ],
     highlights: ['Leadership Certificate, University of Wyoming'],
+    video: {
+      src: '/media/latina-leadership-certificate.mp4',
+      poster: '/images/activities/latina-certificate-video-poster.webp',
+      label: { en: 'Watch: receiving my Leadership Certificate', fr: 'Vidéo : la remise de mon certificat de leadership' },
+    },
+    photos: [
+      { src: '/images/activities/latina-conference.webp', alt: { en: 'Salma at the Wyoming Latina Youth Conference', fr: 'Salma à la Wyoming Latina Youth Conference' } },
+      { src: '/images/activities/latina-certificates-group.webp', alt: { en: 'College mentors holding their leadership certificates', fr: 'Les mentors universitaires avec leurs certificats de leadership' } },
+      { src: '/images/activities/latina-leadership-certificate.webp', alt: { en: 'Certificate of Leadership awarded to Salma Borchani, 6 May 2024', fr: 'Certificat de leadership décerné à Salma Borchani, le 6 mai 2024' } },
+    ],
     visibility: 'public',
   },
 
@@ -193,7 +226,7 @@ export const activities: Activity[] = [
     start: '',
     summary: 'Automating ML model development, deployment and monitoring for production.',
     story: ['Hands-on training in automating machine learning development and monitoring, and deploying production-ready models.'],
-    visibility: 'pending',
+    visibility: 'public',
   },
   {
     id: 'aws-cloud-practitioner',
@@ -206,7 +239,7 @@ export const activities: Activity[] = [
     start: '',
     summary: 'Cloud computing fundamentals and AWS best practices.',
     story: ['Earned the AWS Certified Cloud Practitioner certification.'],
-    visibility: 'pending',
+    visibility: 'public',
   },
 ];
 
