@@ -123,6 +123,8 @@ npm i -D playwright      # once
 npm run resume           # writes public/resume/Salma_Borchani_Resume_EN.pdf
 ```
 
+A complete multi-page CV is built from `src/content/` with `npm run cv`. It is written to `resume-source/Salma_Borchani_CV_Full_EN.pdf` and is not published on the site.
+
 The download button appears only when that file exists and `resume.enabled` is `true` in `profile.ts`.
 
 ### Portrait
